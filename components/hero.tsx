@@ -5,8 +5,8 @@ import { useRef } from "react";
 import { CA, GH, NG, GB, US, MORE } from "@/assets/icons/countries";
 import StoreBadges from "@/components/business/store-badges";
 import BusinessAction from "@/components/business/business-action";
-import PhoneGlobe from "@/components/hero-globe/phone-globe";
-import { personalLinks } from "@/lib/business-links";
+import HalfGlobeTransfer from "@/components/hero-half-globe/half-globe-transfer";
+import { LINKS, ROUTES } from "@/lib/site-links";
 import { motion, useInView } from "framer-motion";
 import {
   staggerContainer,
@@ -74,16 +74,16 @@ function Hero() {
             variants={riseIn}
             className="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center"
           >
-            <BusinessAction href={personalLinks.signup} className="min-h-12 rounded-lg bg-xenon-brand px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_20px_-10px_rgba(19,119,188,0.4)] sm:w-fit">
+            <BusinessAction link={LINKS.personalSignup} className="min-h-12 rounded-lg bg-xenon-brand px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_20px_-10px_rgba(19,119,188,0.4)] sm:w-fit">
               Get Started for free
             </BusinessAction>
-            <BusinessAction href="/#how-it-works" className="min-h-12 rounded-lg border border-[#D0ECFF] px-6 py-3 text-sm font-semibold text-xenon-sky hover:bg-[#F5F8FC] sm:w-fit">
+            <BusinessAction href={`${ROUTES.home}#how-it-works`} className="min-h-12 rounded-lg border border-[#D0ECFF] px-6 py-3 text-sm font-semibold text-xenon-sky hover:bg-[#F5F8FC] sm:w-fit">
               See How It Works
             </BusinessAction>
           </motion.div>
         </motion.div>
 
-        <PhoneGlobe className="mx-auto mt-2 max-w-[1100px]" />
+        <HalfGlobeTransfer className="mx-auto mt-2 max-w-[1100px]" />
 
         {/* Fades up after the hero copy. */}
         <motion.div

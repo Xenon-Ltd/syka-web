@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import BusinessAction from "./business-action";
 import HeroGlobe from "./hero-globe";
 import Header from "@/components/layout/header";
-import { businessLinks } from "@/lib/business-links";
+import { LINKS, ROUTES } from "@/lib/site-links";
 import { GH, GB, NG, US, MORE } from "@/assets/icons/countries";
 import Image from "next/image";
 import { useRef } from "react";
@@ -67,11 +67,11 @@ export function BusinessHeroCopy({ isInView }: { isInView: boolean }) {
         <span className="relative inline-flex">
           {/* Soft glow under the primary button, from the design. */}
           <span aria-hidden className="absolute inset-x-3 top-3 -bottom-1.5 rounded-lg bg-[rgba(19,119,188,0.4)] blur-[20px]" />
-          <BusinessAction href={businessLinks.signup} className={cn(businessStyles.button, "relative bg-xenon-brand text-white hover:bg-xenon-600")}>
+          <BusinessAction link={LINKS.businessSignup} className={cn(businessStyles.button, "relative bg-xenon-brand text-white hover:bg-xenon-600")}>
             Get started for free
           </BusinessAction>
         </span>
-        <BusinessAction href="/business#platform" className={cn(businessStyles.button, "border border-[#D0ECFF] bg-[#0a1628]/60 text-xenon-sky hover:bg-[#13213a]")}>
+        <BusinessAction href={`${ROUTES.business}#platform`} className={cn(businessStyles.button, "border border-[#D0ECFF] bg-[#0a1628]/60 text-xenon-sky hover:bg-[#13213a]")}>
           See How It Works
         </BusinessAction>
       </motion.div>

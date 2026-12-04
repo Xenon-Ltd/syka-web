@@ -1,3 +1,5 @@
+import { ROUTES } from "@/lib/site-links";
+
 type PageMetadata = {
   title: string;
   description: string;
@@ -35,8 +37,8 @@ export const developerPageMetadata: Record<string, PageMetadata> = {
 
 // Product and developer pages render under both / and /business; the business
 // address is the canonical one so search engines index each page once.
-export const productCanonical = (slug: string) => `/business?product=${slug}`;
-export const developerCanonical = (slug: string) => `/business?developer=${slug}`;
+export const productCanonical = (slug: string) => ROUTES.product(slug, "business");
+export const developerCanonical = (slug: string) => ROUTES.developer(slug, "business");
 
 export function metadataForPage(metadata: PageMetadata, canonical: string) {
   return {

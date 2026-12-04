@@ -12,7 +12,7 @@ import {
 } from "@/assets/images";
 import Image from "next/image";
 import BusinessAction from "./business-action";
-import { businessLinks } from "@/lib/business-links";
+import { LINKS, ROUTES } from "@/lib/site-links";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
@@ -83,7 +83,7 @@ export default function PlatformShowcase() {
               platform. We handle the rest: conversion, settlement, payout,
               and confirmation.
             </p>
-            <BusinessAction href={businessLinks.sales} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
+            <BusinessAction link={LINKS.sales} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
               Book a Demo
             </BusinessAction>
           </div>
@@ -129,7 +129,7 @@ export default function PlatformShowcase() {
                 />
               ))}
             </div>
-            <BusinessAction href="/business#supported-countries" className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
+            <BusinessAction href={`${ROUTES.business}#supported-countries`} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
               See Supported Corridors
             </BusinessAction>
           </div>
@@ -162,7 +162,7 @@ export default function PlatformShowcase() {
               suite with full liquidity. Treasury tools give your institution
               full control over currency strategy.
             </p>
-            <BusinessAction href="/business?product=treasury-management" className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
+            <BusinessAction href={ROUTES.product("treasury-management", "business")} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
               Learn About Treasury
             </BusinessAction>
           </div>
@@ -196,7 +196,7 @@ export default function PlatformShowcase() {
               process, powered by best-in-class identity verification and
               sanctions screening technology.
             </p>
-            <BusinessAction href={businessLinks.sales} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
+            <BusinessAction link={LINKS.sales} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
               Talk to Our Compliance Team
             </BusinessAction>
           </div>

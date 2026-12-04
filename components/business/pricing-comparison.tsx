@@ -6,7 +6,7 @@ import styles from "./pricing-comparison.module.css";
 
 import { useRef } from "react";
 import BusinessAction from "./business-action";
-import { businessLinks } from "@/lib/business-links";
+import { LINKS } from "@/lib/site-links";
 import { motion, useInView } from "framer-motion";
 import {
   fadeUp,
@@ -94,7 +94,7 @@ function PlanCards() {
           </dl>
           <div className="px-6 pt-2 pb-6">
             <BusinessAction
-              href={businessLinks.sales}
+              link={LINKS.sales}
               aria-label={`Contact Sales about ${plan.name}`}
               className={cn(businessStyles.button, "w-full bg-xenon-brand text-white hover:bg-xenon-700 focus-visible:outline-2 focus-visible:outline-offset-4", plan.featured ? "focus-visible:outline-xenon-brand" : "focus-visible:outline-white")}
             >
@@ -197,7 +197,7 @@ export default function PricingComparison() {
                   <td />
                   <td>
                     <BusinessAction
-                      href={businessLinks.sales}
+                      link={LINKS.sales}
                       aria-label="Contact Sales about Powered by Syka"
                       className={cn(businessStyles.button, "max-w-full bg-xenon-brand text-white hover:bg-xenon-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white")}
                     >
@@ -206,7 +206,7 @@ export default function PricingComparison() {
                   </td>
                   <td className={styles.featured}>
                     <BusinessAction
-                      href={businessLinks.sales}
+                      link={LINKS.sales}
                       aria-label="Contact Sales about White-Label"
                       className={cn(businessStyles.button, "max-w-full bg-xenon-brand text-white hover:bg-xenon-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xenon-brand")}
                     >

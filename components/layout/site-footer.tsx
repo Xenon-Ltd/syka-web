@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SykaLogoWhite } from "@/assets/icons";
 import { PRODUCT_ITEMS } from "@/components/dropdown-pages/product-config";
-import { companyLinks, transparencyLinks } from "@/lib/business-links";
-import { CONTACT_SUPPORT_HREF } from "@/lib/support-content";
+import { LINKS, liveItems, ROUTES } from "@/lib/site-links";
 import FooterLocations from "./footer-locations";
 
 type FooterLink = { label: string; href: string };
@@ -13,30 +12,28 @@ type FooterGroup = { title: string; links: FooterLink[] };
 const ENTITY_STATEMENT =
   "Syka is a product of Xenon Technologies Inc. and its affiliates, Xenon Technology Solutions (Canada) Inc. and Xenon Limited (Ghana). Syka is a financial technology company, not a bank. Xenon Technologies Inc. is registered with FinCEN in the US with registration number (MSB 31000328000712). Payment services are delivered with licensed and regulated partner institutions across multiple jurisdictions. Product availability is subject to KYB/KYC, compliance review, supported corridors and applicable regulatory requirement.";
 
-const definedLinks = (links: { label: string; href?: string }[]): FooterLink[] =>
-  links.filter((link): link is FooterLink => Boolean(link.href));
-
 export default function SiteFooter({ variant }: { variant: "personal" | "business" | "legal" }) {
   const isBusiness = variant !== "personal";
-  const basePath = isBusiness ? "/business" : "/";
-  const company = definedLinks([
-    { label: "About Us", href: companyLinks.about },
-    { label: "Coverage", href: companyLinks.coverage },
-    { label: "Blog", href: companyLinks.blog },
-    { label: "Press", href: companyLinks.press },
-    { label: "Careers", href: companyLinks.careers },
-    { label: "Community", href: companyLinks.community },
+  const side = isBusiness ? "business" : "personal";
+  const basePath = isBusiness ? ROUTES.business : ROUTES.home;
+  const company: FooterLink[] = liveItems([
+    { label: "About Us", link: LINKS.about },
+    { label: "Coverage", link: LINKS.coverage },
+    { label: "Blog", link: LINKS.blog },
+    { label: "Press", link: LINKS.press },
+    { label: "Careers", link: LINKS.careers },
+    { label: "Community", link: LINKS.community },
   ]);
-  const transparency = definedLinks([
-    { label: "Terms & Conditions", href: transparencyLinks.terms ?? "/terms-and-conditions" },
-    { label: "Privacy Policy", href: transparencyLinks.privacy ?? "/privacy-policy" },
-    { label: "Cookie Policy", href: transparencyLinks.cookies ?? "/cookies" },
+  const transparency: FooterLink[] = liveItems([
+    { label: "Terms & Conditions", link: LINKS.terms },
+    { label: "Privacy Policy", link: LINKS.privacy },
+    { label: "Cookie Policy", link: LINKS.cookies },
   ]);
   const groups: FooterGroup[] = [
-    { title: "Products", links: PRODUCT_ITEMS.map(({ label, slug }) => ({ label, href: `${basePath}?product=${slug}` })) },
+    { title: "Products", links: PRODUCT_ITEMS.map(({ label, slug }) => ({ label, href: ROUTES.product(slug, side) })) },
     ...(company.length ? [{ title: "Company", links: company }] : []),
     ...(transparency.length ? [{ title: "Legal", links: transparency }] : []),
-    { title: "Support", links: [{ label: "Contact Us", href: CONTACT_SUPPORT_HREF }, { label: "FAQs", href: "/support" }, { label: "API Documentation", href: `${basePath}?developer=api-documentation` }] },
+    { title: "Support", links: [{ label: "Contact Us", href: ROUTES.contactSupport }, { label: "FAQs", href: ROUTES.support }, { label: "API Documentation", href: ROUTES.developer("api-documentation", side) }] },
   ];
 
   return (

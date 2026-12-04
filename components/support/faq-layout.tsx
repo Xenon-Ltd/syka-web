@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SUPPORT_EMAIL } from "@/lib/support-content";
+import { SUPPORT_EMAIL } from "@/lib/site-links";
 
 type NavItem = { label: string; href: string; active?: boolean };
 

@@ -4,11 +4,12 @@ import { CareerPhoto } from "@/components/company/shared";
 import { Reveal } from "@/components/dropdown-pages/shared";
 import styles from "@/components/company/company.module.css";
 import { metadataForPage } from "@/lib/page-metadata";
+import { ROUTES } from "@/lib/site-links";
 
 export const metadata = metadataForPage({
   title: "Careers",
   description: "Help make paying across borders clear. Learn how the Syka team works, what we value, and how we hire. There are no open roles at the moment.",
-}, "/careers");
+}, ROUTES.careers);
 
 const hiringSteps = [
   { title: "Apply", icon: "apply", description: "When a role is open, send your CV and a short note on why you would like to work at Syka using the details in the listing." },

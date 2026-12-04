@@ -1,6 +1,7 @@
 "use client";
 
-import { CONTACT_SUPPORT_HREF, SUPPORT_SEARCH_INDEX, type SupportSearchEntry } from "@/lib/support-content";
+import { SUPPORT_SEARCH_INDEX, type SupportSearchEntry } from "@/lib/support-content";
+import { ROUTES } from "@/lib/site-links";
 import { highlight, searchSupport, snippet, type HighlightPart } from "@/lib/support-search";
 import { cn } from "@/lib/utils";
 import { ArrowRight, Search } from "lucide-react";
@@ -200,7 +201,7 @@ export default function SupportSearch() {
           ) : (
             <p id={listboxId} className="p-5 text-base text-xenon-gray lg:p-8 lg:text-xl">
               No articles match &ldquo;{query.trim()}&rdquo;. Try another word, browse the topics below, or{" "}
-              <Link href={CONTACT_SUPPORT_HREF} onClick={() => setIsFocused(false)} className="font-semibold text-xenon-brand underline-offset-4 hover:underline">
+              <Link href={ROUTES.contactSupport} onClick={() => setIsFocused(false)} className="font-semibold text-xenon-brand underline-offset-4 hover:underline">
                 contact support
               </Link>
               .
@@ -212,7 +213,7 @@ export default function SupportSearch() {
               <span className="hidden sm:inline">
                 <kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> to move · <kbd className="font-sans">Enter</kbd> to open · <kbd className="font-sans">Esc</kbd> to clear
               </span>
-              <Link href={CONTACT_SUPPORT_HREF} onClick={() => setIsFocused(false)} className="font-semibold text-xenon-brand underline-offset-4 hover:underline">
+              <Link href={ROUTES.contactSupport} onClick={() => setIsFocused(false)} className="font-semibold text-xenon-brand underline-offset-4 hover:underline">
                 Can&apos;t find it? Contact support
               </Link>
             </div>

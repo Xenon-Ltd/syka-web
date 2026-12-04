@@ -23,7 +23,7 @@ import {
   VN,
 } from "@/assets/icons/countries";
 import BusinessAction from "@/components/business/business-action";
-import { businessLinks, personalLinks } from "@/lib/business-links";
+import { LINKS, ROUTES } from "@/lib/site-links";
 import { EASE_OUT } from "@/lib/animation";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
@@ -43,9 +43,9 @@ export const CTA_BUTTON_CLASS =
 
 export function ProductCTA({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const href = pathname.startsWith("/business") ? businessLinks.signup : personalLinks.signup;
+  const link = pathname.startsWith(ROUTES.business) ? LINKS.businessSignup : LINKS.personalSignup;
 
-  return <BusinessAction href={href} className={CTA_BUTTON_CLASS}>{children}</BusinessAction>;
+  return <BusinessAction link={link} className={CTA_BUTTON_CLASS}>{children}</BusinessAction>;
 }
 
 export function Reveal({ children, className }: { children: ReactNode; className?: string }) {

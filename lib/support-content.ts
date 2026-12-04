@@ -1,10 +1,7 @@
 // Copy from the approved "Syka Support — Frequently asked questions" document.
 // Categories and articles are addressed by slug: /support/[category]/[article].
 
-export const SUPPORT_EMAIL = "support@sykabank.com";
-
-/** The Contact Support form on the support hub. */
-export const CONTACT_SUPPORT_HREF = "/support#contact-support";
+import { ROUTES, SUPPORT_EMAIL } from "@/lib/site-links";
 
 export type SupportArticle = {
   slug: string;
@@ -171,14 +168,13 @@ export const SUPPORT_CATEGORIES: SupportCategory[] = [
 
 export type SupportSearchEntry = SupportArticle & { categorySlug: string; categoryTitle: string; href: string };
 
-export const supportArticleHref = (categorySlug: string, articleSlug: string) => `/support/${categorySlug}/${articleSlug}`;
 
 export const SUPPORT_SEARCH_INDEX: SupportSearchEntry[] = SUPPORT_CATEGORIES.flatMap((category) =>
   category.articles.map((article) => ({
     ...article,
     categorySlug: category.slug,
     categoryTitle: category.title,
-    href: supportArticleHref(category.slug, article.slug),
+    href: ROUTES.supportArticle(category.slug, article.slug),
   })),
 );
 

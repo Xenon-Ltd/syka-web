@@ -8,6 +8,11 @@ const sykaApiUrl = process.env.SYKA_API_URL?.replace(/\/$/, "");
 const nextConfig: NextConfig = {
   // No on-screen Next.js badge; build and runtime errors are still reported.
   devIndicators: false,
+  // The merchant flow moved from /business/merchant to /merchant. Emailed
+  // status links still point at the old path.
+  async redirects() {
+    return [{ source: "/business/merchant/:path*", destination: "/merchant/:path*", permanent: true }];
+  },
   async rewrites() {
     if (!sykaApiUrl) return [];
     return [{ source: "/api/syka/:path*", destination: `${sykaApiUrl}/api/v1/:path*` }];

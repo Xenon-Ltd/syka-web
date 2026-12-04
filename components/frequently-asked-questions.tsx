@@ -1,6 +1,7 @@
 import { FaqArrowIcon } from "@/assets/icons";
 import { Reveal } from "@/components/dropdown-pages/shared";
 import { businessStyles } from "@/lib/business-styles";
+import { ROUTES } from "@/lib/site-links";
 import { SUPPORT_SEARCH_INDEX } from "@/lib/support-content";
 import { cn } from "@/lib/utils";
 import { Plus } from "lucide-react";
@@ -84,7 +85,7 @@ export default function FrequentlyAskedQuestions({ variant = "personal", items, 
         ))}
       </div>
       {variant === "personal" && (
-        <Link href="/support" className="mt-8 inline-block text-lg font-semibold text-xenon-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xenon-primary">
+        <Link href={ROUTES.support} className="mt-8 inline-block text-lg font-semibold text-xenon-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xenon-primary">
           See all questions
         </Link>
       )}

@@ -7,11 +7,12 @@ import { Reveal } from "@/components/dropdown-pages/shared";
 import styles from "@/components/company/company.module.css";
 import { supportedCountries } from "@/lib/countries";
 import { metadataForPage } from "@/lib/page-metadata";
+import { ROUTES } from "@/lib/site-links";
 
 export const metadata = metadataForPage({
   title: "Coverage",
   description: "Explore Syka’s supported countries and currencies, and speak to our team about the payment corridors your business needs.",
-}, "/coverage");
+}, ROUTES.coverage);
 
 const flags = [
   { image: GH, name: "Ghana" }, { image: NG, name: "Nigeria" },

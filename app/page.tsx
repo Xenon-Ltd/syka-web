@@ -42,7 +42,7 @@ export default async function Home({ searchParams }: HomePageProps) {
   }
 
   if (SelectedDeveloperComponent) {
-    return <main className="overflow-x-clip"><SelectedDeveloperComponent /></main>;
+    return <main className="marketing-page developer-page"><SelectedDeveloperComponent /></main>;
   }
 
   return (

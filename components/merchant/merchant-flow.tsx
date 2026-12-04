@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 
 import SykaLogo from "@/assets/images/syka-logo.svg";
+import { ROUTES, SUPPORT_EMAIL } from "@/lib/site-links";
 import MerchantWatermark from "@/assets/images/merchant-watermark.png";
 import MerchantSuccess from "@/assets/images/merchant-success.svg";
 import applicantActive from "@/assets/icons/merchant/applicant-active.svg";
@@ -104,7 +105,7 @@ function MerchantBackground({ children }: { children: ReactNode }) {
 function Sidebar({ step, canVisit, onSelect }: { step: number; canVisit: (index: number) => boolean; onSelect: (index: number) => void }) {
   return (
     <aside className="relative z-10 flex w-full shrink-0 flex-col bg-[#edf5fb] px-6 py-5 sm:px-8 lg:min-h-screen lg:w-[401px] lg:py-10">
-      <Link href="/" aria-label="Go to Syka home" className="w-fit rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c3283]">
+      <Link href={ROUTES.home} aria-label="Go to Syka home" className="w-fit rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c3283]">
         <Image src={SykaLogo} alt="Syka" width={94} height={38} className="h-[38px] w-[94px] object-contain object-left" priority />
       </Link>
 
@@ -157,7 +158,7 @@ function TopBar({ step, total, title }: { step: number; total: number; title?: s
     <div className="relative z-10 border-b border-transparent">
       <div className="flex items-start justify-end px-6 pt-5 sm:px-8 lg:h-[75px] lg:pt-7">
         <p className="text-right text-[13px] tracking-[0.5px] text-[#3d4756]">
-          Having troubles? <a href="mailto:support@sykabank.com" className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">Get Help</a>
+          Having troubles? <a href={ROUTES.mailto(SUPPORT_EMAIL)} className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">Get Help</a>
           <span aria-hidden="true" className="mx-2 text-[#99a1af]">·</span>
           <Link href={RECOVERY_PATH} className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">Recover application</Link>
         </p>
@@ -513,7 +514,7 @@ function RegistrationSuccess({ token, application }: { token: string; applicatio
         <Image src={MerchantSuccess} alt="" width={300} height={300} className="my-8 size-[240px] rounded-[28px] object-contain sm:size-[300px]" />
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link href={statusPagePath(token)} className="rounded-[14px] border border-[#0c3283] px-6 py-3 text-sm font-semibold text-[#0c3283] transition hover:bg-[#edf5fb]">Track application</Link>
-          <Link href="/business" className="rounded-[14px] bg-[#0c3283] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#082762]">Back to website</Link>
+          <Link href={ROUTES.business} className="rounded-[14px] bg-[#0c3283] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#082762]">Back to website</Link>
         </div>
       </section>
     </div>

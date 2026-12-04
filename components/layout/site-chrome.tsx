@@ -3,8 +3,10 @@
 import { usePathname } from "next/navigation";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import { ROUTES } from "@/lib/site-links";
 
-const appOnlyRoutes = ["/business/merchant"];
+// The merchant flow pages. The /merchant landing page keeps the site header and footer.
+const appOnlyRoutes = [ROUTES.merchantRegistration, ROUTES.merchantApplications, ROUTES.merchantRecover, ROUTES.merchantDownload];
 
 function useIsAppOnlyRoute() {
   const pathname = usePathname();
@@ -14,7 +16,7 @@ function useIsAppOnlyRoute() {
 // Pages whose hero renders its own header so the hero background runs behind it.
 // /business also renders the light header itself for its ?product= and
 // ?developer= views, which share the path.
-const ownHeaderRoutes = ["/support", "/business", "/coverage"];
+const ownHeaderRoutes: string[] = [ROUTES.support, ROUTES.business, ROUTES.coverage, ROUTES.merchant];
 
 export function SiteHeader() {
   const pathname = usePathname();

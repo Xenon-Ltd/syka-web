@@ -2,10 +2,19 @@ import { describe, expect, it } from "vitest";
 import { resolveAudience, routeAudience } from "@/lib/audience";
 
 describe("routeAudience", () => {
-  it("fixes the audience on the two landing pages", () => {
+  it("fixes the audience on the three landing pages", () => {
     expect(routeAudience("/")).toBe("personal");
     expect(routeAudience("/business")).toBe("business");
-    expect(routeAudience("/business/merchant/registration")).toBe("business");
+    expect(routeAudience("/merchant")).toBe("merchant");
+  });
+
+  it("fixes the merchant audience on the merchant flow pages", () => {
+    expect(routeAudience("/merchant/registration")).toBe("merchant");
+    expect(routeAudience("/merchant/application/abc")).toBe("merchant");
+  });
+
+  it("does not treat paths that only start with merchant as merchant", () => {
+    expect(routeAudience("/merchants")).toBeNull();
   });
 
   it("leaves pages for both audiences open", () => {
@@ -29,6 +38,11 @@ describe("resolveAudience", () => {
   it("uses the landing page side over the stored side", () => {
     expect(resolveAudience("/", "business")).toBe("personal");
     expect(resolveAudience("/business", "personal")).toBe("business");
+    expect(resolveAudience("/merchant", "personal")).toBe("merchant");
+  });
+
+  it("keeps a stored merchant side on pages for all audiences", () => {
+    expect(resolveAudience("/about", "merchant")).toBe("merchant");
   });
 
   it("defaults to personal when nothing is stored", () => {

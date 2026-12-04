@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ROUTES } from "@/lib/site-links";
 import BusinessHeroSolutions from "@/components/business/business-hero-solutions";
 import PlatformShowcase from "@/components/business/platform-showcase";
 import PricingComparison from "@/components/business/pricing-comparison";
@@ -48,7 +49,7 @@ export default async function BusinessPage({ searchParams }: BusinessPageProps) 
     return (
       <>
         <Header />
-        <main className="overflow-x-clip"><SelectedDeveloperComponent /></main>
+        <main className="marketing-page developer-page"><SelectedDeveloperComponent /></main>
       </>
     );
   }
@@ -75,6 +76,6 @@ export async function generateMetadata({ searchParams }: BusinessPageProps): Pro
   return {
     title: "Business payment infrastructure",
     description: "Give your institution the infrastructure to move money, manage treasury, and serve customers globally.",
-    alternates: { canonical: "/business" },
+    alternates: { canonical: ROUTES.business },
   };
 }

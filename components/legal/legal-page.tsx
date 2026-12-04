@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ROUTES } from "@/lib/site-links";
 import BackToTop from "./back-to-top";
 
 export const LEGAL_PAGES = [
-  { label: "Privacy Policy", href: "/privacy-policy", title: "Privacy Policy" },
-  { label: "Terms of use", href: "/terms-and-conditions", title: "Terms and Conditions" },
-  { label: "Cookies", href: "/cookies", title: "Cookies and Tracking Technologies" },
-  { label: "Security", href: "/data-security", title: "Data Security" },
+  { label: "Privacy Policy", href: ROUTES.privacy, title: "Privacy Policy" },
+  { label: "Terms of use", href: ROUTES.terms, title: "Terms and Conditions" },
+  { label: "Cookies", href: ROUTES.cookies, title: "Cookies and Tracking Technologies" },
+  { label: "Security", href: ROUTES.dataSecurity, title: "Data Security" },
 ] as const;
 
 export type LegalTable = {

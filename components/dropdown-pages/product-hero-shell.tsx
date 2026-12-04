@@ -3,14 +3,18 @@
 import type { ReactNode } from "react";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import BusinessAction from "@/components/business/business-action";
 import { staggerContainer, IN_VIEW_OPTS, EASE_OUT, riseIn } from "@/lib/animation";
-import { CONTENT, ProductCTA } from "./shared";
+import type { SiteLink } from "@/lib/site-links";
+import { CONTENT, CTA_BUTTON_CLASS, ProductCTA } from "./shared";
 
 type ProductHeroShellProps = {
   eyebrow: string;
   title: string;
   description: string;
   ctaLabel: string;
+  /** Where the button goes. Without it, the button is the sign-up for the current side. */
+  ctaLink?: SiteLink;
   children: ReactNode;
   variant?: "standard" | "cream";
 };
@@ -20,6 +24,7 @@ export default function ProductHeroShell({
   title,
   description,
   ctaLabel,
+  ctaLink,
   children,
   variant = "standard",
 }: ProductHeroShellProps) {
@@ -58,7 +63,11 @@ export default function ProductHeroShell({
             {description}
           </motion.p>
           <motion.div variants={riseIn}>
-            <ProductCTA>{ctaLabel}</ProductCTA>
+            {ctaLink ? (
+              <BusinessAction link={ctaLink} className={CTA_BUTTON_CLASS}>{ctaLabel}</BusinessAction>
+            ) : (
+              <ProductCTA>{ctaLabel}</ProductCTA>
+            )}
           </motion.div>
         </motion.div>
 

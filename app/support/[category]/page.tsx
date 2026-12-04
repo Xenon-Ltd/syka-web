@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FaqLayout, { withSupportEmailLink } from "@/components/support/faq-layout";
-import { CONTACT_SUPPORT_HREF, getSupportCategory, SUPPORT_CATEGORIES, supportArticleHref } from "@/lib/support-content";
+import { getSupportCategory, SUPPORT_CATEGORIES } from "@/lib/support-content";
+import { ROUTES } from "@/lib/site-links";
 
 type Params = Promise<{ category: string }>;
 
@@ -31,7 +32,7 @@ export default async function SupportCategoryPage({ params }: { params: Params }
       variant="topic"
       navLabel="Support topics"
       navItems={SUPPORT_CATEGORIES.map(({ slug, title }) => ({ label: title, href: `/support/${slug}`, active: slug === category.slug }))}
-      breadcrumbs={[{ label: "Support", href: "/support" }]}
+      breadcrumbs={[{ label: "Support", href: ROUTES.support }]}
       title={category.title}
     >
       <div className="legal-intro">
@@ -43,7 +44,7 @@ export default async function SupportCategoryPage({ params }: { params: Params }
       {category.articles.map((article) => (
         <section key={article.slug} className="legal-section is-sub faq-entry">
           <h2>
-            <Link href={supportArticleHref(category.slug, article.slug)}>{article.question}</Link>
+            <Link href={ROUTES.supportArticle(category.slug, article.slug)}>{article.question}</Link>
           </h2>
           <p>{withSupportEmailLink(article.answer)}</p>
         </section>
@@ -52,7 +53,7 @@ export default async function SupportCategoryPage({ params }: { params: Params }
       <section className="legal-section is-sub faq-help">
         <h2>Still need help?</h2>
         <p>
-          <Link href={CONTACT_SUPPORT_HREF} className="legal-link">
+          <Link href={ROUTES.contactSupport} className="legal-link">
             Contact support
           </Link>{" "}
           and our team will get back to you.

@@ -8,7 +8,7 @@ import { Download } from "lucide-react";
 
 import SykaLogo from "@/assets/images/syka-logo.svg";
 import { LoadState, MerchantBackground } from "@/components/merchant/merchant-flow";
-import { merchantAppDownloads } from "@/lib/business-links";
+import { LINKS, liveHref, ROUTES, SUPPORT_EMAIL, type SiteLink } from "@/lib/site-links";
 import {
   ApiError,
   ERROR_MESSAGES,
@@ -32,10 +32,10 @@ function PageShell({ title, children }: { title: string; children: ReactNode }) 
     <MerchantBackground>
       <div className="relative z-10 flex min-h-screen w-full flex-col">
         <header className="flex items-start justify-between gap-4 px-6 pt-7 sm:px-8">
-          <Link href="/" aria-label="Go to Syka home" className="w-fit rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c3283]">
+          <Link href={ROUTES.home} aria-label="Go to Syka home" className="w-fit rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c3283]">
             <Image src={SykaLogo} alt="Syka" width={94} height={38} className="h-[38px] w-[94px] object-contain object-left" priority />
           </Link>
-          <p className="text-right text-[13px] tracking-[0.5px] text-[#3d4756]">Having troubles? <a href="mailto:support@sykabank.com" className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">Get Help</a></p>
+          <p className="text-right text-[13px] tracking-[0.5px] text-[#3d4756]">Having troubles? <a href={ROUTES.mailto(SUPPORT_EMAIL)} className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">Get Help</a></p>
         </header>
         <div className="flex flex-1 items-start justify-center px-6 py-12 sm:px-10 lg:py-20">
           <div className="w-full max-w-[559px]">
@@ -123,7 +123,7 @@ export function ApplicationStatusPage({ token }: { token: string }) {
 
   const removeFromDevice = () => {
     storeToken(null);
-    router.push("/business");
+    router.push(ROUTES.business);
   };
 
   if (error) {
@@ -206,7 +206,7 @@ export function ApplicationStatusPage({ token }: { token: string }) {
         )}
         <div className="mt-6 flex flex-wrap gap-3">
           {application.editable && <Link href={registrationPath(token)} className={primaryButtonClass}>Continue application</Link>}
-          <Link href="/business" className="rounded-[14px] border border-[#0c3283] px-6 py-3 text-sm font-semibold text-[#0c3283] transition hover:bg-[#edf5fb]">Back to website</Link>
+          <Link href={ROUTES.business} className="rounded-[14px] border border-[#0c3283] px-6 py-3 text-sm font-semibold text-[#0c3283] transition hover:bg-[#edf5fb]">Back to website</Link>
         </div>
         <div className="mt-6 border-t border-[#e5e7eb] pt-4 text-xs text-[#717182]">
           <p>On a shared computer? Remove this application from this browser. Your application isn&apos;t deleted, and you can open it again from the link in your email.</p>
@@ -311,17 +311,17 @@ export function RecoverApplicationPage() {
           </form>
         )}
       </section>
-      <p className="mt-4 text-center text-xs text-[#717182]">New to Syka? <Link href="/business/merchant/registration" className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">Start an application</Link></p>
+      <p className="mt-4 text-center text-xs text-[#717182]">New to Syka? <Link href={ROUTES.merchantRegistration} className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">Start an application</Link></p>
     </PageShell>
   );
 }
 
-type OperatingSystem = keyof typeof merchantAppDownloads;
+type OperatingSystem = "windows" | "macos" | "linux";
 
-const operatingSystems: { id: OperatingSystem; label: string }[] = [
-  { id: "windows", label: "Windows" },
-  { id: "macos", label: "macOS" },
-  { id: "linux", label: "Linux" },
+const operatingSystems: { id: OperatingSystem; label: string; link: SiteLink }[] = [
+  { id: "windows", label: "Windows", link: LINKS.merchantAppWindows },
+  { id: "macos", label: "macOS", link: LINKS.merchantAppMacos },
+  { id: "linux", label: "Linux", link: LINKS.merchantAppLinux },
 ];
 
 const installSteps = [
@@ -360,8 +360,8 @@ export function MerchantAppDownloadPage() {
         </ol>
 
         <ul className="mt-6 space-y-3">
-          {operatingSystems.map(({ id, label }) => {
-            const href = merchantAppDownloads[id];
+          {operatingSystems.map(({ id, label, link }) => {
+            const href = liveHref(link);
             return (
               <li key={id} className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-white p-4">
                 <div>
@@ -381,8 +381,8 @@ export function MerchantAppDownloadPage() {
           })}
         </ul>
 
-        <p className="mt-6 text-xs text-[#717182]">Need help installing the app? Email <a href="mailto:support@sykabank.com" className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">support@sykabank.com</a>.</p>
-        <Link href="/business" className="mt-6 inline-block rounded-[14px] border border-[#0c3283] px-6 py-3 text-sm font-semibold text-[#0c3283] transition hover:bg-[#edf5fb]">Back to website</Link>
+        <p className="mt-6 text-xs text-[#717182]">Need help installing the app? Email <a href={ROUTES.mailto(SUPPORT_EMAIL)} className="-my-2 inline-block py-2 font-semibold text-[#0c3283] hover:underline">support@sykabank.com</a>.</p>
+        <Link href={ROUTES.business} className="mt-6 inline-block rounded-[14px] border border-[#0c3283] px-6 py-3 text-sm font-semibold text-[#0c3283] transition hover:bg-[#edf5fb]">Back to website</Link>
       </section>
     </PageShell>
   );

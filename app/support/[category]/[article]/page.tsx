@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import FaqLayout, { withSupportEmailLink } from "@/components/support/faq-layout";
-import { CONTACT_SUPPORT_HREF, getSupportArticle, SUPPORT_CATEGORIES, supportArticleHref } from "@/lib/support-content";
+import { getSupportArticle, SUPPORT_CATEGORIES } from "@/lib/support-content";
+import { ROUTES } from "@/lib/site-links";
 
 type Params = Promise<{ category: string; article: string }>;
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: `${match.article.question} | Support`,
     description: match.article.answer,
-    alternates: { canonical: supportArticleHref(match.category.slug, match.article.slug) },
+    alternates: { canonical: ROUTES.supportArticle(match.category.slug, match.article.slug) },
   };
 }
 
@@ -40,11 +41,11 @@ export default async function SupportArticlePage({ params }: { params: Params })
       navLabel={`${category.title} articles`}
       navItems={category.articles.map((item) => ({
         label: item.question,
-        href: supportArticleHref(category.slug, item.slug),
+        href: ROUTES.supportArticle(category.slug, item.slug),
         active: item.slug === article.slug,
       }))}
       breadcrumbs={[
-        { label: "Support", href: "/support" },
+        { label: "Support", href: ROUTES.support },
         { label: category.title, href: `/support/${category.slug}` },
       ]}
       title={article.question}
@@ -56,7 +57,7 @@ export default async function SupportArticlePage({ params }: { params: Params })
       <section className="legal-section is-sub faq-help">
         <h2>Still need help?</h2>
         <p>
-          <Link href={CONTACT_SUPPORT_HREF} className="legal-link">
+          <Link href={ROUTES.contactSupport} className="legal-link">
             Contact support
           </Link>{" "}
           and our team will get back to you.
@@ -66,7 +67,7 @@ export default async function SupportArticlePage({ params }: { params: Params })
       {(previous || next) && (
         <nav aria-label="More in this topic" className="faq-pager">
           {previous ? (
-            <Link href={supportArticleHref(category.slug, previous.slug)} rel="prev">
+            <Link href={ROUTES.supportArticle(category.slug, previous.slug)} rel="prev">
               <span>Previous</span>
               {previous.question}
             </Link>
@@ -74,7 +75,7 @@ export default async function SupportArticlePage({ params }: { params: Params })
             <span aria-hidden />
           )}
           {next && (
-            <Link href={supportArticleHref(category.slug, next.slug)} rel="next" className="is-next">
+            <Link href={ROUTES.supportArticle(category.slug, next.slug)} rel="next" className="is-next">
               <span>Next</span>
               {next.question}
             </Link>

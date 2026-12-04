@@ -11,7 +11,7 @@ import {
 } from "@/components/dropdown-pages/product-config";
 import { cn } from "@/lib/utils";
 import BusinessAction from "@/components/business/business-action";
-import { businessLinks, companyLinks, personalLinks } from "@/lib/business-links";
+import { LINKS, liveItems, ROUTES } from "@/lib/site-links";
 import {
   BookText,
   BriefcaseBusiness,
@@ -32,6 +32,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import AudienceSwitch from "@/components/layout/audience-switch";
 import { useAudience, usePillAudience } from "@/components/layout/use-audience";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -53,34 +54,23 @@ type TopLevelItem =
       items: DropdownItem[];
     };
 
-const routeSwitchLinks = [
-  {
-    label: "Personal",
-    href: "/",
-  },
-  {
-    label: "Business",
-    href: "/business",
-  },
-];
-
 const companyItem: TopLevelItem = {
   label: "Company",
   type: "dropdown",
-  items: [
-    { label: "About Us", href: companyLinks.about, icon: Sparkles },
-    { label: "Coverage", href: companyLinks.coverage, icon: Globe2 },
-    { label: "Blog", href: companyLinks.blog, icon: BookText },
-    { label: "Press", href: companyLinks.press, icon: Newspaper },
-    { label: "Careers", href: companyLinks.careers, icon: BriefcaseBusiness },
-    { label: "Community", href: companyLinks.community, icon: Megaphone },
-  ].filter((item): item is DropdownItem => Boolean(item.href)),
+  items: liveItems([
+    { label: "About Us", link: LINKS.about, icon: Sparkles },
+    { label: "Coverage", link: LINKS.coverage, icon: Globe2 },
+    { label: "Blog", link: LINKS.blog, icon: BookText },
+    { label: "Press", link: LINKS.press, icon: Newspaper },
+    { label: "Careers", link: LINKS.careers, icon: BriefcaseBusiness },
+    { label: "Community", link: LINKS.community, icon: Megaphone },
+  ]),
 };
 
 const supportItem: TopLevelItem = {
   label: "Support",
   type: "link",
-  href: "/support",
+  href: ROUTES.support,
 };
 
 /** "dark": transparent over a navy hero, as on the support hub. */
@@ -98,12 +88,12 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
   const wasMenuOpenRef = useRef(false);
   const audience = useAudience(pathname);
   const { pillAudience, canSlide } = usePillAudience(audience);
-  const isBusinessRoute = audience === "business";
+  // The merchant side has no product or developer pages of its own; it uses the business ones.
+  const isBusinessSide = audience !== "personal";
   const isDark = tone === "dark";
   const logo = isDark ? SykaLogoWhite : SykaLogo;
-  const primarySignup = isBusinessRoute ? businessLinks.signup : personalLinks.signup;
-  const productBasePath = isBusinessRoute ? "/business" : "/";
-  const developerBasePath = isBusinessRoute ? "/business" : "/";
+  const primarySignup = isBusinessSide ? LINKS.businessSignup : LINKS.personalSignup;
+  const side = isBusinessSide ? "business" : "personal";
   const productIcons: Record<ProductSlug, LucideIcon> = {
     "virtual-account": Landmark,
     "virtual-card": CreditCard,
@@ -120,7 +110,7 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
     type: "dropdown",
     items: PRODUCT_ITEMS.map((item) => ({
       label: item.label,
-      href: `${productBasePath}?product=${item.slug}`,
+      href: ROUTES.product(item.slug, side),
       icon: productIcons[item.slug],
     })),
   };
@@ -129,22 +119,13 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
     type: "dropdown",
     items: DEVELOPER_ITEMS.map((item) => ({
       label: item.label,
-      href: `${developerBasePath}?developer=${item.slug}`,
+      href: ROUTES.developer(item.slug, side),
       icon: developerIcons[item.slug],
     })),
   };
 
-  const navItems: TopLevelItem[] = isBusinessRoute
-    ? [productsItem, companyItem, supportItem, developersItem]
-    : [productsItem, companyItem, supportItem];
+  const navItems: TopLevelItem[] = [productsItem, companyItem, supportItem, developersItem];
   const activeDropdown = openDropdown ?? hoveredDropdown;
-
-  const segmentPillClass = cn(
-    pillAudience === "business" ? "translate-x-full" : "translate-x-0",
-    canSlide && "transition-[translate] duration-200 ease-[var(--ease-in-out)]",
-  );
-  // Same timing as the pill, so a label turns white as the pill arrives under it.
-  const segmentLabelTransition = canSlide && "transition-[color,scale] duration-200 ease-[var(--ease-in-out)]";
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -211,50 +192,20 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
   }, [isSheetOpen]);
 
   return (
-    <header className={cn("relative z-40 flex w-full flex-row items-center justify-between lg:mx-auto xl:my-10", isBusinessRoute ? "my-5 max-w-[1268px] px-5 sm:px-6" : "my-5 max-w-[1268px] px-5 sm:px-6")}>
-      <div className="hidden lg:flex lg:items-center lg:gap-6 xl:gap-10">
-        <Link href="/" aria-label="Go to Syka home">
+    <header className="relative z-40 my-5 flex w-full max-w-[1268px] flex-row items-center justify-between px-5 sm:px-6 lg:mx-auto xl:my-10">
+      <div className="hidden lg:flex lg:items-center lg:gap-4 xl:gap-10">
+        <Link href={ROUTES.home} aria-label="Go to Syka home">
           <Image
             src={logo}
             className="h-11 w-[112px] object-contain object-left xl:h-[50px] xl:w-[127px]"
             alt="Syka Logo"
           />
         </Link>
-        <div className="relative inline-flex items-center rounded-full bg-[#F0F0F0] p-1">
-          <span
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#F9B004]",
-              segmentPillClass,
-            )}
-          />
-          {routeSwitchLinks.map((link) => {
-            const isActive =
-              link.href === "/"
-                ? pillAudience === "personal"
-                : pillAudience === "business";
-
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "relative z-10 w-20 rounded-full px-2 py-2 text-center text-base leading-4 font-medium active:scale-[0.97]",
-                  segmentLabelTransition,
-                  isActive
-                    ? "text-white"
-                    : "text-[#2C2F54] hover:text-[#1E213F]",
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </div>
+        <AudienceSwitch pillAudience={pillAudience} canSlide={canSlide} />
       </div>
 
       <nav ref={dropdownContainerRef} className="hidden lg:block">
-        <ul className={cn("flex items-center", isDark ? "text-white" : "text-[#4A4E66]", isBusinessRoute ? "gap-6 xl:gap-8" : "gap-8 text-base")}>
+        <ul className={cn("flex items-center gap-5 xl:gap-8", isDark ? "text-white" : "text-[#3D4756]")}>
           {navItems.map((item) =>
             item.type === "link" ? (
               <li key={item.label}>
@@ -290,7 +241,7 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
                     "flex items-center gap-1 text-base font-medium transition-[color,background-color,border-color,scale] focus-visible:outline-2 focus-visible:outline-offset-4",
                     isDark
                       ? "text-white hover:text-white/75 focus-visible:outline-white"
-                      : "text-[#4A4E66] hover:text-[#1F2238] focus-visible:outline-[#1F2238]",
+                      : "text-[#3D4756] hover:text-[#1F2238] focus-visible:outline-[#1F2238]",
                   )}
                   onClick={() =>
                     setOpenDropdown((prev) => (prev === item.label ? null : item.label))
@@ -335,12 +286,12 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
         </ul>
       </nav>
 
-      <BusinessAction href={primarySignup} unavailableLabel={null} className="hidden h-12 w-[183px] rounded-lg bg-xenon px-5 text-base font-semibold text-white hover:bg-xenon-600 lg:inline-flex">
+      <BusinessAction link={primarySignup} unavailableLabel={null} className="hidden h-12 rounded-lg bg-xenon px-5 text-base font-semibold text-white hover:bg-xenon-600 lg:inline-flex xl:w-[183px]">
         Get started
       </BusinessAction>
 
       <div className="flex w-full items-center justify-between lg:hidden">
-        <Link href="/" aria-label="Go to Syka home">
+        <Link href={ROUTES.home} aria-label="Go to Syka home">
           <Image
             src={logo}
             className="h-11 w-[112px] object-contain object-left"
@@ -375,7 +326,7 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
         )}
       >
         <div className="flex items-center justify-between border-b border-[#ECEEF5] px-4 py-4">
-          <Link href="/" aria-label="Go to Syka home">
+          <Link href={ROUTES.home} aria-label="Go to Syka home">
             <Image src={SykaLogo} className="h-10 w-auto" alt="Syka Logo" />
           </Link>
           <button
@@ -389,38 +340,7 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
         </div>
 
         <div className="px-4 pt-5">
-          <div className="relative inline-flex items-center rounded-full bg-[#F0F0F0] p-1">
-            <span
-              aria-hidden
-              className={cn(
-                "pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#F9B004]",
-                segmentPillClass,
-              )}
-            />
-            {routeSwitchLinks.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pillAudience === "personal"
-                  : pillAudience === "business";
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsSheetOpen(false)}
-                  className={cn(
-                    "relative z-10 w-20 rounded-full px-2 py-2 text-center text-base leading-4 font-medium active:scale-[0.97]",
-                  segmentLabelTransition,
-                    isActive
-                      ? "text-white"
-                      : "text-[#2C2F54] hover:text-[#1E213F]",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
+          <AudienceSwitch pillAudience={pillAudience} canSlide={canSlide} onNavigate={() => setIsSheetOpen(false)} />
         </div>
 
         <nav className="mt-8 flex flex-col gap-8 px-4 pb-10">

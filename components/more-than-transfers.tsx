@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { businessStyles } from "@/lib/business-styles";
+import { ROUTES } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/animation";
 
@@ -14,7 +15,7 @@ const smallCards = [
     title: "Get Paid Faster, On Your Terms",
     body: "Generate links or invoices, integrate our API, and accept USDT, USDC, and cards globally with funds arriving in seconds.",
     image: GetPaidFaster,
-    href: "/?product=invoicing",
+    href: ROUTES.product("invoicing"),
     background: "bg-[#29aae1] text-white",
     text: "text-white/90",
     link: "text-white",
@@ -23,7 +24,7 @@ const smallCards = [
     title: "Lightning-Flow Transfers",
     body: "Send USDT globally, pay multiple recipients, and automate recurring payments with no banks or delays.",
     image: LightningFlowTransfers,
-    href: "/?product=payments",
+    href: ROUTES.product("payments"),
     background: "bg-[#e4f4fb] text-xenon-gray",
     text: "text-[#657089]",
     link: "text-xenon",
@@ -60,7 +61,7 @@ export default function MoreThanTransfers() {
         <motion.article {...reveal} className="flex flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-[#1377bc] to-[#7953ba] p-6 text-white sm:p-8 lg:min-h-[820px] lg:rounded-[32px]">
           <h3 className={businessStyles.cardHeading}>Spendable Balance</h3>
           <p className={cn(businessStyles.body, "mt-3 max-w-[330px] text-white/90")}>Create secure, disposable virtual debit cards directly from your Syka balance.</p>
-          <Link href="/?product=virtual-card" className={cn(linkStyle, "text-[#55dbe6]")}>Get Now <ArrowRightCircle aria-hidden="true" className="size-4" /></Link>
+          <Link href={ROUTES.product("virtual-card")} className={cn(linkStyle, "text-[#55dbe6]")}>Get Now <ArrowRightCircle aria-hidden="true" className="size-4" /></Link>
           <div className="relative -mx-4 -mb-6 mt-8 h-[300px] sm:-mb-8 sm:h-[340px] lg:mt-auto lg:h-[400px]">
             <Image src={SpendableBalance} alt="Syka virtual debit card and wallet" fill sizes="(max-width: 1023px) 90vw, 550px" placeholder="blur" className="object-contain object-bottom" />
           </div>
@@ -69,7 +70,7 @@ export default function MoreThanTransfers() {
           <div className="flex flex-col justify-center p-8 lg:p-10">
             <h3 className={cn(businessStyles.cardHeading, "max-w-[280px] text-xenon-gray")}>Your Local Presence, Anywhere</h3>
             <p className={cn(businessStyles.body, "mt-3 max-w-[360px] text-[#657089]")}>Hold USDT or USDC, convert when needed, and manage multi-currency (USD, EUR, GBP) balances in real time.</p>
-            <Link href="/?product=virtual-account" className={cn(linkStyle, "text-xenon")}>Get Now <ArrowRightCircle aria-hidden="true" className="size-4" /></Link>
+            <Link href={ROUTES.product("virtual-account")} className={cn(linkStyle, "text-xenon")}>Get Now <ArrowRightCircle aria-hidden="true" className="size-4" /></Link>
           </div>
           <div className="relative mx-6 mt-4 h-[320px] lg:mx-8 lg:mt-10 lg:h-[400px]">
             <Image src={LocalPresence} alt="Syka multi-currency account balances" fill sizes="(max-width: 1023px) 90vw, 520px" placeholder="blur" className="object-contain object-bottom" />

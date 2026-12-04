@@ -1,301 +1,157 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Blocks, Clock3, Code, type LucideIcon } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
+import {
+  Clock01Icon,
+  ComputerAddIcon,
+  KeyframesMultipleAddIcon,
+  SecurityValidationIcon,
+  ShipWheelIcon,
+  SourceCodeIcon,
+} from "@/assets/icons";
 import BusinessAction from "@/components/business/business-action";
-import { businessLinks } from "@/lib/business-links";
-import { Reveal } from "./shared";
+import MarketingCTA from "@/components/marketing-cta";
+import { LINKS } from "@/lib/site-links";
+import ProductHeroShell from "./product-hero-shell";
+import { CONTENT, CTA_BUTTON_CLASS, Reveal } from "./shared";
 
-type FeatureCard = {
-  title: string;
-  description: string;
-  Icon: LucideIcon;
-  bgClass: string;
-  iconColorClass: string;
-  titleColorClass: string;
-  bodyColorClass: string;
-};
+// Developer page, from Figma "Business Prod/API" (node 7732:19755). Copy is word for word.
 
-type Step = {
-  number: string;
-  title: string;
-  description: string;
-};
+type Feature = { title: string; description: string; icon: StaticImageData };
+type Step = { text: string; icon: StaticImageData };
 
-type CodeLine = {
-  content: ReactNode;
-  className?: string;
-};
-
-const featureCards: FeatureCard[] = [
+const features: Feature[] = [
   {
     title: "SDKs in the languages you already use",
-    description: "For JavaScript and Python. Drop in, configure once, go live.",
-    Icon: Code,
-    bgClass: "bg-[#23284F]",
-    iconColorClass: "text-white/75",
-    titleColorClass: "text-white",
-    bodyColorClass: "text-white/72",
+    description: "JavaScript, Python, Curl. Drop in, configure once, go live.",
+    icon: SourceCodeIcon,
   },
   {
     title: "One API For Every Fintech product.",
-    description:
-      "Payments, wallets, virtual accounts, payouts, all accessible from a single integration.",
-    Icon: Blocks,
-    bgClass: "bg-[#EEF3FF]",
-    iconColorClass: "text-[#98A7C4]",
-    titleColorClass: "text-[#1C2433]",
-    bodyColorClass: "text-[#9AA7BC]",
+    description: "Payments, wallets, virtual accounts, payouts, all accessible from a single integration.",
+    icon: KeyframesMultipleAddIcon,
   },
   {
     title: "Production-ready in hours, not weeks",
-    description:
-      "Sandbox environment, full test coverage, and clear docs from day one.",
-    Icon: Clock3,
-    bgClass: "bg-[#2C7FC0]",
-    iconColorClass: "text-white/75",
-    titleColorClass: "text-white",
-    bodyColorClass: "text-white/76",
+    description: "Sandbox environment, full test coverage, and clear docs from day one.",
+    icon: Clock01Icon,
   },
 ];
 
 const steps: Step[] = [
+  { text: "A single Command. Works with Node, Python, or any REST client. No complex setup.", icon: ComputerAddIcon },
   {
-    number: "1",
-    title: "Install the SDK",
-    description:
-      "A single command. Works with Node, Python, or any REST client. No complex setup.",
+    text: "Your key is generated instantly from the dashboard. Sandbox and production keys are separate and clearly labelled.",
+    icon: SecurityValidationIcon,
   },
   {
-    number: "2",
-    title: "Authenticate with your API key",
-    description:
-      "Your key is generated instantly from the dashboard. Sandbox and production keys are separate and clearly labelled.",
-  },
-  {
-    number: "3",
-    title: "Call the endpoint & ship feature",
-    description:
-      "Initiate transfers, check balances, create virtual accounts, all through the same consistent API structure.",
-  },
-];
-
-const codeLines: CodeLine[] = [
-  {
-    className: "text-white/35",
-    content: "// 1. Install npm install syka-sdk",
-  },
-  {
-    content: (
-      <>
-        <span className="text-[#F38ACB]">import</span>{" "}
-        <span className="text-white">syka</span>{" "}
-        <span className="text-[#F38ACB]">from</span>{" "}
-        <span className="text-[#7DD3FC]">&quot;syka-sdk&quot;</span>
-        <span className="text-white">;</span>
-      </>
-    ),
-  },
-  {
-    content: "",
-  },
-  {
-    className: "text-white/35",
-    content: "// 2. Authenticate with Syka()",
-  },
-  {
-    content: (
-      <>
-        <span className="text-[#F38ACB]">const</span>{" "}
-        <span className="text-white">client</span>{" "}
-        <span className="text-[#F38ACB]">=</span>{" "}
-        <span className="text-[#C8B6FF]">new</span>{" "}
-        <span className="text-[#7DD3FC]">Syka</span>
-        <span className="text-white">({"{"}</span>
-      </>
-    ),
-  },
-  {
-    content: (
-      <>
-        <span className="pl-4 text-white">apiKey:</span>{" "}
-        <span className="text-[#7DD3FC]">&quot;sk_live••••••••••••&quot;</span>
-      </>
-    ),
-  },
-  {
-    content: <span className="text-white">{"});"}</span>,
-  },
-  {
-    content: "",
-  },
-  {
-    className: "text-white/35",
-    content: "// 3. Create a cross-border payment",
-  },
-  {
-    content: (
-      <>
-        <span className="text-[#F38ACB]">const</span>{" "}
-        <span className="text-white">payment</span>{" "}
-        <span className="text-[#F38ACB]">=</span>{" "}
-        <span className="text-[#C8B6FF]">await</span>{" "}
-        <span className="text-white">client.</span>
-        <span className="text-[#7DD3FC]">payments.create</span>
-        <span className="text-white">({"{"}</span>
-      </>
-    ),
-  },
-  {
-    content: (
-      <>
-        <span className="pl-4 text-white">amount:</span>{" "}
-        <span className="text-[#FFD580]">12000</span>
-        <span className="text-white">,</span>
-      </>
-    ),
-  },
-  {
-    content: (
-      <>
-        <span className="pl-4 text-white">currency:</span>{" "}
-        <span className="text-[#7DD3FC]">&quot;USD&quot;</span>
-        <span className="text-white">,</span>
-      </>
-    ),
-  },
-  {
-    content: (
-      <>
-        <span className="pl-4 text-white">recipient:</span>{" "}
-        <span className="text-[#7DD3FC]">&quot;cus_guangzhou_01&quot;</span>
-        <span className="text-white">,</span>
-      </>
-    ),
-  },
-  {
-    content: (
-      <>
-        <span className="pl-4 text-white">description:</span>{" "}
-        <span className="text-[#7DD3FC]">
-          &quot;supplier invoice #4812&quot;
-        </span>
-      </>
-    ),
-  },
-  {
-    content: <span className="text-white">{"});"}</span>,
+    text: "Initiate transfers, check balances, create virtual accounts, all through the same consistent API structure.",
+    icon: ShipWheelIcon,
   },
 ];
 
 export default function ApiDocumentationPage() {
   return (
-    <section className="mt-4 px-5 pt-8 pb-16 sm:px-6 md:pt-12 md:pb-24 lg:flex lg:min-h-[95vh] lg:items-center lg:pt-16 lg:pb-32 xl:mt-0 xl:px-0">
-      <div className="mx-auto w-full max-w-[1440px]">
-        <div className="w-full text-center lg:text-left">
-          <h1 className="w-full max-w-[760px] text-5xl leading-[1.1] font-semibold tracking-tight text-[#42536A] md:text-[54px] lg:max-w-[980px] lg:text-[62px] lg:leading-[1.02]">
-            Everything You Need To Ship
-            <br />
-            Payments, <span className="text-xenon">Fast.</span>
-          </h1>
+    <>
+      <ProductHeroShell
+        variant="cream"
+        eyebrow="Payment SDK"
+        title="Developer-friendly Payment SDKs"
+        description="Integrate global payments, wallets and payouts with just a few lines of code."
+        ctaLabel="View Docs"
+        ctaLink={LINKS.apiDocs}
+      >
+        <div className="relative aspect-square w-full max-w-[608px] overflow-hidden rounded-2xl">
+          <Image
+            src="/developer/sdk-hero.jpg"
+            alt="A developer typing on a laptop in front of two monitors showing code"
+            fill
+            priority
+            sizes="(min-width: 1280px) 608px, (min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
+      </ProductHeroShell>
 
-        <Reveal className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8 lg:mt-14 lg:gap-8">
-          {featureCards.map((card) => (
-            <article
-              key={card.title}
-              className={`flex min-h-[240px] flex-col items-center rounded-[22px] p-8 text-center md:items-start md:p-10 md:text-left lg:min-h-[320px] lg:rounded-[28px] lg:p-10 ${card.bgClass}`}
-            >
-              <div
-                className={`inline-flex size-10 items-center justify-center rounded-xl border border-white/40 bg-white/20 lg:size-12 ${card.iconColorClass}`}
-              >
-                <card.Icon className="size-4 lg:size-5" strokeWidth={2.2} />
-              </div>
-              <h2
-                className={`mt-8 w-full text-xl leading-snug font-semibold md:text-2xl lg:text-[32px] lg:leading-[1.08] ${card.titleColorClass}`}
-              >
-                {card.title}
-              </h2>
-              <p
-                className={`mt-4 w-full text-base leading-relaxed md:text-lg lg:leading-[1.75] ${card.bodyColorClass}`}
-              >
-                {card.description}
-              </p>
-            </article>
+      {/* Everything you need (Figma node 7732:19819) */}
+      <section className={CONTENT}>
+        <Reveal>
+          {/* "Pay" is in the Figma text as it stands. */}
+          <h2 className="product-section-title max-w-[1220px] text-xenon-gray xl:leading-[70px]">
+            Pay Everything You Need To Ship
+            <br className="hidden md:block" /> Payments, <span className="text-xenon-brand">Fast</span>
+          </h2>
+        </Reveal>
+
+        <div className="mt-10 grid gap-4 md:grid-cols-3 lg:mt-[52px]">
+          {features.map((feature) => (
+            <Reveal key={feature.title}>
+              <article className="flex h-full min-h-[260px] flex-col rounded-2xl border-[0.5px] border-[#E6F2FB] bg-[#E4F4FB] p-8 lg:min-h-[300px]">
+                <span aria-hidden className="flex size-10 items-center justify-center rounded-lg">
+                  <Image src={feature.icon} alt="" width={24} height={24} />
+                </span>
+                <h3 className="mt-4 text-2xl leading-snug font-bold text-xenon-gray lg:text-[32px] lg:leading-[36px]">{feature.title}</h3>
+                <p className="mt-4 text-base leading-relaxed text-xenon-gray lg:text-lg lg:leading-[26px]">{feature.description}</p>
+              </article>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
+      </section>
 
-        <Reveal className="mt-16 grid items-center gap-12 md:mt-20 lg:mt-28 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] lg:items-center lg:gap-24">
-          <div className="mx-auto w-full text-center lg:mx-0 lg:max-w-[700px] lg:text-left">
-            <p className="mobile-eyebrow text-[#9AA8BA] lg:text-[14px] lg:tracking-[0.2em]">
-              How It Works
-            </p>
-            <h2 className="mobile-section-title mt-4 text-[#42536A] md:text-4xl lg:text-5xl lg:leading-[1.02]">
-              A Few Lines Of Code
-              <br />
-              <span className="text-xenon">Global</span> Payments
-            </h2>
+      {/* How it works, cream band (Figma node 7732:19854) */}
+      <section className="product-panel">
+        <div className={CONTENT}>
+          <div className="product-feature-row">
+            <Reveal>
+              <p className="text-sm leading-[22px] font-semibold text-[#8893A4] uppercase lg:text-lg">How it works</p>
+              <h2 className="product-feature-title mt-4 text-xenon-gray xl:leading-[70px]">
+                A Few Lines Of Code
+                <br />
+                <span className="text-xenon-brand">Global Payments</span>
+              </h2>
 
-            <div className="mx-auto mt-8 max-w-[540px] space-y-6 text-left lg:mx-0 lg:mt-10 lg:max-w-none lg:space-y-6">
-              {steps.map((step) => (
-                <div key={step.title} className="flex items-start gap-4 lg:gap-5">
-                  <div className="mt-1 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-xenon text-xs font-semibold text-white lg:size-7 lg:text-[13px]">
-                    {step.number}
-                  </div>
-                  <div className="w-full">
-                    <p className="w-full text-lg leading-snug font-medium text-[#42536A] md:text-xl lg:text-[24px] lg:leading-[1.25]">
-                      {step.title}
-                    </p>
-                    <p className="mt-2 w-full max-w-[520px] text-base leading-relaxed text-[#9AA7BC] md:text-lg lg:max-w-[620px] lg:leading-[1.7]">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+              <ul className="mt-6 space-y-8">
+                {steps.map((step) => (
+                  <li key={step.text} className="flex items-start gap-6">
+                    <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#4484CD]">
+                      <Image src={step.icon} alt="" width={24} height={24} />
+                    </span>
+                    <p className="text-base leading-relaxed text-xenon-gray lg:text-lg lg:leading-[26px]">{step.text}</p>
+                  </li>
+                ))}
+              </ul>
 
-            <BusinessAction
-              href={businessLinks.docs}
-              className="mt-8 rounded-lg bg-xenon px-8 py-4 text-base font-semibold text-white shadow-[0_14px_24px_rgba(0,142,219,0.25)] hover:bg-xenon-600 lg:mt-10 lg:text-lg"
-            >
-              View full docs
-            </BusinessAction>
-          </div>
+              <BusinessAction link={LINKS.apiDocs} className={`${CTA_BUTTON_CLASS} mt-12!`}>
+                View full docs
+              </BusinessAction>
+            </Reveal>
 
-          <div className="overflow-hidden rounded-[18px] bg-[#141A33] text-white shadow-[0_20px_45px_rgba(18,24,48,0.24)] lg:rounded-[30px]">
-            <div className="flex flex-wrap items-center gap-3 border-b border-white/8 bg-[#0B1024] px-4 py-3 sm:px-5 lg:px-6 lg:py-4">
-              <div className="flex items-center gap-2">
-                <span className="size-2.5 rounded-full bg-[#FF6A6A]" />
-                <span className="size-2.5 rounded-full bg-[#FFD669]" />
-                <span className="size-2.5 rounded-full bg-[#35D07F]" />
+            <Reveal className="order-first lg:order-last">
+              {/* Figma layers a contour tile and a phone mockup on a light blue fill (node 8972:9881). */}
+              <div className="relative aspect-[608/606] w-full max-w-[608px] overflow-hidden rounded-2xl bg-[#E6F2FB]">
+                <Image
+                  src="/developer/contour.png"
+                  alt=""
+                  width={1200}
+                  height={1200}
+                  sizes="(min-width: 1280px) 1200px, 200vw"
+                  className="absolute top-0 left-0 w-[197.4%] max-w-none"
+                />
+                <Image
+                  src="/developer/invoice-phone.png"
+                  alt="A phone showing the Syka invoice history, with paid, active and overdue invoices"
+                  width={2026}
+                  height={1874}
+                  sizes="(min-width: 1280px) 1013px, 167vw"
+                  className="absolute top-[9.65%] left-[-21.55%] w-[166.6%] max-w-none"
+                />
               </div>
-
-              <p className="text-xs font-medium text-white sm:ml-4 lg:text-[14px]">JavaScript</p>
-
-              <p className="ml-auto rounded-lg bg-white/8 px-3 py-1.5 text-xs font-medium text-white/80 lg:px-4 lg:text-[13px]">
-                Preview
-              </p>
-            </div>
-
-            <div className="px-4 py-5 sm:px-5 sm:py-6 lg:px-6 lg:py-8">
-              <div className="overflow-x-auto">
-                <div className="min-w-[440px] lg:min-w-[560px]">
-                  <pre className="font-mono text-[13px] leading-[1.95] whitespace-pre-wrap lg:text-[15px] lg:leading-[2.1]">
-                    {codeLines.map((line, index) => (
-                      <div
-                        key={index}
-                        className={line.className ?? "text-[#D7DDF0]"}
-                      >
-                        {line.content}
-                      </div>
-                    ))}
-                  </pre>
-                </div>
-              </div>
-            </div>
+            </Reveal>
           </div>
-        </Reveal>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <MarketingCTA />
+    </>
   );
 }

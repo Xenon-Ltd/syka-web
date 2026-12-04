@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { type Audience, resolveAudience, routeAudience } from "@/lib/audience";
+import { type Audience, isAudience, resolveAudience, routeAudience } from "@/lib/audience";
 
 const STORAGE_KEY = "syka-audience";
 const CHANGE_EVENT = "syka-audience-change";
@@ -9,7 +9,7 @@ const CHANGE_EVENT = "syka-audience-change";
 function readStored(): Audience | null {
   try {
     const value = window.localStorage.getItem(STORAGE_KEY);
-    return value === "personal" || value === "business" ? value : null;
+    return isAudience(value) ? value : null;
   } catch {
     // Storage is blocked (private mode, site data off). The header then uses the default side.
     return null;

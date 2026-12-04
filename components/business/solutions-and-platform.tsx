@@ -11,7 +11,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import BusinessAction from "./business-action";
-import { businessLinks } from "@/lib/business-links";
+import { LINKS } from "@/lib/site-links";
 import {
   fadeUp,
   staggerContainer,
@@ -103,7 +103,7 @@ export function SolutionsContent({ isInView }: { isInView: boolean }) {
             <span className="text-xenon-brand">Every Institution</span> That
             Moves Money.
           </h2>
-          <BusinessAction href={businessLinks.signup} className={cn(businessStyles.button, "shrink-0 bg-[#413787] text-white hover:bg-[#51469c]")}>
+          <BusinessAction link={LINKS.businessSignup} className={cn(businessStyles.button, "shrink-0 bg-[#413787] text-white hover:bg-[#51469c]")}>
             Get started
           </BusinessAction>
         </motion.div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ROUTES } from "@/lib/site-links";
 
 const buttonBase =
   "inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xenon-brand";
@@ -16,13 +17,13 @@ export default function NotFound() {
         The link may be broken, or the page may have moved. Head back to the homepage to keep exploring Syka.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/" className={`${buttonBase} bg-xenon-brand text-white hover:bg-xenon-700`}>
+        <Link href={ROUTES.home} className={`${buttonBase} bg-xenon-brand text-white hover:bg-xenon-700`}>
           Go to homepage
         </Link>
-        <Link href="/business" className={`${buttonBase} border border-xenon-brand text-xenon-brand hover:bg-xenon-brand/5`}>
+        <Link href={ROUTES.business} className={`${buttonBase} border border-xenon-brand text-xenon-brand hover:bg-xenon-brand/5`}>
           Syka for Business
         </Link>
-        <Link href="/support" className={`${buttonBase} text-xenon-brand hover:bg-xenon-brand/5`}>
+        <Link href={ROUTES.support} className={`${buttonBase} text-xenon-brand hover:bg-xenon-brand/5`}>
           Get help
         </Link>
       </div>

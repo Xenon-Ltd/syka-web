@@ -1,4 +1,5 @@
-import { CONTACT_SUPPORT_HREF, SUPPORT_CATEGORIES, SUPPORT_SEARCH_INDEX, supportArticleHref } from "@/lib/support-content";
+import { SUPPORT_CATEGORIES, SUPPORT_SEARCH_INDEX } from "@/lib/support-content";
+import { ROUTES } from "@/lib/site-links";
 import { ArrowRight, ChevronRight, CircleAlert, IdCard, MessageCircleQuestion, Rocket, Send, ShieldCheck, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -39,7 +40,7 @@ export default function QuickAnswers() {
                 </span>
                 <div>
                   <h3 className="text-xl leading-7 font-semibold text-[#1F1A0B] lg:text-2xl lg:leading-8">
-                    <Link href={`/support/${slug}`} className={`rounded transition-colors hover:text-xenon-brand ${linkFocus}`}>
+                    <Link href={ROUTES.supportCategory(slug)} className={`rounded transition-colors hover:text-xenon-brand ${linkFocus}`}>
                       {title}
                     </Link>
                   </h3>
@@ -53,7 +54,7 @@ export default function QuickAnswers() {
                 {preview.map((article) => (
                   <li key={article.slug}>
                     <Link
-                      href={supportArticleHref(slug, article.slug)}
+                      href={ROUTES.supportArticle(slug, article.slug)}
                       className={`group flex items-center justify-between gap-3 rounded py-3.5 text-base leading-6 text-xenon-gray transition-colors hover:text-xenon-brand ${linkFocus}`}
                     >
                       <span>{article.question}</span>
@@ -64,7 +65,7 @@ export default function QuickAnswers() {
               </ul>
 
               <Link
-                href={`/support/${slug}`}
+                href={ROUTES.supportCategory(slug)}
                 aria-label={`View all ${title.toLowerCase()} articles`}
                 className={`group mt-auto inline-flex items-center gap-2 self-start rounded pt-6 text-base font-semibold text-xenon-brand ${linkFocus}`}
               >
@@ -86,7 +87,7 @@ export default function QuickAnswers() {
             </p>
           </div>
           <Link
-            href={CONTACT_SUPPORT_HREF}
+            href={ROUTES.contactSupport}
             className="inline-flex w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-base font-semibold text-xenon-primary transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Contact support

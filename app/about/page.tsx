@@ -4,19 +4,20 @@ import { CompanyFAQ, DemoButton } from "@/components/company/shared";
 import { Reveal } from "@/components/dropdown-pages/shared";
 import styles from "@/components/company/company.module.css";
 import { metadataForPage } from "@/lib/page-metadata";
+import { ROUTES } from "@/lib/site-links";
 
 export const metadata = metadataForPage({
   title: "About Us",
   description: "Meet Syka: cross-border payments built around how Africa pays. Learn how we help people and businesses pay the world and get paid by it.",
-}, "/about");
+}, ROUTES.about);
 
 const useCases = [
-  { title: "School and university fees", description: "Enter the invoice amount, attach the fee notice, and pay by mobile money or bank transfer. Keep the student and invoice details with the payment.", href: "/#tuition-heading" },
-  { title: "Support family abroad", description: "See the recipient amount and fee before you pay. Send money in your local currency, and your family receives it in theirs.", href: "/?product=payments" },
-  { title: "Pay hospital bills abroad fast", description: "Attach the hospital bill when making your payment, so the information needed for payment clearance is included from the start.", href: "/?product=payments" },
-  { title: "Paying foreign suppliers", description: "Attach the invoice or purchase order from the start. Pay in your local currency while your supplier receives payment in theirs.", href: "/business?product=payments" },
-  { title: "Pay overseas providers and contractors", description: "Pay one clear fee and keep a record of the payment and its purpose to share with your accountant. No foreign-currency account needed.", href: "/business?product=payments" },
-  { title: "Goods and purchases", description: "Attach the invoice or receipt, pay in your local currency, and let the seller receive payment in theirs.", href: "/?product=payments" },
+  { title: "School and university fees", description: "Enter the invoice amount, attach the fee notice, and pay by mobile money or bank transfer. Keep the student and invoice details with the payment.", href: `${ROUTES.home}#tuition-heading` },
+  { title: "Support family abroad", description: "See the recipient amount and fee before you pay. Send money in your local currency, and your family receives it in theirs.", href: ROUTES.product("payments") },
+  { title: "Pay hospital bills abroad fast", description: "Attach the hospital bill when making your payment, so the information needed for payment clearance is included from the start.", href: ROUTES.product("payments") },
+  { title: "Paying foreign suppliers", description: "Attach the invoice or purchase order from the start. Pay in your local currency while your supplier receives payment in theirs.", href: ROUTES.product("payments", "business") },
+  { title: "Pay overseas providers and contractors", description: "Pay one clear fee and keep a record of the payment and its purpose to share with your accountant. No foreign-currency account needed.", href: ROUTES.product("payments", "business") },
+  { title: "Goods and purchases", description: "Attach the invoice or receipt, pay in your local currency, and let the seller receive payment in theirs.", href: ROUTES.product("payments") },
 ];
 
 export default function AboutPage() {

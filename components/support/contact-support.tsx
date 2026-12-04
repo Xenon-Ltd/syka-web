@@ -1,6 +1,6 @@
 "use client";
 
-import { SUPPORT_EMAIL } from "@/lib/support-content";
+import { SUPPORT_EMAIL } from "@/lib/site-links";
 import { useState } from "react";
 
 const fieldClass =

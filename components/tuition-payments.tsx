@@ -4,7 +4,7 @@ import { TuitionDot, TuitionPaymentsImage, TuitionTriangle } from "@/assets/imag
 import Image from "next/image";
 import { motion } from "framer-motion";
 import BusinessAction from "@/components/business/business-action";
-import { personalLinks } from "@/lib/business-links";
+import { LINKS } from "@/lib/site-links";
 import { businessStyles } from "@/lib/business-styles";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/animation";
@@ -81,7 +81,7 @@ export default function TuitionPayments() {
               Syka helps international students pay Tuition Fees securely with better exchange rates and lower fees than traditional banks. Pay school fees with confidence. Get instant quotes, secure transactions, and complete visibility, all in one place.
             </p>
             <BusinessAction
-              href={personalLinks.signup}
+              link={LINKS.personalSignup}
               className="min-h-12 rounded-lg bg-xenon-brand px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_20px_-10px_rgba(19,119,188,0.4)]"
             >
               Pay Tuition Now
