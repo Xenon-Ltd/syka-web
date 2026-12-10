@@ -155,6 +155,12 @@
   }
 }
 
+/* The 404 page renders its own dark header inside its hero (app/not-found.tsx),
+   so the layout's light one (a direct child of body) is hidden there. */
+body:has(> main[data-not-found]) > header {
+  display: none;
+}
+
 /* ── Animation easing curves ─────────────────────────────────── */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

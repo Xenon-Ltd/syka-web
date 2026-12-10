@@ -16,7 +16,7 @@ function useIsAppOnlyRoute() {
 // Pages whose hero renders its own header so the hero background runs behind it.
 // /business also renders the light header itself for its ?product= and
 // ?developer= views, which share the path.
-const ownHeaderRoutes: string[] = [ROUTES.support, ROUTES.business, ROUTES.coverage, ROUTES.merchant];
+const ownHeaderRoutes: string[] = [ROUTES.home, ROUTES.support, ROUTES.business, ROUTES.coverage, ROUTES.merchant];
 
 export function SiteHeader() {
   const pathname = usePathname();

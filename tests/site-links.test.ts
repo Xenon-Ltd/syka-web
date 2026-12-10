@@ -32,7 +32,7 @@ describe("liveItems", () => {
 
 describe("ROUTES", () => {
   it("builds product and developer paths for each side", () => {
-    expect(ROUTES.product("payments")).toBe("/?product=payments");
+    expect(ROUTES.product("payments")).toBe("/personal?product=payments");
     expect(ROUTES.product("payments", "business")).toBe("/business?product=payments");
     expect(ROUTES.developer("api-documentation", "business")).toBe("/business?developer=api-documentation");
   });

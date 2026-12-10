@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { resolveAudience, routeAudience } from "@/lib/audience";
+import { isHomePath, resolveAudience, routeAudience } from "@/lib/audience";
 
 describe("routeAudience", () => {
-  it("fixes the audience on the three landing pages", () => {
-    expect(routeAudience("/")).toBe("personal");
+  it("fixes the audience on the three side landing pages", () => {
+    expect(routeAudience("/personal")).toBe("personal");
     expect(routeAudience("/business")).toBe("business");
     expect(routeAudience("/merchant")).toBe("merchant");
+  });
+
+  it("leaves Home open, so it keeps the last chosen side", () => {
+    expect(routeAudience("/")).toBeNull();
+    expect(isHomePath("/")).toBe(true);
+    expect(isHomePath("/personal")).toBe(false);
   });
 
   it("fixes the merchant audience on the merchant flow pages", () => {
@@ -36,7 +42,7 @@ describe("resolveAudience", () => {
   });
 
   it("uses the landing page side over the stored side", () => {
-    expect(resolveAudience("/", "business")).toBe("personal");
+    expect(resolveAudience("/personal", "business")).toBe("personal");
     expect(resolveAudience("/business", "personal")).toBe("business");
     expect(resolveAudience("/merchant", "personal")).toBe("merchant");
   });

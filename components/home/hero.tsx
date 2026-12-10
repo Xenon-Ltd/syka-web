@@ -5,17 +5,17 @@ import { hero } from "./content";
 import PaymentChip from "./payment-chip";
 
 /** Figma node 8984:9488. The header sits inside the hero so the gradient runs behind it. */
-export default function MerchantHero() {
+export default function HomeHero() {
   return (
     <section
-      aria-labelledby="merchant-hero-heading"
+      aria-labelledby="home-hero-heading"
       className="relative isolate overflow-hidden bg-[linear-gradient(to_bottom,#ffffff_0%,rgba(229,240,248,0.7)_22%,#e5f0f8_100%)]"
     >
       <Header />
 
       <div className="mx-auto max-w-[1100px] px-5 pt-6 text-center sm:px-6 lg:pt-10">
         <h1
-          id="merchant-hero-heading"
+          id="home-hero-heading"
           className="mx-auto max-w-[1040px] text-[36px] leading-[1.15] font-bold tracking-[-0.01em] text-[#3D4756] sm:text-[48px] lg:text-[62px] lg:leading-[75.64px]"
         >
           {hero.heading}
@@ -41,7 +41,7 @@ export default function MerchantHero() {
 
       <div className="relative mx-auto -mt-6 h-[240px] w-full sm:h-[360px] lg:-mt-[95px] lg:h-[506px]">
         <Image
-          src="/merchant/halftone-globe.png"
+          src="/home/halftone-globe.png"
           alt=""
           fill
           priority

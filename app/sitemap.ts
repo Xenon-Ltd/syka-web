@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
     {
+      url: `${baseUrl}${ROUTES.personal}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}${ROUTES.business}`,
       lastModified,
       changeFrequency: "monthly",

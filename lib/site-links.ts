@@ -34,10 +34,11 @@ export const SUPPORT_EMAIL = "support@sykabank.com";
 
 export type Side = "personal" | "business";
 
-const sideRoot = (side: Side) => (side === "personal" ? "/" : "/business");
+const sideRoot = (side: Side) => (side === "personal" ? "/personal" : "/business");
 
 export const ROUTES = {
   home: "/",
+  personal: "/personal",
   business: "/business",
   merchant: "/merchant",
   merchantRegistration: "/merchant/registration",
@@ -80,9 +81,9 @@ export const LINKS = {
   sales: {
     href:
       env(process.env.NEXT_PUBLIC_SYKA_SALES_URL) ??
-      ROUTES.mailto(SUPPORT_EMAIL),
+      "https://calendly.com/syka_hq",
     whenOff: "disable",
-    note: "Falls back to the support email.",
+    note: "Calendly booking page.",
   },
 
   // Apps and docs

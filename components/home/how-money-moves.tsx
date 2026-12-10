@@ -2,12 +2,12 @@ import { Reveal } from "@/components/dropdown-pages/shared";
 import { howMoneyMoves } from "./content";
 
 /** Figma node 8984:9491. The hero's "See how it works" link scrolls here. */
-export default function MerchantHowMoneyMoves() {
+export default function HomeHowMoneyMoves() {
   return (
-    <section id="how-it-works" aria-labelledby="merchant-how-heading" className="scroll-mt-8 bg-[#FCFBF1]">
+    <section id="how-it-works" aria-labelledby="home-how-heading" className="scroll-mt-8 bg-[#FCFBF1]">
       <div className="mx-auto max-w-[1268px] px-5 py-16 sm:px-6 lg:pt-[118px] lg:pb-[92px]">
         <Reveal className="mx-auto max-w-[1120px] text-center">
-          <h2 id="merchant-how-heading" className="text-3xl leading-tight font-bold text-[#3D4756] md:text-[36px] lg:text-[40px] lg:leading-[52px]">
+          <h2 id="home-how-heading" className="text-3xl leading-tight font-bold text-[#3D4756] md:text-[36px] lg:text-[40px] lg:leading-[52px]">
             {howMoneyMoves.heading}
           </h2>
           <p className="mx-auto mt-6 max-w-[536px] text-lg leading-[1.45] text-[#6A7280] lg:text-[20px] lg:leading-[28.8px]">

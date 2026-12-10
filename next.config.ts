@@ -11,7 +11,12 @@ const nextConfig: NextConfig = {
   // The merchant flow moved from /business/merchant to /merchant. Emailed
   // status links still point at the old path.
   async redirects() {
-    return [{ source: "/business/merchant/:path*", destination: "/merchant/:path*", permanent: true }];
+    return [
+      { source: "/business/merchant/:path*", destination: "/merchant/:path*", permanent: true },
+      // The personal page moved from / to /personal. Its product and developer views kept their query strings.
+      { source: "/", has: [{ type: "query", key: "product" }], destination: "/personal", permanent: true },
+      { source: "/", has: [{ type: "query", key: "developer" }], destination: "/personal", permanent: true },
+    ];
   },
   async rewrites() {
     if (!sykaApiUrl) return [];

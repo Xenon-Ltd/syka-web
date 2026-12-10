@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { type Audience, isAudience, resolveAudience, routeAudience } from "@/lib/audience";
+import { type Audience, type PillTarget, isAudience, resolveAudience, routeAudience } from "@/lib/audience";
 
 const STORAGE_KEY = "syka-audience";
 const CHANGE_EVENT = "syka-audience-change";
@@ -51,7 +51,7 @@ export function useAudience(pathname: string): Audience {
 // The side the pill showed on the previous page. Module scope survives
 // client-side navigation but starts empty on a full load, so the server HTML
 // and hydration agree.
-let lastPillAudience: Audience | null = null;
+let lastPillAudience: PillTarget | null = null;
 
 /**
  * Where to draw the pill, and whether it may slide. A new page's header starts
@@ -59,7 +59,7 @@ let lastPillAudience: Audience | null = null;
  * The slide is off for the first frames, so a stored side read after
  * hydration jumps into place instead of sliding without a click.
  */
-export function usePillAudience(audience: Audience) {
+export function usePillAudience(audience: PillTarget) {
   const [from] = useState(() => lastPillAudience);
   const [canSlide, setCanSlide] = useState(false);
 

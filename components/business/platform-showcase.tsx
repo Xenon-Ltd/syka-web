@@ -9,9 +9,11 @@ import {
   CrossBorderPaymentMockup,
   TreasuryDashboardMockup,
   KYCComplianceMockup,
+  MerchantComplianceShield,
 } from "@/assets/images";
 import Image from "next/image";
 import BusinessAction from "./business-action";
+import { type BusinessVariant, VARIANT_CONTENT } from "./variants";
 import { LINKS, ROUTES } from "@/lib/site-links";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -32,7 +34,9 @@ const corridorFlags = [
   { src: MORE, name: "and more countries" },
 ];
 
-export default function PlatformShowcase() {
+export default function PlatformShowcase({ variant }: { variant: BusinessVariant }) {
+  const { platform, kyc } = VARIANT_CONTENT[variant];
+  const isMerchant = variant === "merchant";
   const ref = useRef(null);
   const isInView = useInView(ref, IN_VIEW_OPTS);
 
@@ -74,17 +78,13 @@ export default function PlatformShowcase() {
         >
           <div>
             <h3 className={cn(businessStyles.cardHeading, "text-xenon-gray")}>
-              Syka Merchant Platform
+              {platform.title}
             </h3>
             <p className={cn(businessStyles.body, "mt-4 max-w-[620px] text-[#8893A4]")}>
-              The Syka Merchant Platform is a desktop application for banks,
-              FinTech&apos;s, and FX operators. Your team processes
-              cross-border transactions for clients directly from the
-              platform. We handle the rest: conversion, settlement, payout,
-              and confirmation.
+              {platform.body}
             </p>
             <BusinessAction link={LINKS.sales} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
-              Book a Demo
+              {platform.button}
             </BusinessAction>
           </div>
           {/* On phones the mockups zoom into their top-left so the UI stays legible. */}
@@ -100,6 +100,9 @@ export default function PlatformShowcase() {
           </div>
         </motion.div>
 
+        {/* Merchant shows the platform and compliance rows only. */}
+        {!isMerchant && (
+          <>
         {/* Row 2 — Cross-Border Payment Processing */}
         <motion.div
           initial={{ opacity: 0, transform: "translateY(28px)" }}
@@ -177,6 +180,8 @@ export default function PlatformShowcase() {
             />
           </div>
         </motion.div>
+          </>
+        )}
 
         {/* Row 4 — KYC and Compliance Infrastructure */}
         <motion.div
@@ -187,27 +192,23 @@ export default function PlatformShowcase() {
         >
           <div className="lg:order-2">
             <h3 className={cn(businessStyles.cardHeading, "text-xenon-gray")}>
-              KYC and Compliance Infrastructure
+              {kyc.title}
             </h3>
             <p className={cn(businessStyles.body, "mt-4 max-w-[620px] text-[#8893A4]")}>
-              Syka takes on the compliance burden so your institution does
-              not have to. Every merchant and end customer onboarded through
-              the Syka platform is subject to Syka&apos;s full KYC and AML
-              process, powered by best-in-class identity verification and
-              sanctions screening technology.
+              {kyc.body}
             </p>
             <BusinessAction link={LINKS.sales} className={cn(businessStyles.button, "mt-8 bg-[#413787] text-white hover:bg-xenon-primary/90")}>
-              Talk to Our Compliance Team
+              {kyc.button}
             </BusinessAction>
           </div>
           <div className="relative mx-auto aspect-[573/396] w-full max-w-[573px] lg:order-1 lg:mx-0 lg:aspect-auto lg:max-w-none lg:h-[340px]">
             <Image
-              src={KYCComplianceMockup}
-              alt="KYC and compliance infrastructure connecting exchanges, banks, and platforms"
+              src={isMerchant ? MerchantComplianceShield : KYCComplianceMockup}
+              alt={isMerchant ? "A shield with a check mark inside nested hexagons" : "KYC and compliance infrastructure connecting exchanges, banks, and platforms"}
               fill
               placeholder="blur"
               sizes="(max-width: 1023px) min(100vw, 732px), 50vw"
-              className="object-contain object-left"
+              className={cn("object-contain", isMerchant ? "object-center" : "object-left")}
             />
           </div>
         </motion.div>

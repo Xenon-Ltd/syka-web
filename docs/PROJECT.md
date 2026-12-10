@@ -4,20 +4,24 @@ Next.js 16 (App Router) marketing site for Syka, payment infrastructure for Afri
 React 19, Tailwind 4, Framer Motion, Three.js, Vitest.
 
 ## Pages
-- `/` personal landing page. The same path also serves `?product=` and `?developer=` views.
-- `/business` business landing page, with its own `?product=` and `?developer=` views.
+- `/` Home: institution landing page (Figma "Syka Hompage" `8984:9486`). Sections in `components/home/`; copy in `content.ts`. `/?product=` and `/?developer=` redirect (308) to `/personal`.
+- `/personal` personal landing page. Also serves the `?product=` and `?developer=` views.
+- `/business` business landing page (Figma `4817:14602`), with its own `?product=` and `?developer=` views.
+- 404 page (`app/not-found.tsx`): the Business/Merchant dark hero (navy into the purple wavy background) with a half globe (`HeroGlobe`, `framing="full"`, cropped by the section edge). It renders its own dark header; `body:has(> main[data-not-found]) > header` in `app/globals.css` hides the layout's light one. The globe is not interactive there.
 - `/support` help hub. Also legal pages, cookies and data security.
 - `/about` company story, payment use cases, and shared card FAQs.
 - `/careers` team culture and hiring process; currently shows no open roles.
 - `/coverage` supported-country directory and on-request corridor enquiries. Uses `lib/countries.ts` until approved live/on-request classifications are supplied.
-- `/merchant` merchant landing page for institutions (Figma `8984:9486` in `Syka Website Pages (Copy)`). Sections in `components/merchant-landing/`; copy in `content.ts`.
+- `/merchant` merchant landing page for institutions (Figma `9102:10232`). It shares its sections with `/business` (`components/business/`). Copy that differs between the two is in `components/business/variants.ts`.
 - `/merchant/registration`, `/merchant/application/[token]`, `/merchant/recover`, `/merchant/download`: merchant application flow. These show no site header or footer. They moved from `/business/merchant/*`; `next.config.ts` sends 308 redirects from the old paths, so emailed status links still work.
 
 ## Done
 - Personal hero: centered copy, then two example transfer cards (Ghana sender, UK recipient) in front of a grey dotted half globe (`components/hero.tsx`, `components/hero-half-globe/`).
-- Navbar: a Personal / Business / Merchant switch; the Personal segment holds the yellow home icon (`components/layout/audience-switch.tsx`). Developers shows on every side.
+- Navbar: a Home icon plus a Personal / Business / Merchant switch (`components/layout/audience-switch.tsx`). The icon (lucide `House`) links to `/` and is a switch segment like the others: yellow pill only when active. Developers shows on every side.
 - API documentation page (`?developer=api-documentation`) built from Figma "Business Prod/API" (node `7732:19755`): cream product hero with photo, feature cards, cream "How it works" band, final CTA. Images in `public/developer/`, icons in `assets/icons/developer/`. Both buttons use `LINKS.apiDocs`. `ProductHeroShell` takes an optional `ctaLink`.
-- Merchant landing page from Figma, with the logo strip, countries, CTA, FAQ and footer reused.
+- Home page from Figma, with the logo strip, countries, CTA, FAQ and footer reused. The "One payments platform" cards use illustrations exported from Figma at 1x (`public/home/`). The Figma "Why now" section is hidden, so Home leaves it out.
+- Business and Merchant share `BusinessHeroSolutions`, `PlatformShowcase`, `PricingComparison` and `variants.ts`. Business: 4 institution cards, 4 platform rows, 7 FAQ questions. Merchant: 3 cards, 2 platform rows, 5 FAQ questions.
+- Logo strip (`components/business/companies-marquee.tsx`): Bridge, Onramp.money, Echo Money, OwlTing, WorkesAppz, Swipelux, Levl, Mural, TransFi (Figma node `9102:10094`). JS Squared, SonaQode and Mary Health were removed; their files stay in `assets/images/partners/`. Partna and Swychr were removed in Dec 2026. The Bridge, Echo Money and TransFi PNGs come from each company's own site, trimmed to the logo edge.
 - Business hero globe (`components/business/globe-scene.ts`).
 - Coverage reuses the Business `HeroGlobe` with a large sphere cropped at the right and bottom of the hero; it shares the animation and reduced-motion fallback.
 - Company, Careers, and Coverage pages from `newpages/` and Figma. Shared layout in `components/company/`; approved card answers in `lib/card-faq.ts` also used by Virtual Cards.
@@ -27,7 +31,9 @@ React 19, Tailwind 4, Framer Motion, Three.js, Vitest.
 - Every destination is in `lib/site-links.ts`. `ROUTES` holds the site's pages. `LINKS` holds destinations that can be missing or switched off: sign-up, sales, store badges, API docs, merchant app builds, company and legal pages.
 - Each `LINKS` entry has a default `href`, an optional `enabled: false` switch, and `whenOff`: `"disable"` (greyed button) or `"hide"` (no button). Menus and the footer always leave out links that are not live.
 - The `NEXT_PUBLIC_SYKA_*` env vars still override the defaults. They are fixed at build time, so a change needs a redeploy.
+- `LINKS.sales` defaults to the Calendly booking page (`https://calendly.com/syka_hq`). All "Book a demo", "Talk to our team" and "Contact Sales" buttons use it. `NEXT_PUBLIC_SYKA_SALES_URL` overrides it.
 - Buttons take `<BusinessAction link={LINKS.x}>`; lists use `liveItems()`. `SUPPORT_EMAIL` is also defined there.
+- Store badges (`components/business/store-badges.tsx`): the Apple file is Apple's official SVG; the Google file has the current Play logo. Both share one height. A badge with no store URL is not clickable but keeps full colour.
 - `npm run links` prints each link's state with the local env. `tests/site-links.test.ts` checks the URL formats and that every entry is used.
 
 ## Personal hero: how it works
@@ -38,20 +44,26 @@ React 19, Tailwind 4, Framer Motion, Three.js, Vitest.
 
 ## Decisions
 - Motion rules: Tailwind 4 `translate-*`/`scale-*` set the CSS `translate`/`scale` properties, so a transition must list `translate` or `scale`, not `transform`. Buttons get press feedback from a global `scale: 0.97` rule; a button that sets its own transition must include `scale`. CTA links get it from `BusinessAction`. Scroll reveals use `Reveal` (`components/dropdown-pages/shared.tsx`) or `lib/animation.ts` presets, with `transform` strings rather than Framer `x`/`y`. Support and legal pages have no reveals on purpose. Reduced motion keeps fades and colour changes and drops movement (`app/globals.css`).
-- Header Personal/Business/Merchant switch: only `/` (Personal), `/business/*` (Business) and `/merchant/*` (Merchant) set the side. All other pages keep the visitor's last side (`localStorage` key `syka-audience`, default Personal). The rule is in `lib/audience.ts`; the hook is `components/layout/use-audience.ts`. The Developers menu, product links and Get started link follow the same side.
+- Header switch: only `/personal`, `/business/*` and `/merchant/*` set the side. Home (`/`) shows the pill under the Home icon, keeps the last side for its menus, and uses the Business links. All other pages keep the visitor's last side (`localStorage` key `syka-audience`, default Personal). The rule is in `lib/audience.ts`; the hook is `components/layout/use-audience.ts`. The Developers menu, product links and Get started link follow the same side.
+- Cream product heroes (`.product-hero-cream`, in `app/marketing-layout.css`) paint their cream 300px above the section, so it also fills the header area. A fixed offset left a white strip at the top on the API documentation page.
 - Hero uses the global light header. A dark hero was prototyped and dropped.
 - The Merchant side has no product or developer pages; its menus, "Get started" and footer use the Business links.
-- Switch: the home icon sits inside the Personal segment and keeps the Figma yellow, so the active side is a white pill. Figma shows no active state. Segment widths are fixed (124/86/86px), so the pill moves by those offsets.
-- `/merchant` renders the header inside its hero (`ownHeaderRoutes`), so the hero gradient runs behind it.
-- Merchant "Why now" cards: Figma leaves an empty area. A large lucide icon, with no background or border, runs into the lower right corner and the card edge crops it. It stays until illustrations arrive.
+- Switch: the active side is a yellow (#F9B004) pill, the same pill for the Home icon. Figma shows no active state. Segment widths are fixed (86/86/86px), so the pill moves by those offsets.
+- `/`, `/business` and `/merchant` render the header inside their hero (`ownHeaderRoutes`), so the hero background runs behind it.
 - Old Three.js phone globe and its phone screens were deleted (in git history).
 - `assets/images/phone-with-frame.png` is no longer used by any code.
 
 ## Open questions
 - API page: the Figma heading reads "Pay Everything You Need To Ship Payments, Fast". "Pay" looks like a leftover; kept as in Figma until confirmed.
 - API page: the hero subtext uses the shared product-hero grey (#8893A4); Figma uses #3D4756.
-- `/merchant`: Figma heads the countries section "Countries We Currently Support"; the shared component says "Supported Corridors". Site copy kept.
-- `/merchant`: the final CTA ("Stop Paying The Geography Tax." with store badges) is entrepreneur copy, as in Figma. Confirm it suits institutions.
+- Home: Figma heads the countries section "Countries We Currently Support"; the Home page shows "Supported Corridors". Site copy kept.
+- Home: the final CTA ("Stop Paying The Geography Tax.") is entrepreneur copy, as in Figma. Confirm it suits institutions.
+- Business FAQ: Figma has 7 questions but an answer for one ("What documents do I need?"). The FAQ hides a question with no answer, so Business shows 2 until copy arrives.
+- Business: the Figma fourth institution card repeats "Rural Banks & Credit Unions". The site keeps "Corporates & Treasury Teams".
+- Hero line "Over 3000 businesses in 7+ countries": Figma says "7 countries". Site copy kept.
+- Home illustrations are 1x exports from Figma. Re-export at 2x for sharp screens.
+- Merchant and Business lower sections show blank in a static screenshot until scrolled (reveal animations). Only Home was checked visually, plus the Merchant hero.
+- Old `/` links with a hash (for example `/#how-it-works`) now land on Home, not Personal. Internal links were updated. External links need a check.
 - Backend email templates may build `/business/merchant/...` links. Redirects cover them; update the templates to `/merchant/...`.
 - Mobile layout of the lower `/merchant` sections is not yet checked in a real browser.
 - Remove `phone-with-frame.png`?

@@ -1,40 +1,31 @@
 import type { Metadata } from "next";
-import { ROUTES } from "@/lib/site-links";
-import CompaniesMarquee from "@/components/business/companies-marquee";
+import BusinessHeroSolutions from "@/components/business/business-hero-solutions";
+import PlatformShowcase from "@/components/business/platform-showcase";
+import PricingComparison from "@/components/business/pricing-comparison";
+import { VARIANT_CONTENT } from "@/components/business/variants";
 import CountriesSupported from "@/components/countries-supported";
 import FrequentlyAskedQuestions from "@/components/frequently-asked-questions";
 import MarketingCTA from "@/components/marketing-cta";
-import MerchantBridge from "@/components/merchant-landing/bridge";
-import MerchantHero from "@/components/merchant-landing/hero";
-import MerchantHowMoneyMoves from "@/components/merchant-landing/how-money-moves";
-import MerchantInstitutions from "@/components/merchant-landing/institutions";
-import MerchantWhyNow from "@/components/merchant-landing/why-now";
 import { businessStyles } from "@/lib/business-styles";
+import { ROUTES } from "@/lib/site-links";
 
 export const metadata: Metadata = {
-  title: "Cross-border payment rails for African institutions",
+  title: "Payment infrastructure for African institutions",
   description:
-    "Rural banks, microfinance institutions and credit unions send and receive payments within Africa and worldwide, under their own brand.",
+    "Trusted by financial institutions across Africa and the Caribbean. Built on stablecoin rails, with enterprise-grade compliance.",
   alternates: { canonical: ROUTES.merchant },
 };
 
 export default function MerchantPage() {
+  const { ctaHeading, faq } = VARIANT_CONTENT.merchant;
   return (
-    <main className="marketing-page merchant-page">
-      {/* Figma stacks these bands with no gap; the page gap starts after them. */}
-      <div className="flex flex-col">
-        <MerchantHero />
-        <div className="flex justify-center px-5 pt-4 sm:px-6 lg:pt-[77px]">
-          <CompaniesMarquee />
-        </div>
-        <MerchantBridge />
-        <MerchantHowMoneyMoves />
-        <MerchantInstitutions />
-        <MerchantWhyNow />
-      </div>
+    <main className="marketing-page business-page">
+      <BusinessHeroSolutions variant="merchant" />
+      <PlatformShowcase variant="merchant" />
+      <PricingComparison />
       <CountriesSupported variant="business" headingClassName={businessStyles.sectionHeading} />
-      <MarketingCTA />
-      <FrequentlyAskedQuestions variant="business" appearance="product" />
+      <MarketingCTA variant="business" heading={ctaHeading} />
+      <FrequentlyAskedQuestions variant="business" items={faq} />
     </main>
   );
 }

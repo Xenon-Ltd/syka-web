@@ -26,13 +26,14 @@ export { default as ForCrossBorderBusinesses } from "./cross-border-businesses.p
 export { default as ForSMEsAndStartupsBiz } from "./sme-startup.png";
 
 // company logo marquee (components/business/companies-marquee.tsx)
-export { default as PartnerPartna } from "./partners/partna.png";
+export { default as PartnerBridge } from "./partners/bridge.png";
+export { default as PartnerEchoMoney } from "./partners/echo-money.png";
+export { default as PartnerTransFi } from "./partners/transfi.png";
 export { default as PartnerOwlTing } from "./partners/owlting.png";
 export { default as PartnerSwipelux } from "./partners/swipelux.png";
-export { default as PartnerSwyChr } from "./partners/swychr.png";
-export { default as PartnerJSSquared } from "./partners/js-squared.png";
-export { default as PartnerSonaQode } from "./partners/sonaqode.png";
-export { default as PartnerMaryHealthIcon } from "./partners/mary-health-icon.jpg";
+export { default as PartnerOnramp } from "./partners/onramp.png";
+export { default as PartnerLevl } from "./partners/levl.png";
+export { default as PartnerMural } from "./partners/mural.png";
 export { default as PartnerWorkesAppzIcon } from "./partners/workesappz-icon.png";
 
 // business — platform showcase mockups
@@ -73,3 +74,4 @@ export { default as InvoicingUseCase } from "./invoicing-usecase.jpg";
 export { default as InvoicingHero } from "./invoicing-hero.jpg";
 export { default as InvoicingDetailsAttached } from "./invoicing-details-attached.png";
 export { default as HeroGlobeImage } from "./hero-globe.png";
+export { default as MerchantComplianceShield } from "./merchant-compliance-shield.png";

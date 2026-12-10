@@ -14,7 +14,7 @@
 .product-hero-copy > p:first-child { font-size: 18px; line-height: 22px; text-transform: uppercase; color: #8893a4; }
 .product-hero-description { margin-top: 24px; font-size: 20px; line-height: 31.2px; color: #8893a4; }
 .product-hero-copy button { margin-top: 24px; }
-.product-hero-cream::before { content: ""; position: absolute; inset: -40px 0 0; z-index: -1; background: #fcfbf1; }
+.product-hero-cream::before { content: ""; position: absolute; inset: -300px 0 0; z-index: -1; background: #fcfbf1; }
 .product-hero-visual { width: 100%; min-width: 0; max-width: 608px; margin-inline: auto; }
 .marketing-cta-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 64px 24px; min-height: 420px; }
 .marketing-cta-title { font-size: 36px; font-weight: 700; line-height: 1.15; }
@@ -52,7 +52,7 @@
   .product-invoicing { margin-top: -90px; }
   .product-hero-inner { min-height: 775px; grid-template-columns: 547px 608px; justify-content: space-between; gap: 32px; }
   .product-hero-cream .product-hero-inner { min-height: 721px; }
-  .product-hero-cream::before { top: -89px; bottom: -41px; }
+  .product-hero-cream::before { bottom: -41px; }
   .product-hero-copy { margin: 0; text-align: left; }
   .product-hero-copy h1 { font-size: 62px; line-height: 70.6px; }
   .product-hero-description { max-width: 507px; }

@@ -15,7 +15,7 @@ const ENTITY_STATEMENT =
 export default function SiteFooter({ variant }: { variant: "personal" | "business" | "legal" }) {
   const isBusiness = variant !== "personal";
   const side = isBusiness ? "business" : "personal";
-  const basePath = isBusiness ? ROUTES.business : ROUTES.home;
+  const basePath = isBusiness ? ROUTES.business : ROUTES.personal;
   const company: FooterLink[] = liveItems([
     { label: "About Us", link: LINKS.about },
     { label: "Coverage", link: LINKS.coverage },

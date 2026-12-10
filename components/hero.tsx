@@ -77,7 +77,7 @@ function Hero() {
             <BusinessAction link={LINKS.personalSignup} className="min-h-12 rounded-lg bg-xenon-brand px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_20px_-10px_rgba(19,119,188,0.4)] sm:w-fit">
               Get Started for free
             </BusinessAction>
-            <BusinessAction href={`${ROUTES.home}#how-it-works`} className="min-h-12 rounded-lg border border-[#D0ECFF] px-6 py-3 text-sm font-semibold text-xenon-sky hover:bg-[#F5F8FC] sm:w-fit">
+            <BusinessAction href={`${ROUTES.personal}#how-it-works`} className="min-h-12 rounded-lg border border-[#D0ECFF] px-6 py-3 text-sm font-semibold text-xenon-sky hover:bg-[#F5F8FC] sm:w-fit">
               See How It Works
             </BusinessAction>
           </motion.div>

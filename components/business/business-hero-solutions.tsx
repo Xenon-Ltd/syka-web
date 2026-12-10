@@ -10,6 +10,7 @@ import { BusinessHeroCopy } from "./business-hero";
 import BusinessTagline from "./business-tagline";
 import HeroGlobe from "./hero-globe";
 import { SolutionsContent } from "./solutions-and-platform";
+import { type BusinessVariant, VARIANT_CONTENT } from "./variants";
 
 // --globe is the globe's square size. Its sphere has a radius of
 // --globe / 2 / 1.18 (see FULL_FIT in globe-scene), so its top sits
@@ -34,7 +35,7 @@ function WavyBackground() {
  * then the white tagline section, then Solutions. The sphere starts under the
  * hero buttons, and the navy hero background fades into purple across it.
  */
-export default function BusinessHeroSolutions() {
+export default function BusinessHeroSolutions({ variant }: { variant: BusinessVariant }) {
   const heroRef = useRef(null);
   const solutionsRef = useRef(null);
   const heroInView = useInView(heroRef, IN_VIEW_OPTS);
@@ -59,7 +60,7 @@ export default function BusinessHeroSolutions() {
               the navy background runs behind the navigation. */}
           <Header tone="dark" />
 
-          <BusinessHeroCopy isInView={heroInView} />
+          <BusinessHeroCopy isInView={heroInView} variant={variant} />
 
           {/* Pulled up so the sphere's top meets the hero buttons. */}
           <motion.div
@@ -73,7 +74,7 @@ export default function BusinessHeroSolutions() {
         </div>
       </section>
 
-      <BusinessTagline />
+      <BusinessTagline variant={variant} />
 
       <section
         ref={solutionsRef}
@@ -82,7 +83,7 @@ export default function BusinessHeroSolutions() {
       >
         <WavyBackground />
         <div className="mx-auto max-w-[1268px] px-5 py-16 sm:px-6 md:py-24 lg:py-32 xl:pb-[255px]">
-          <SolutionsContent isInView={solutionsInView} />
+          <SolutionsContent isInView={solutionsInView} institutions={VARIANT_CONTENT[variant].institutions} />
         </div>
       </section>
     </>

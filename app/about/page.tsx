@@ -12,7 +12,7 @@ export const metadata = metadataForPage({
 }, ROUTES.about);
 
 const useCases = [
-  { title: "School and university fees", description: "Enter the invoice amount, attach the fee notice, and pay by mobile money or bank transfer. Keep the student and invoice details with the payment.", href: `${ROUTES.home}#tuition-heading` },
+  { title: "School and university fees", description: "Enter the invoice amount, attach the fee notice, and pay by mobile money or bank transfer. Keep the student and invoice details with the payment.", href: `${ROUTES.personal}#tuition-heading` },
   { title: "Support family abroad", description: "See the recipient amount and fee before you pay. Send money in your local currency, and your family receives it in theirs.", href: ROUTES.product("payments") },
   { title: "Pay hospital bills abroad fast", description: "Attach the hospital bill when making your payment, so the information needed for payment clearance is included from the start.", href: ROUTES.product("payments") },
   { title: "Paying foreign suppliers", description: "Attach the invoice or purchase order from the start. Pay in your local currency while your supplier receives payment in theirs.", href: ROUTES.product("payments", "business") },

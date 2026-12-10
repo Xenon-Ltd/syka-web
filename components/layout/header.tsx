@@ -34,6 +34,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AudienceSwitch from "@/components/layout/audience-switch";
 import { useAudience, usePillAudience } from "@/components/layout/use-audience";
+import { isHomePath } from "@/lib/audience";
 import React, { useEffect, useRef, useState } from "react";
 
 type DropdownItem = {
@@ -87,9 +88,10 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
   const menuPanelRef = useRef<HTMLDivElement>(null);
   const wasMenuOpenRef = useRef(false);
   const audience = useAudience(pathname);
-  const { pillAudience, canSlide } = usePillAudience(audience);
-  // The merchant side has no product or developer pages of its own; it uses the business ones.
-  const isBusinessSide = audience !== "personal";
+  const isHome = isHomePath(pathname);
+  const { pillAudience, canSlide } = usePillAudience(isHome ? "home" : audience);
+  // Home and the merchant side have no product or developer pages of their own; they use the business ones.
+  const isBusinessSide = isHome || audience !== "personal";
   const isDark = tone === "dark";
   const logo = isDark ? SykaLogoWhite : SykaLogo;
   const primarySignup = isBusinessSide ? LINKS.businessSignup : LINKS.personalSignup;
@@ -201,7 +203,7 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
             alt="Syka Logo"
           />
         </Link>
-        <AudienceSwitch pillAudience={pillAudience} canSlide={canSlide} />
+        <AudienceSwitch pillAudience={pillAudience} canSlide={canSlide} tone={tone} />
       </div>
 
       <nav ref={dropdownContainerRef} className="hidden lg:block">

@@ -11,6 +11,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import BusinessAction from "./business-action";
+import { type Institution, VARIANT_CONTENT } from "./variants";
 import { LINKS } from "@/lib/site-links";
 import {
   fadeUp,
@@ -19,35 +20,11 @@ import {
   EASE_OUT,
 } from "@/lib/animation";
 
-type Institution = {
-  title: string;
-  body: string;
-};
-
-const institutions: Institution[] = [
-  {
-    title: "Rural Banks & Credit Unions",
-    body: "Offer your customers fast, affordable cross-border payments without building the infrastructure yourself. Syka's merchant platform integrates directly into your operations. Your tellers process transactions, we handle everything underneath.",
-  },
-  {
-    title: "Fintechs & Payment Companies",
-    body: "Power your cross-border product with Syka's API and settlement infrastructure. White-label our platform or build on top of our rails. Launch faster, stay compliant, and scale without limits.",
-  },
-  {
-    title: "FX Operators & Exchange Bureaus",
-    body: "Licensed FX operators use Syka's merchant platform to digitize client transactions, automate settlement workflows, and access competitive stablecoin-powered rates, without changing how they serve their clients.",
-  },
-  {
-    title: "Corporates & Treasury Teams",
-    body: "Institutions moving money across borders use Syka to consolidate payouts, manage multi-currency balances, and earn yield on idle funds, all from a single platform.",
-  },
-];
-
 /**
  * Solutions heading, dashboard mockup and the institution cards. The parent
  * owns the background and outer spacing.
  */
-export function SolutionsContent({ isInView }: { isInView: boolean }) {
+export function SolutionsContent({ isInView, institutions }: { isInView: boolean; institutions: Institution[] }) {
   return (
     <>
       {/* Solutions header + dashboard mockup, over wavy backdrop */}
@@ -109,13 +86,13 @@ export function SolutionsContent({ isInView }: { isInView: boolean }) {
         </motion.div>
 
         <div className="mt-10 space-y-6 lg:mt-12">
-          {[institutions.slice(0, 2), institutions.slice(2, 4)].map(
+          {[institutions.slice(0, 2), institutions.slice(2, 4)].filter((row) => row.length > 0).map(
             (row, rowIndex) => (
               <div
                 key={rowIndex}
-                className={`grid gap-6 sm:grid-cols-2 lg:gap-6 ${rowIndex === 0
-                  ? "xl:grid-cols-[718px_478px]"
-                  : "xl:grid-cols-[478px_718px]"
+                className={`grid gap-6 lg:gap-6 ${row.length === 1
+                  ? ""
+                  : `sm:grid-cols-2 ${rowIndex === 0 ? "xl:grid-cols-[718px_478px]" : "xl:grid-cols-[478px_718px]"}`
                   }`}
               >
                 {row.map((institution, i) => {
@@ -130,7 +107,7 @@ export function SolutionsContent({ isInView }: { isInView: boolean }) {
                         ease: EASE_OUT,
                         delay: index * 0.08,
                       }}
-                      className="relative flex flex-col overflow-hidden rounded-2xl bg-[#1377bc] p-8 text-white md:p-10 xl:min-h-[398px] lg:rounded-2xl [&:nth-child(2)]:bg-[#29aae1]"
+                      className="relative flex flex-col overflow-hidden rounded-2xl bg-[#1377bc] p-8 text-white md:p-10 xl:min-h-[398px] lg:rounded-2xl [&:nth-child(2)]:bg-[#29aae1] [&:only-child]:bg-[#29aae1]"
                     >
                       <Image
                         src={WavyBackgroundDesign}
@@ -173,7 +150,7 @@ export default function SolutionsAndPlatform() {
       />
 
       <div className={cn(businessStyles.sectionSpacing, "relative z-0 mx-auto max-w-[1268px] px-5 sm:px-6")}>
-        <SolutionsContent isInView={isInView} />
+        <SolutionsContent isInView={isInView} institutions={VARIANT_CONTENT.business.institutions} />
       </div>
     </section>
   );

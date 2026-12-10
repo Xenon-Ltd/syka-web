@@ -1,77 +1,42 @@
 import type { Metadata } from "next";
-import BuiltOnStability from "@/components/built-on-stability";
+import CompaniesMarquee from "@/components/business/companies-marquee";
 import CountriesSupported from "@/components/countries-supported";
-import {
-  DEVELOPER_COMPONENTS,
-  parseDeveloperSlug,
-} from "@/components/dropdown-pages/developer-config";
-import {
-  parseProductSlug,
-  PRODUCT_COMPONENTS,
-} from "@/components/dropdown-pages/product-config";
-import EndToEndSecurity from "@/components/end-to-end-security";
-import GetAPersonalAccount from "@/components/get-a-personal";
-import Hero from "@/components/hero";
-import MoreThanTransfers from "@/components/more-than-transfers";
-import SocialProof from "@/components/social-proof";
-import SolutionsThatFit from "@/components/solutions-that-fit";
-import TuitionPayments from "@/components/tuition-payments";
-import MarketingCTA from "@/components/marketing-cta";
 import FrequentlyAskedQuestions from "@/components/frequently-asked-questions";
-import { developerCanonical, developerPageMetadata, metadataForPage, productCanonical, productPageMetadata } from "@/lib/page-metadata";
+import MarketingCTA from "@/components/marketing-cta";
+import HomeBridge from "@/components/home/bridge";
+import HomeHero from "@/components/home/hero";
+import HomeHowMoneyMoves from "@/components/home/how-money-moves";
+import HomeInstitutions from "@/components/home/institutions";
+import HomeProductOverview from "@/components/home/product-overview";
+import { businessStyles } from "@/lib/business-styles";
+import { ROUTES } from "@/lib/site-links";
 
-type HomePageProps = {
-  searchParams?: Promise<{
-    developer?: string | string[];
-    product?: string | string[];
-  }>;
+export const metadata: Metadata = {
+  title: "Cross-border payment rails for African institutions",
+  description:
+    "Rural banks, microfinance institutions and credit unions send and receive payments within Africa and worldwide, under their own brand.",
+  alternates: { canonical: ROUTES.home },
 };
 
-export default async function Home({ searchParams }: HomePageProps) {
-  const resolvedSearchParams = await searchParams;
-  const selectedProduct = parseProductSlug(resolvedSearchParams?.product);
-  const selectedDeveloper = parseDeveloperSlug(resolvedSearchParams?.developer);
-  const SelectedProductComponent = selectedProduct
-    ? PRODUCT_COMPONENTS[selectedProduct]
-    : null;
-  const SelectedDeveloperComponent = selectedDeveloper
-    ? DEVELOPER_COMPONENTS[selectedDeveloper]
-    : null;
-  if (SelectedProductComponent) {
-    return <main className={`marketing-page product-page product-${selectedProduct}`}><SelectedProductComponent /></main>;
-  }
-
-  if (SelectedDeveloperComponent) {
-    return <main className="marketing-page developer-page"><SelectedDeveloperComponent /></main>;
-  }
-
+export default function HomePage() {
   return (
-    <main className="marketing-page personal-page">
-      <Hero />
-      <GetAPersonalAccount />
-      <MoreThanTransfers />
-      <EndToEndSecurity />
-      <BuiltOnStability />
-      <TuitionPayments />
-      <SolutionsThatFit />
-      <SocialProof headingClassName="md:text-[36px] lg:text-[40px] lg:leading-[48px]" />
-      <CountriesSupported variant="personal" headingClassName="md:text-[36px] lg:text-[40px] lg:leading-[50px]" />
+    <main className="marketing-page home-page">
+      {/* Figma stacks these bands with no gap; the page gap starts after them. */}
+      <div className="flex flex-col">
+        <HomeHero />
+        <div className="flex justify-center px-5 pt-4 sm:px-6 lg:pt-[77px]">
+          <CompaniesMarquee />
+        </div>
+        <HomeBridge />
+      </div>
+      <HomeProductOverview />
+      <div className="flex flex-col">
+        <HomeHowMoneyMoves />
+        <HomeInstitutions />
+      </div>
+      <CountriesSupported variant="business" headingClassName={businessStyles.sectionHeading} />
       <MarketingCTA />
-      <FrequentlyAskedQuestions />
+      <FrequentlyAskedQuestions variant="business" appearance="product" />
     </main>
   );
-}
-
-export async function generateMetadata({ searchParams }: HomePageProps): Promise<Metadata> {
-  const resolvedSearchParams = await searchParams;
-  const selectedProduct = parseProductSlug(resolvedSearchParams?.product);
-  const selectedDeveloper = parseDeveloperSlug(resolvedSearchParams?.developer);
-  if (selectedProduct) return metadataForPage(productPageMetadata[selectedProduct], productCanonical(selectedProduct));
-  if (selectedDeveloper) return metadataForPage(developerPageMetadata[selectedDeveloper], developerCanonical(selectedDeveloper));
-
-  return {
-    title: "Payment infrastructure for African entrepreneurs",
-    description: "Send, receive, and store value globally with Syka's modern payment infrastructure.",
-    alternates: { canonical: "/" },
-  };
 }

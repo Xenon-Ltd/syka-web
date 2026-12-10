@@ -12,8 +12,9 @@ import {
   parseProductSlug,
   PRODUCT_COMPONENTS,
 } from "@/components/dropdown-pages/product-config";
-import BusinessCTA from "@/components/business/business-cta";
-import BusinessFAQ from "@/components/business/business-faq";
+import FrequentlyAskedQuestions from "@/components/frequently-asked-questions";
+import MarketingCTA from "@/components/marketing-cta";
+import { VARIANT_CONTENT } from "@/components/business/variants";
 import Header from "@/components/layout/header";
 import { businessStyles } from "@/lib/business-styles";
 import { developerCanonical, developerPageMetadata, metadataForPage, productCanonical, productPageMetadata } from "@/lib/page-metadata";
@@ -56,12 +57,12 @@ export default async function BusinessPage({ searchParams }: BusinessPageProps) 
 
   return (
     <main className="marketing-page business-page">
-      <BusinessHeroSolutions />
-      <PlatformShowcase />
+      <BusinessHeroSolutions variant="business" />
+      <PlatformShowcase variant="business" />
       <PricingComparison />
       <CountriesSupported variant="business" headingClassName={businessStyles.sectionHeading} />
-      <BusinessCTA />
-      <BusinessFAQ />
+      <MarketingCTA variant="business" heading={VARIANT_CONTENT.business.ctaHeading} />
+      <FrequentlyAskedQuestions variant="business" items={VARIANT_CONTENT.business.faq} />
     </main>
   );
 }

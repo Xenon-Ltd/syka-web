@@ -1,16 +1,19 @@
 import {
-  PartnerJSSquared,
-  PartnerMaryHealthIcon,
+  PartnerBridge,
+  PartnerEchoMoney,
+  PartnerLevl,
+  PartnerMural,
+  PartnerOnramp,
   PartnerOwlTing,
-  PartnerPartna,
-  PartnerSonaQode,
+  PartnerTransFi,
   PartnerSwipelux,
   PartnerWorkesAppzIcon,
 } from "@/assets/images";
 import Image, { type StaticImageData } from "next/image";
 
 // Company logo strip used on the business page and every product page
-// (Figma node 7950:10270).
+// (Figma node 7950:10270). The partner list and its order follow Figma node
+// 9102:10094 ("Current partners").
 // Sizes are the desktop values from Figma, multiplied by --logo-scale so the
 // strip shrinks on smaller screens. It loops endlessly: the set renders four
 // times and the track slides by half its width (the `marquee` keyframe in
@@ -27,12 +30,21 @@ type Logo = {
   crop: { width: number; height: number; left: number; top: number };
 };
 
-const LOGOS: Logo[] = [
-  { name: "Partna", image: PartnerPartna, width: 171, height: 61, crop: { width: 179.98, height: 263.32, left: -39.48, top: -76.49 } },
+type Partner = Logo | { name: "WorkesAppz" };
+
+const PARTNERS: Partner[] = [
+  // Bridge, Echo Money and TransFi files are trimmed to the logo edge, so they
+  // need no crop. Heights are set by eye to match the other logos' weight.
+  { name: "Bridge", image: PartnerBridge, width: 190, height: 52, crop: { width: 100, height: 100, left: 0, top: 0 } },
+  // Onramp, Levl and Mural: the crop is Figma's, from the full source image.
+  { name: "Onramp.money", image: PartnerOnramp, width: 172, height: 55, crop: { width: 115.94, height: 366.97, left: -8.12, top: -126.61 } },
+  { name: "Echo Money", image: PartnerEchoMoney, width: 247, height: 34, crop: { width: 100, height: 100, left: 0, top: 0 } },
   { name: "OwlTing", image: PartnerOwlTing, width: 253, height: 73, crop: { width: 125.79, height: 264.36, left: -12.05, top: -77.09 } },
+  { name: "WorkesAppz" },
   { name: "Swipelux", image: PartnerSwipelux, width: 277, height: 66, crop: { width: 109.5, height: 457, left: -5.58, top: -172.43 } },
-  // { name: "JS Squared", image: PartnerJSSquared, width: 172.124, height: 64, crop: { width: 118.24, height: 212.01, left: -9.85, top: -30.02 } },
-  // { name: "SonaQode", image: PartnerSonaQode, width: 209.875, height: 73, crop: { width: 139.13, height: 400, left: -20.67, top: -150 } },
+  { name: "Levl", image: PartnerLevl, width: 153, height: 55, crop: { width: 100, height: 139.34, left: 0, top: -20.85 } },
+  { name: "Mural", image: PartnerMural, width: 288, height: 55, crop: { width: 130.96, height: 558.89, left: -16.7, top: -232.67 } },
+  { name: "TransFi", image: PartnerTransFi, width: 222, height: 42, crop: { width: 100, height: 100, left: 0, top: 0 } },
 ];
 
 const GAP = 82;
@@ -54,26 +66,6 @@ function CroppedLogo({ logo, decorative }: { logo: Logo; decorative: boolean }) 
         className="absolute max-w-none"
         style={{ width: `${crop.width}%`, height: `${crop.height}%`, left: `${crop.left}%`, top: `${crop.top}%` }}
       />
-    </div>
-  );
-}
-
-// Mary Health is an icon plus live text in the design, not a single image.
-function MaryHealthLogo({ decorative }: { decorative: boolean }) {
-  return (
-    <div className="flex shrink-0 items-center" style={{ gap: scaled(12.549), marginRight: scaled(GAP) }}>
-      <div className="relative shrink-0" style={{ width: scaled(45.864), height: scaled(64) }}>
-        <Image src={PartnerMaryHealthIcon} alt="" fill sizes="46px" className="object-cover" />
-      </div>
-      <p
-        aria-hidden={decorative || undefined}
-        className="font-poppins font-semibold whitespace-nowrap text-black"
-        style={{ fontSize: scaled(23.425), lineHeight: scaled(26.771) }}
-      >
-        Mary
-        <br />
-        Health
-      </p>
     </div>
   );
 }
@@ -102,11 +94,13 @@ function WorkesAppzLogo({ decorative }: { decorative: boolean }) {
 function LogoSet({ decorative }: { decorative: boolean }) {
   return (
     <div aria-hidden={decorative || undefined} className="flex shrink-0 items-center">
-      {LOGOS.map((logo) => (
-        <CroppedLogo key={logo.name} logo={logo} decorative={decorative} />
-      ))}
-      <WorkesAppzLogo decorative={decorative} />
-      {/* <MaryHealthLogo decorative={decorative} /> */}
+      {PARTNERS.map((partner) =>
+        "image" in partner ? (
+          <CroppedLogo key={partner.name} logo={partner} decorative={decorative} />
+        ) : (
+          <WorkesAppzLogo key={partner.name} decorative={decorative} />
+        ),
+      )}
     </div>
   );
 }
