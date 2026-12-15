@@ -21,7 +21,7 @@ export default function MerchantPage() {
   return (
     <main className="marketing-page business-page">
       <BusinessHeroSolutions variant="merchant" />
-      <PlatformShowcase variant="merchant" />
+      <PlatformShowcase />
       <PricingComparison />
       <CountriesSupported variant="business" headingClassName={businessStyles.sectionHeading} />
       <MarketingCTA variant="business" heading={ctaHeading} />

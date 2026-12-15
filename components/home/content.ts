@@ -104,7 +104,7 @@ export const institutions: { heading: string; items: Institution[] } = {
     {
       title: "Merchants",
       text: "For rural banks, MFIs, credit unions, forex bureaus and fintechs.",
-      href: ROUTES.merchantRegistration,
+      href: ROUTES.merchant,
       image: { src: "/home/institution-merchants.jpg", width: 792, height: 624 },
     },
   ],

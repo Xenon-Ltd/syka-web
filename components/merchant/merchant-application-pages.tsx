@@ -66,6 +66,12 @@ function nextStep(application: ApplicationStatus): { owner: string; text: string
   if (application.editable) {
     return { owner: "Action needed from you", text: "Your application is ready. Review it and submit it for our team to assess." };
   }
+  if (["approved", "onboarded"].includes(application.stage)) {
+    return { owner: "Approved", text: "Your application is approved. Download the Syka Merchant app, install it and finish setting up your account." };
+  }
+  if (application.stage === "rejected" || application.status === "rejected") {
+    return { owner: "Decision made", text: "We could not approve this application. You can start a new application at any time." };
+  }
   return { owner: "With Syka", text: "Our team is reviewing your application. We'll email you when there's an update." };
 }
 
@@ -205,6 +211,7 @@ export function ApplicationStatusPage({ token }: { token: string }) {
           </div>
         )}
         <div className="mt-6 flex flex-wrap gap-3">
+          {["approved", "onboarded"].includes(application.stage) && <Link href={ROUTES.merchantDownload} className={primaryButtonClass}>Download the Merchant app</Link>}
           {application.editable && <Link href={registrationPath(token)} className={primaryButtonClass}>Continue application</Link>}
           <Link href={ROUTES.business} className="rounded-[14px] border border-[#0c3283] px-6 py-3 text-sm font-semibold text-[#0c3283] transition hover:bg-[#edf5fb]">Back to website</Link>
         </div>
@@ -255,7 +262,7 @@ export function RecoverApplicationPage() {
       setNow(Date.now());
       setResendAt(Date.now() + RESEND_COOLDOWN_MS);
     } catch (sendError) {
-      setError(userMessage(sendError));
+      setError(sendError instanceof ApiError && sendError.status === 503 ? ERROR_MESSAGES.recoveryUnavailable : userMessage(sendError));
     } finally {
       setBusy(false);
     }

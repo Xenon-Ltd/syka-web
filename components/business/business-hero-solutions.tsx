@@ -9,6 +9,7 @@ import { EASE_OUT, IN_VIEW_OPTS } from "@/lib/animation";
 import { BusinessHeroCopy } from "./business-hero";
 import BusinessTagline from "./business-tagline";
 import HeroGlobe from "./hero-globe";
+import BusinessSolutions from "./business-solutions";
 import { SolutionsContent } from "./solutions-and-platform";
 import { type BusinessVariant, VARIANT_CONTENT } from "./variants";
 
@@ -27,6 +28,21 @@ function WavyBackground() {
       sizes="100vw"
       className="pointer-events-none -z-20 object-cover select-none"
     />
+  );
+}
+
+/** The Business hero's floating payment chip, placed on the globe as in Figma (percentages of the globe box). */
+function TransferPill() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 hidden aspect-square w-[var(--globe)] -translate-x-1/2 lg:block">
+      <div className="absolute top-[29.5%] left-[44.2%] flex h-[47px] items-center gap-3 rounded-full border border-[#2e4a7d] bg-[#0a1628]/70 py-2 pr-6 pl-2.5 text-base whitespace-nowrap text-white backdrop-blur-sm">
+        <span className="flex size-[29px] items-center justify-center rounded-full bg-[#8fd0f5] text-sm font-bold text-[#0a1628]">$</span>
+        <span>−$75,000.00</span>
+        <span className="text-[#a9b7cc]">·</span>
+        <span>Fedwire</span>
+        <span className="text-[#a9b7cc]">· sent</span>
+      </div>
+    </div>
   );
 }
 
@@ -67,9 +83,10 @@ export default function BusinessHeroSolutions({ variant }: { variant: BusinessVa
             initial={{ transform: "translateY(24px)" }}
             animate={heroInView ? { transform: "translateY(0px)" } : {}}
             transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.25 }}
-            className="mt-[calc(var(--globe)*-0.0763-40px)] lg:mt-[calc(var(--globe)*-0.0763-56px)]"
+            className="relative mt-[calc(var(--globe)*-0.0763-40px)] lg:mt-[calc(var(--globe)*-0.0763-56px)]"
           >
             <HeroGlobe framing="full" className="relative left-1/2 aspect-square w-[var(--globe)] max-w-none -translate-x-1/2" />
+            {variant === "business" && <TransferPill />}
           </motion.div>
         </div>
       </section>
@@ -83,7 +100,11 @@ export default function BusinessHeroSolutions({ variant }: { variant: BusinessVa
       >
         <WavyBackground />
         <div className="mx-auto max-w-[1268px] px-5 py-16 sm:px-6 md:py-24 lg:py-32 xl:pb-[255px]">
-          <SolutionsContent isInView={solutionsInView} institutions={VARIANT_CONTENT[variant].institutions} />
+          {variant === "business" ? (
+            <BusinessSolutions isInView={solutionsInView} />
+          ) : (
+            <SolutionsContent isInView={solutionsInView} institutions={VARIANT_CONTENT.merchant.institutions} />
+          )}
         </div>
       </section>
     </>

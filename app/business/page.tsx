@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ROUTES } from "@/lib/site-links";
 import BusinessHeroSolutions from "@/components/business/business-hero-solutions";
-import PlatformShowcase from "@/components/business/platform-showcase";
-import PricingComparison from "@/components/business/pricing-comparison";
+import BusinessPlatform from "@/components/business/business-platform";
+import HowToPay from "@/components/business/how-to-pay";
+import TradeUseCases from "@/components/business/trade-use-cases";
 import CountriesSupported from "@/components/countries-supported";
 import {
   DEVELOPER_COMPONENTS,
@@ -58,8 +59,9 @@ export default async function BusinessPage({ searchParams }: BusinessPageProps) 
   return (
     <main className="marketing-page business-page">
       <BusinessHeroSolutions variant="business" />
-      <PlatformShowcase variant="business" />
-      <PricingComparison />
+      <BusinessPlatform />
+      <HowToPay />
+      <TradeUseCases />
       <CountriesSupported variant="business" headingClassName={businessStyles.sectionHeading} />
       <MarketingCTA variant="business" heading={VARIANT_CONTENT.business.ctaHeading} />
       <FrequentlyAskedQuestions variant="business" items={VARIANT_CONTENT.business.faq} />

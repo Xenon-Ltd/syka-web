@@ -29,6 +29,7 @@ import {
   getApplication,
   getRequirements,
   isAbort,
+  fileMimeType,
   isConnectionError,
   loadStoredToken,
   registrationPath,
@@ -73,6 +74,7 @@ const withoutKey = <T,>(record: Record<string, T>, key: string) => Object.fromEn
 
 function uploadErrorMessage(error: unknown, document: DocumentRequirement) {
   if (error instanceof ApiError && error.code === "TIMEOUT") return ERROR_MESSAGES.uploadTimeout;
+  if (error instanceof ApiError && error.code === "APPLICATION_SUBMITTED") return ERROR_MESSAGES.applicationSubmitted;
   // The backend rejected the file itself (type, size or content).
   if (error instanceof ApiError && [400, 413, 415, 422].includes(error.status)) {
     return `We couldn't accept this file. Upload a ${describeAccepts(document.accepts)} file smaller than ${formatBytes(document.max_bytes)}.`;
@@ -741,7 +743,7 @@ function RegistrationFlow() {
 
   const handleFile = async (document: DocumentRequirement, file: File) => {
     if (!token) return;
-    if ((document.accepts.length && !document.accepts.includes(file.type)) || file.size > document.max_bytes) {
+    if ((document.accepts.length && !document.accepts.includes(fileMimeType(file))) || file.size > document.max_bytes) {
       setRowErrors((current) => ({ ...current, [document.code]: `Upload a ${describeAccepts(document.accepts)} file smaller than ${formatBytes(document.max_bytes)}.` }));
       return;
     }
@@ -784,6 +786,9 @@ function RegistrationFlow() {
         const missing = (error.details.missing_documents as string[] | undefined) ?? [];
         const labels = missing.map((code) => requirements?.documents.find((document) => document.code === code)?.label ?? code);
         setFormError({ message: `Still missing: ${labels.join(", ")}.` });
+      } else if (error instanceof ApiError && error.code === "APPLICATION_SUBMITTED") {
+        setApplication(await getApplication(token).catch(() => application));
+        setStep(3);
       } else if (isConnectionError(error)) {
         // No answer came back, so the submission may have gone through. Check before offering a retry.
         try {

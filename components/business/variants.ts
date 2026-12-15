@@ -18,11 +18,15 @@ type VariantContent = {
     primary: { label: string; link: SiteLink };
   };
   tagline: { before: string; accent: string; after: string };
+  ctaHeading: string;
+  faq: FaqItem[];
+};
+
+/** Sections only the Merchant page shows; the Business page has its own sections. */
+type MerchantSections = {
   institutions: Institution[];
   platform: { title: string; body: string; button: string };
   kyc: { title: string; body: string; button: string };
-  ctaHeading: string;
-  faq: FaqItem[];
 };
 
 const RURAL_BANKS: Institution = {
@@ -37,37 +41,22 @@ const FX_OPERATORS: Institution = {
   title: "FX Operators & Exchange Bureaus",
   body: "Licensed FX operators use Syka's merchant platform to digitize client transactions, automate settlement workflows, and access competitive stablecoin-powered rates, without changing how they serve their clients.",
 };
-const CORPORATES: Institution = {
-  title: "Corporates & Treasury Teams",
-  body: "Institutions moving money across borders use Syka to consolidate payouts, manage multi-currency balances, and earn yield on idle funds, all from a single platform.",
-};
 
 const REAL_BANK_ACCOUNT: FaqItem = {
   question: "Is this a real bank account?",
   answer: "It functions as one for receiving purposes — your business is issued genuine account details in its own name, held through our regulated banking partners.",
 };
 
-export const VARIANT_CONTENT: Record<BusinessVariant, VariantContent> = {
+export const VARIANT_CONTENT: { business: VariantContent; merchant: VariantContent & MerchantSections } = {
   business: {
     hero: {
-      flagsLine: "Over 3000 businesses in 7+ countries use SYKA",
-      heading: "Send and receive money across borders, without the hassle.",
+      flagsLine: "Over 3000 businesses in 7 countries use SYKA",
+      heading: "Send And Receive Money Across Borders, Without Hassles.",
       description:
         "Syka Business helps African businesses pay suppliers, receive from clients and manage money in USD, GBP and EUR, with the fee and exchange rate shown before you confirm.",
       primary: { label: "Open a business account", link: LINKS.businessSignup },
     },
     tagline: { before: "Financial Technology Company ", accent: "Trusted", after: " By African Businesses" },
-    institutions: [RURAL_BANKS, FINTECHS, FX_OPERATORS, CORPORATES],
-    platform: {
-      title: "Syka Merchant Platform",
-      body: "The Syka Merchant Platform is a desktop application for banks, FinTech's, and FX operators. Your team processes cross-border transactions for clients directly from the platform. We handle the rest: conversion, settlement, payout, and confirmation.",
-      button: "Book a Demo",
-    },
-    kyc: {
-      title: "KYC and Compliance Infrastructure",
-      body: "Syka takes on the compliance burden so your institution does not have to. Every merchant and end customer onboarded through the Syka platform is subject to Syka's full KYC and AML process, powered by best-in-class identity verification and sanctions screening technology.",
-      button: "Talk to Our Compliance Team",
-    },
     ctaHeading: "Move Money Like The Global Business You Are",
     // Figma gives an answer for one question only. A question without an answer stays hidden.
     faq: [
@@ -91,7 +80,7 @@ export const VARIANT_CONTENT: Record<BusinessVariant, VariantContent> = {
       headingAccent: "Markets",
       description:
         "Trusted by financial institutions across Africa and the Caribbean. Built on stablecoin rails. Backed by enterprise-grade compliance.",
-      primary: { label: "Get started for free", link: LINKS.businessSignup },
+      primary: { label: "Get started for free", link: LINKS.merchantApply },
     },
     tagline: { before: "Cross-Border Payments For The ", accent: "Institutions", after: " Africa Banks With" },
     institutions: [RURAL_BANKS, FINTECHS, FX_OPERATORS],

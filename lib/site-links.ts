@@ -77,7 +77,13 @@ export const LINKS = {
     whenOff: "disable",
     note: "Comes from the personal web app, which is not hosted yet.",
   },
-  businessSignup: { href: ROUTES.merchantRegistration, whenOff: "disable" },
+  businessSignup: {
+    href: env(process.env.NEXT_PUBLIC_SYKA_BUSINESS_SIGNUP_URL),
+    whenOff: "disable",
+    note: "Comes from the business web app, which is not hosted yet.",
+  },
+  // Only the Merchant side leads to the merchant application.
+  merchantApply: { href: ROUTES.merchantRegistration, whenOff: "disable" },
   sales: {
     href:
       env(process.env.NEXT_PUBLIC_SYKA_SALES_URL) ??

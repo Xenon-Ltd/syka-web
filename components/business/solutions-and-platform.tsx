@@ -8,15 +8,13 @@ import {
   WavyBackgroundDesign,
 } from "@/assets/images";
 import Image from "next/image";
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import BusinessAction from "./business-action";
-import { type Institution, VARIANT_CONTENT } from "./variants";
+import type { Institution } from "./variants";
 import { LINKS } from "@/lib/site-links";
 import {
   fadeUp,
   staggerContainer,
-  IN_VIEW_OPTS,
   EASE_OUT,
 } from "@/lib/animation";
 
@@ -80,7 +78,7 @@ export function SolutionsContent({ isInView, institutions }: { isInView: boolean
             <span className="text-xenon-brand">Every Institution</span> That
             Moves Money.
           </h2>
-          <BusinessAction link={LINKS.businessSignup} className={cn(businessStyles.button, "shrink-0 bg-[#413787] text-white hover:bg-[#51469c]")}>
+          <BusinessAction link={LINKS.merchantApply} className={cn(businessStyles.button, "shrink-0 bg-[#413787] text-white hover:bg-[#51469c]")}>
             Get started
           </BusinessAction>
         </motion.div>
@@ -130,28 +128,5 @@ export function SolutionsContent({ isInView, institutions }: { isInView: boolean
         </div>
       </div>
     </>
-  );
-}
-
-export default function SolutionsAndPlatform() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, IN_VIEW_OPTS);
-
-  return (
-    <section id="solutions" ref={ref} className="relative isolate overflow-hidden bg-xenon-primary">
-      <Image
-        src={WavyBackgroundDesign}
-        alt=""
-        aria-hidden
-        priority={false}
-        fill
-        sizes="100vw"
-        className="pointer-events-none -z-10 object-cover select-none"
-      />
-
-      <div className={cn(businessStyles.sectionSpacing, "relative z-0 mx-auto max-w-[1268px] px-5 sm:px-6")}>
-        <SolutionsContent isInView={isInView} institutions={VARIANT_CONTENT.business.institutions} />
-      </div>
-    </section>
   );
 }

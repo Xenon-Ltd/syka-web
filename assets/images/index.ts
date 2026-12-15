@@ -41,6 +41,8 @@ export { default as MerchantPlatformMockup } from "./merchant-platform-mockup.pn
 export { default as CrossBorderPaymentMockup } from "./crossborder-payment-mockup.png";
 export { default as TreasuryDashboardMockup } from "./treasury-dashboard-mockup.png";
 export { default as KYCComplianceMockup } from "./kyc-compliance-mockup.png";
+export { default as InvoicingMockup } from "./invoicing-mockup.png";
+export { default as BulkPaymentsMockup } from "./bulk-payments-mockup.png";
 
 // business — hero world map avatar pins
 export { default as HeroMapAvatars } from "./hero-map-avatars.png";

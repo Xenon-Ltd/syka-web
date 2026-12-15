@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ApiError,
   ERROR_MESSAGES,
+  fileMimeType,
   getApplication,
   getRequirements,
   isAbort,
@@ -39,6 +40,7 @@ describe("userMessage", () => {
     [new ApiError("", 0, "TIMEOUT"), ERROR_MESSAGES.timeout],
     [new ApiError("slow down", 429, "HTTP_429"), ERROR_MESSAGES.rateLimited],
     [new ApiError("exists", 409, "APPLICATION_EXISTS"), ERROR_MESSAGES.applicationExists],
+    [new ApiError("submitted", 422, "APPLICATION_SUBMITTED"), ERROR_MESSAGES.applicationSubmitted],
     [new ApiError("Key: ...", 400, "VALIDATION_ERROR"), ERROR_MESSAGES.validation],
     [new ApiError("not found", 404, "NOT_FOUND"), ERROR_MESSAGES.linkUnavailable],
   ])("maps %o to controlled copy", (error, message) => {
@@ -246,5 +248,20 @@ describe("token storage", () => {
     });
     expect(() => storeToken("tok")).not.toThrow();
     expect(loadStoredToken()).toBeNull();
+  });
+});
+
+describe("fileMimeType", () => {
+  it("uses the browser type when it is set", () => {
+    expect(fileMimeType({ name: "a.png", type: "image/png" })).toBe("image/png");
+  });
+
+  it("falls back to the extension when the type is empty", () => {
+    expect(fileMimeType({ name: "Scan.WEBP", type: "" })).toBe("image/webp");
+    expect(fileMimeType({ name: "id.jpg", type: "" })).toBe("image/jpeg");
+  });
+
+  it("returns an empty string for an unknown extension", () => {
+    expect(fileMimeType({ name: "id.exe", type: "" })).toBe("");
   });
 });

@@ -94,7 +94,7 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
   const isBusinessSide = isHome || audience !== "personal";
   const isDark = tone === "dark";
   const logo = isDark ? SykaLogoWhite : SykaLogo;
-  const primarySignup = isBusinessSide ? LINKS.businessSignup : LINKS.personalSignup;
+  const primarySignup = audience === "merchant" ? LINKS.merchantApply : isBusinessSide ? LINKS.businessSignup : LINKS.personalSignup;
   const side = isBusinessSide ? "business" : "personal";
   const productIcons: Record<ProductSlug, LucideIcon> = {
     "virtual-account": Landmark,

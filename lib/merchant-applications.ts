@@ -117,6 +117,8 @@ export const ERROR_MESSAGES = {
   creationUnconfirmed: "We couldn't confirm your application was created. Check your email for your application link, or recover your application, before starting again.",
   submissionUnconfirmed: "We couldn't confirm your submission. Check your application status before submitting again.",
   uploadTimeout: "This upload took too long. Check your connection and try again.",
+  applicationSubmitted: "This application is already submitted, so it can't be changed. Contact support to correct it.",
+  recoveryUnavailable: "Recovery isn't available right now. Try again later or contact support.",
   invalidCode: "This code is invalid or has expired. Check it or request a new code.",
   validation: "Some details need correcting before you continue.",
 } as const;
@@ -132,6 +134,7 @@ export function userMessage(error: unknown, fallback: string = ERROR_MESSAGES.un
   if (error.code === "NETWORK_ERROR") return ERROR_MESSAGES.network;
   if (error.code === "TIMEOUT") return ERROR_MESSAGES.timeout;
   if (error.status === 429) return ERROR_MESSAGES.rateLimited;
+  if (error.code === "APPLICATION_SUBMITTED") return ERROR_MESSAGES.applicationSubmitted;
   if (error.code === "APPLICATION_EXISTS") return ERROR_MESSAGES.applicationExists;
   if (error.code === "VALIDATION_ERROR") return ERROR_MESSAGES.validation;
   if (error.status === 404) return ERROR_MESSAGES.linkUnavailable;
@@ -319,6 +322,11 @@ export const countryName = (code: string) => COUNTRY_OPTIONS.find((option) => op
 export function formatBytes(bytes: number) {
   return bytes >= 1024 * 1024 ? `${Math.round(bytes / (1024 * 1024))}MB` : `${Math.round(bytes / 1024)}KB`;
 }
+
+const EXTENSION_TYPES: Record<string, string> = { pdf: "application/pdf", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
+
+/** Some browsers leave `file.type` empty (for example for .webp), so fall back to the extension. */
+export const fileMimeType = (file: Pick<File, "name" | "type">) => file.type || EXTENSION_TYPES[file.name.split(".").pop()?.toLowerCase() ?? ""] || "";
 
 export function describeAccepts(accepts: string[]) {
   return accepts.map((type) => (type === "image/jpeg" ? "JPG" : type.split("/")[1]?.toUpperCase() ?? type)).join(", ");

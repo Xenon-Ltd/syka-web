@@ -37,6 +37,12 @@ describe("ROUTES", () => {
     expect(ROUTES.developer("api-documentation", "business")).toBe("/business?developer=api-documentation");
   });
 
+  it("sends only the merchant apply link to the merchant application", () => {
+    expect(LINKS.merchantApply.href).toBe(ROUTES.merchantRegistration);
+    expect(LINKS.businessSignup.href).not.toBe(ROUTES.merchantRegistration);
+    expect(LINKS.personalSignup.href).not.toBe(ROUTES.merchantRegistration);
+  });
+
   it("encodes merchant application tokens", () => {
     expect(ROUTES.merchantApplication("a/b")).toBe("/merchant/application/a%2Fb");
     expect(ROUTES.merchantApplication("x").startsWith(ROUTES.merchantApplications)).toBe(true);
