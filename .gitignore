@@ -26,6 +26,12 @@
 # misc
 .DS_Store
 *.pem
+*.log
+
+# editors
+.vscode/
+.idea/
+*.swp
 
 # debug
 npm-debug.log*
@@ -33,8 +39,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep the example tracked)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -45,3 +52,15 @@ next-env.d.ts
 
 # original, uncompressed animation exports (optimized copies live in public/animations)
 /assets/animations-source/
+
+# local AI and agent tooling, project notes
+.claude/
+skills-lock.json
+CLAUDE.md
+AGENTS.md
+docs/
+DESIGN.md
+
+# local copies of the backend API guide and spec (source of truth is the backend)
+api-guide.md
+api-spec.json
