@@ -124,19 +124,18 @@
 .coverageIntro h2 sup { font-size: 18px; line-height: 1.3; letter-spacing: 0; }
 .coverageIntro p { max-width: 290px; margin-top: 24px; font-size: 16px; line-height: 1.5; }
 .countryGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid #929292; border-left: 1px solid #929292; }
-.countryCard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 135px; padding: 20px 10px; border-right: 1px solid #929292; border-bottom: 1px solid #929292; text-align: center; }
-.countryCard img { width: 40px; height: 40px; object-fit: contain; }
+.countryCard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 135px; padding: 20px 10px; border-right: 1px solid #929292; border-bottom: 1px solid #929292; text-align: center; }
+.countryCard img { width: 46px; height: 46px; object-fit: contain; }
 .countryCard h3 { font-size: 15px; line-height: 19px; }
-.countryCard p { color: #737b87; font-size: 13px; line-height: 19px; }
-.requestPanel { padding: 32px; border-radius: 16px; background: #e6f2fb; }
-.requestPanel h3 { font-size: 28px; line-height: 1.2; }
-.requestPanel p { margin-top: 20px; }
-.requestPanel a { margin-top: 28px; }
+.countryCard p { color: #78736a; font-size: 13px; line-height: 18px; }
+/* Figma sets the On-request cards in the right two columns of the Live rails grid. */
+.requestGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 @media (min-width: 640px) {
   .container { width: min(100% - 48px, 1220px); }
   .hiringSteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .countryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .requestGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(200% / 3); justify-self: end; }
 }
 
 @media (min-width: 768px) {

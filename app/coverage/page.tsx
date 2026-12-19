@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { GH, NG, GB, US, MORE } from "@/assets/icons/countries";
+import { GH, NG, GB, US, MORE, CA } from "@/assets/icons/countries";
 import Header from "@/components/layout/header";
 import HeroGlobe from "@/components/business/hero-globe";
 import { CompanyFAQ, DemoButton } from "@/components/company/shared";
 import { Reveal } from "@/components/dropdown-pages/shared";
 import styles from "@/components/company/company.module.css";
-import { supportedCountries } from "@/lib/countries";
+import { coverageFlag, liveRails, onRequest, type CoverageCountry } from "@/lib/coverage";
 import { metadataForPage } from "@/lib/page-metadata";
 import { ROUTES } from "@/lib/site-links";
 
@@ -15,15 +15,27 @@ export const metadata = metadataForPage({
 }, ROUTES.coverage);
 
 const flags = [
-  { image: GH, name: "Ghana" }, { image: NG, name: "Nigeria" },
-  { image: GB, name: "United Kingdom" }, { image: US, name: "United States" },
+  { image: CA, name: "Canada" },
+  { image: GH, name: "Ghana" },
+  { image: NG, name: "Nigeria" },
+  { image: GB, name: "United Kingdom" },
+  { image: US, name: "United States" },
   { image: MORE, name: "and more countries" },
 ];
 
-// The existing site list is approved coverage data. It does not classify
-// live versus on-request rails; do not infer those statuses from Figma's
-// repeated placeholder tables. Keep enquiries separate until that split exists.
-const countries = [...supportedCountries].sort((a, b) => a.name.localeCompare(b.name));
+function CountryList({ countries, className }: { countries: CoverageCountry[]; className: string }) {
+  return (
+    <ul className={className}>
+      {countries.map(({ code, name, currency }) => (
+        <li key={code} className={styles.countryCard}>
+          <Image src={coverageFlag(code)} alt="" width={46} height={46} />
+          <h3>{name}</h3>
+          <p>{currency}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function CoveragePage() {
   return (
@@ -38,45 +50,33 @@ export default function CoveragePage() {
         <div className={`${styles.container} ${styles.heroCopy}`}>
           <div className={styles.socialProof}>
             <div className={styles.flags}>{flags.map(({ image, name }) => <Image key={name} src={image} alt={name} width={36} height={36} />)}</div>
-            <p>Over 3000 businesses in 7 countries use SYKA</p>
+            <p>Over 3000 businesses in 7+ countries use SYKA</p>
           </div>
           <h1 id="coverage-heading">Global reach.<br />Local payments.<br />With Syka.</h1>
-          <p>Receive USD through ACH, Fedwire, and SWIFT virtual accounts with Syka. Pay locally in 80+ currencies, explore emerging markets on request, and use USD SWIFT delivery for destinations beyond local coverage.</p>
+          <p>Receive USD through ACH, Fedwire, and SWIFT virtual accounts with Syka. Pay locally in 80+ currencies, expand into major emerging markets on request, and use USD SWIFT delivery for destinations beyond local coverage.</p>
         </div>
       </section>
 
       <div className={`${styles.container} ${styles.coverageBody}`}>
         <Reveal>
-          <section className={styles.coverageRow} aria-labelledby="corridors-heading">
+          <section className={styles.coverageRow} aria-labelledby="live-heading">
             <div className={styles.coverageIntro}>
-              <h2 id="corridors-heading">Supported corridors <sup aria-label={`${countries.length} country and region entries`}>{countries.length}</sup></h2>
-              <p>Explore the countries, regions, and currencies supported by Syka. Availability depends on your account, payment route, and compliance review.</p>
+              <h2 id="live-heading">Live rails <sup aria-label={`${liveRails.length} entries`}>{liveRails.length}</sup></h2>
+              <p>Local payout rails available today, with same-day or T+1 settlement in their native currency.</p>
               <DemoButton />
             </div>
-            <ul className={styles.countryGrid}>
-              {countries.map(({ code, name, currency, icon }) => (
-                <li key={code} className={styles.countryCard}>
-                  <Image src={icon} alt="" width={40} height={40} />
-                  <h3>{name}</h3>
-                  <p>{currency}</p>
-                </li>
-              ))}
-            </ul>
+            <CountryList countries={liveRails} className={styles.countryGrid} />
           </section>
         </Reveal>
 
         <Reveal>
           <section className={styles.coverageRow} aria-labelledby="request-heading">
             <div className={styles.coverageIntro}>
-              <h2 id="request-heading">On-request</h2>
-              <p>Talk to our team about the countries, currencies, and payment volumes your business needs.</p>
+              <h2 id="request-heading">On-request <sup aria-label={`${onRequest.length} entries`}>{onRequest.length}</sup></h2>
+              <p>Existing corridors we support for partners with a forecast—typically major emerging-market currencies.</p>
               <DemoButton />
             </div>
-            <div className={styles.requestPanel}>
-              <h3>Need a different payment corridor?</h3>
-              <p className={styles.body}>Tell us where you need to send or receive payments, the currencies involved, and your expected payment volumes. Our team can discuss the available options and requirements for your business.</p>
-              <p className={styles.body}>Book a demo to review your payment routes with us before planning your next market.</p>
-            </div>
+            <CountryList countries={onRequest} className={`${styles.countryGrid} ${styles.requestGrid}`} />
           </section>
         </Reveal>
       </div>
