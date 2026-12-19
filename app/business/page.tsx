@@ -64,7 +64,7 @@ export default async function BusinessPage({ searchParams }: BusinessPageProps) 
       <TradeUseCases />
       <CountriesSupported variant="business" headingClassName={businessStyles.sectionHeading} />
       <MarketingCTA variant="business" heading={VARIANT_CONTENT.business.ctaHeading} />
-      <FrequentlyAskedQuestions variant="business" items={VARIANT_CONTENT.business.faq} />
+      <FrequentlyAskedQuestions variant="business" items={VARIANT_CONTENT.business.faq} appearance="product" />
     </main>
   );
 }

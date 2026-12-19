@@ -1,4 +1,8 @@
+import Image from "next/image";
+import BusinessAction from "@/components/business/business-action";
 import { Reveal } from "@/components/dropdown-pages/shared";
+import { businessStyles } from "@/lib/business-styles";
+import { cn } from "@/lib/utils";
 import { howMoneyMoves } from "./content";
 
 /** Figma node 8984:9491. The hero's "See how it works" link scrolls here. */
@@ -19,14 +23,23 @@ export default function HomeHowMoneyMoves() {
           <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
             {howMoneyMoves.steps.map((step) => (
               <li key={step.number} className="lg:max-w-[228px]">
-                <p aria-hidden className="text-[32px] leading-[44.8px] font-bold text-[#1377BC]">
-                  {step.number}
-                </p>
-                <h3 className="mt-3 text-2xl leading-[31.2px] font-bold text-[#3D4756] lg:mt-[23px]">{step.title}</h3>
-                <p className="mt-3 max-w-[212px] text-[17px] leading-[26.35px] text-[#59647B] lg:mt-4">{step.text}</p>
+                <div aria-hidden className="flex items-center gap-4">
+                  <span className="flex size-[62px] shrink-0 items-center justify-center rounded-full bg-[#1377BC]">
+                    <Image src={step.icon} alt="" width={32} height={32} />
+                  </span>
+                  <span className="text-lg leading-[44.8px] font-bold text-[#1377BC]">{step.number}</span>
+                </div>
+                <h3 className="mt-1.5 text-[20px] leading-[31.2px] font-bold text-[#3D4756]">{step.title}</h3>
+                <p className="mt-4 max-w-[212px] text-[17px] leading-[26.35px] text-[#59647B]">{step.text}</p>
               </li>
             ))}
           </ol>
+        </Reveal>
+
+        <Reveal className="mt-12 flex justify-center lg:mt-[54px]">
+          <BusinessAction link={howMoneyMoves.action.link} className={cn(businessStyles.button, "bg-[#1377BC] text-white hover:bg-[#0F67A3]")}>
+            {howMoneyMoves.action.label}
+          </BusinessAction>
         </Reveal>
       </div>
     </section>

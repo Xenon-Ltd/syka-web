@@ -90,7 +90,7 @@ export const VARIANT_CONTENT: { business: VariantContent; merchant: VariantConte
       button: "Book a Demo",
     },
     kyc: {
-      title: "Takes on the compliance burden of your institution",
+      title: "Takes On The Compliance Burden Of Your Institution",
       body: "Syka verifies every merchant and customer with full KYC and AML checks, including identity verification and sanctions screening.",
       button: "Talk to Our Compliance Team",
     },

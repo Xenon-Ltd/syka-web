@@ -25,7 +25,7 @@ export default function MerchantPage() {
       <PricingComparison />
       <CountriesSupported variant="business" headingClassName={businessStyles.sectionHeading} />
       <MarketingCTA variant="business" heading={ctaHeading} />
-      <FrequentlyAskedQuestions variant="business" items={faq} />
+      <FrequentlyAskedQuestions variant="business" items={faq} appearance="product" />
     </main>
   );
 }

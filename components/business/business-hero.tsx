@@ -29,7 +29,7 @@ export function BusinessHeroCopy({ isInView, variant }: { isInView: boolean; var
       variants={staggerContainer}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="relative z-10 mx-auto max-w-[837px] px-5 pt-10 text-center sm:px-6 md:pt-16 lg:pt-[120px] xl:pt-[162px]"
+      className={cn("relative z-10 mx-auto px-5 pt-10 text-center sm:px-6 md:pt-16 lg:pt-[120px] xl:pt-[162px]", variant === "business" ? "max-w-[973px]" : "max-w-[837px]")}
     >
       <motion.div
         variants={riseIn}

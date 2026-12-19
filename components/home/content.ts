@@ -29,7 +29,7 @@ export type Capability = {
 export const productOverview = {
   headingLines: ["One payments platform.", "For all your finance."],
   description:
-    "Give your customers more ways to move money. Run local collections, cross-border payments, accounts and cards with compliance and controls built in.",
+    "Run local collections, cross-border payments, accounts and cards with compliance and controls built in.",
   action: { label: "Talk to our team", link: LINKS.sales },
   featured: [
     {
@@ -70,13 +70,15 @@ export const productOverview = {
 export const howMoneyMoves = {
   heading: "One connection. Every step covered.",
   description: "From the first customer interaction to the final payout, Syka connects the journey.",
+  // Icons are the Figma exports (white strokes, 32px), shown on a blue circle.
   steps: [
-    { number: "01", title: "Connect", text: "A branded payments desk or API for your institution." },
-    { number: "02", title: "Pay in", text: "Counter, account debit, mobile money or bank transfer." },
-    { number: "03", title: "Settle", text: "Regulated partners, with USDC as an internal settlement leg." },
-    { number: "04", title: "Pay out", text: "African currencies, or CAD, USD, GBP, EUR, AUD, CNY and AED." },
-    { number: "05", title: "Monitor", text: "Verification, screening and monitoring on every payment." },
+    { number: "01", title: "Connect", text: "A branded payments desk or API for your institution.", icon: "/home/steps/connect.svg" },
+    { number: "02", title: "Pay in", text: "Counter, account debit, mobile money or bank transfer.", icon: "/home/steps/pay-in.svg" },
+    { number: "03", title: "Settle", text: "Regulated partners, with USDC as an internal settlement leg.", icon: "/home/steps/settle.svg" },
+    { number: "04", title: "Pay out", text: "African currencies, or CAD, USD, GBP, EUR, AUD, CNY and AED.", icon: "/home/steps/pay-out.svg" },
+    { number: "05", title: "Monitor", text: "Verification, screening and monitoring on every payment.", icon: "/home/steps/monitor.svg" },
   ],
+  action: { label: "Talk to our team", link: LINKS.sales },
 };
 
 export type Institution = {

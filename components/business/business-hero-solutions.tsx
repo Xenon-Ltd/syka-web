@@ -31,25 +31,23 @@ function WavyBackground() {
   );
 }
 
-/** The Business hero's floating payment chip, placed on the globe as in Figma (percentages of the globe box). */
-function TransferPill() {
+/** The "−$75,000.00 · Fedwire · sent" chip on the globe (Figma node 8755:21628), desktop only. */
+function PaymentPill() {
   return (
-    <div aria-hidden className="pointer-events-none absolute top-0 left-1/2 hidden aspect-square w-[var(--globe)] -translate-x-1/2 lg:block">
-      <div className="absolute top-[29.5%] left-[44.2%] flex h-[47px] items-center gap-3 rounded-full border border-[#2e4a7d] bg-[#0a1628]/70 py-2 pr-6 pl-2.5 text-base whitespace-nowrap text-white backdrop-blur-sm">
-        <span className="flex size-[29px] items-center justify-center rounded-full bg-[#8fd0f5] text-sm font-bold text-[#0a1628]">$</span>
-        <span>−$75,000.00</span>
-        <span className="text-[#a9b7cc]">·</span>
-        <span>Fedwire</span>
-        <span className="text-[#a9b7cc]">· sent</span>
-      </div>
+    <div aria-hidden className="pointer-events-none absolute top-[180px] left-[calc(50%-65px)] hidden h-[47px] items-center gap-3 rounded-full border-[1.8px] border-[rgba(121,192,232,0.35)] bg-[rgba(10,22,40,0.88)] py-[7px] pr-[17px] pl-[9px] text-[20px] leading-5 whitespace-nowrap lg:flex">
+      <span className="flex size-[29px] items-center justify-center rounded-full bg-[#8ECBEE] text-lg font-bold text-[#0a1628]">$</span>
+      <span className="font-medium text-[#F8FAFC]">−$75,000.00</span>
+      <span className="text-[#94A3B8]">·</span>
+      <span className="text-[#DBE7F7]">Fedwire</span>
+      <span className="text-[#94A3B8]">· sent</span>
     </div>
   );
 }
 
 /**
- * The business landing page's opening: dark navbar and hero with a full globe,
- * then the white tagline section, then Solutions. The sphere starts under the
- * hero buttons, and the navy hero background fades into purple across it.
+ * The business landing page's opening: dark navbar and a navy hero (Figma node
+ * 8755:21624), then the white tagline section, then Solutions. The sphere starts
+ * under the hero buttons and the hero's bottom edge crops it (1132px on desktop).
  */
 export default function BusinessHeroSolutions({ variant }: { variant: BusinessVariant }) {
   const heroRef = useRef(null);
@@ -60,34 +58,29 @@ export default function BusinessHeroSolutions({ variant }: { variant: BusinessVa
   return (
     <>
       {/* z-10 keeps the header's dropdowns and mobile menu above later sections. */}
-      <section ref={heroRef} className={`relative z-10 isolate overflow-hidden bg-xenon-primary ${GLOBE_SIZE}`}>
-        <WavyBackground />
-
+      <section ref={heroRef} className={`relative z-10 isolate overflow-hidden bg-[#0a1628] lg:h-[1132px] ${GLOBE_SIZE}`}>
         {/* flow-root keeps the header's top margin inside, so the navy starts at the top. */}
         <div className="relative flow-root">
-          {/* Navy behind the navbar and hero, fading out across the globe so the
-              purple and its wavy texture show at its bottom. */}
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#0a1628_0%,#0a1628_calc(100%-var(--globe)*0.45),rgba(10,22,40,0)_100%)]"
-          />
-
           {/* The hero renders the header (see ownHeaderRoutes in site-chrome) so
               the navy background runs behind the navigation. */}
           <Header tone="dark" />
 
           <BusinessHeroCopy isInView={heroInView} variant={variant} />
 
-          {/* Pulled up so the sphere's top meets the hero buttons. */}
-          <motion.div
-            initial={{ transform: "translateY(24px)" }}
-            animate={heroInView ? { transform: "translateY(0px)" } : {}}
-            transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.25 }}
-            className="relative mt-[calc(var(--globe)*-0.0763-40px)] lg:mt-[calc(var(--globe)*-0.0763-56px)]"
-          >
-            <HeroGlobe framing="full" className="relative left-1/2 aspect-square w-[var(--globe)] max-w-none -translate-x-1/2" />
-            {variant === "business" && <TransferPill />}
-          </motion.div>
+          {/* Shows the top of the sphere; the section's overflow crops the rest.
+              flow-root stops the globe's negative margin from collapsing through. */}
+          <div className="relative flow-root h-[calc(var(--globe)*0.42)] lg:h-auto">
+            {/* Pulled up so the sphere's top meets the hero buttons. */}
+            <motion.div
+              initial={{ transform: "translateY(24px)" }}
+              animate={heroInView ? { transform: "translateY(0px)" } : {}}
+              transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.25 }}
+              className="relative mt-[calc(var(--globe)*-0.0763-40px)] lg:mt-[calc(var(--globe)*-0.0763-56px)]"
+            >
+              <HeroGlobe framing="full" className="relative left-1/2 aspect-square w-[var(--globe)] max-w-none -translate-x-1/2" />
+            </motion.div>
+            <PaymentPill />
+          </div>
         </div>
       </section>
 

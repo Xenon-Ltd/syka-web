@@ -29,12 +29,12 @@ export default function HomeProductOverview() {
     <section id="platform" aria-labelledby="home-platform-heading" className="mx-auto w-full max-w-[1268px] scroll-mt-8 px-5 sm:px-6">
       <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[929px]">
-          <h2 id="home-platform-heading" className="text-3xl leading-tight font-bold text-[#25205C] md:text-[40px] lg:text-[48px] lg:leading-[56px]">
+          <h2 id="home-platform-heading" className="text-3xl leading-tight font-semibold tracking-[-0.065em] text-[#22204E] md:text-[40px] md:leading-[56px]">
             {headingLines[0]}
             <br />
             {headingLines[1]}
           </h2>
-          <p className="mt-6 max-w-[572px] text-lg leading-[29px] text-[#8893A4] lg:text-[20px]">{description}</p>
+          <p className="mt-4 max-w-[572px] text-lg leading-[29px] text-[#485674] lg:text-[20px] lg:leading-[28.8px]">{description}</p>
         </div>
         <BusinessAction link={action.link} className={cn(businessStyles.button, "w-fit shrink-0 bg-[#1377BC] text-white hover:bg-[#0F67A3]")}>
           {action.label}
