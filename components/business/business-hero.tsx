@@ -72,11 +72,13 @@ export function BusinessHeroCopy({ isInView, variant }: { isInView: boolean; var
         <span className="relative inline-flex">
           {/* Soft glow under the primary button, from the design. */}
           <span aria-hidden className="absolute inset-x-3 top-3 -bottom-1.5 rounded-lg bg-[rgba(19,119,188,0.4)] blur-[20px]" />
+          {/* Keeps the globe's dots from showing through a disabled (translucent) button. */}
+          <span aria-hidden className="absolute inset-0 rounded-lg bg-[#0a1628]" />
           <BusinessAction link={primary.link} className={cn(businessStyles.button, "relative bg-xenon-brand text-white hover:bg-xenon-600")}>
             {primary.label}
           </BusinessAction>
         </span>
-        <BusinessAction href="#platform" className={cn(businessStyles.button, "border border-[#D0ECFF] bg-[#0a1628]/60 text-xenon-sky hover:bg-[#13213a]")}>
+        <BusinessAction href="#platform" className={cn(businessStyles.button, "border border-[#D0ECFF] bg-[#0a1628] text-xenon-sky hover:bg-[#13213a]")}>
           See How It Works
         </BusinessAction>
       </motion.div>

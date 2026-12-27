@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { ArrowLeftRight } from "lucide-react";
-import Image from "next/image";
 import { GB, GH } from "@/assets/icons/countries";
+import HalftoneGlobe from "@/components/business/halftone-globe";
 import { EASE_OUT } from "@/lib/animation";
 import { cn } from "@/lib/utils";
 import TransferCard from "./transfer-card";
@@ -42,26 +42,13 @@ const rise = (delay: number) => ({
 });
 
 /**
- * Two example transfer cards in front of a dotted half globe.
- * The globe is a static SVG built by scripts/build-half-globe.mjs.
+ * Two example transfer cards in front of the halftone globe that the
+ * Business and Merchant heroes also use.
  */
 export default function HalfGlobeTransfer({ className }: { className?: string }) {
   return (
     <figure className={cn("relative isolate w-full", className)}>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 flex w-screen -translate-x-1/2 justify-center overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
-      >
-        <Image
-          src="/personal/half-globe.svg"
-          alt=""
-          width={1600}
-          height={600}
-          loading="eager"
-          unoptimized
-          className="h-auto w-[760px] max-w-none sm:w-[1000px] lg:w-[1300px] xl:w-[1440px]"
-        />
-      </div>
+      <HalftoneGlobe tone="blue" className="absolute bottom-[39px] lg:bottom-[56px]" />
 
       <div className="flex flex-col items-center gap-4 px-2 pt-16 pb-14 sm:flex-row sm:items-center sm:justify-center sm:gap-6 sm:pt-24 sm:pb-20 lg:gap-10 lg:pt-28 lg:pb-24">
         <motion.div {...rise(0.35)} className="flex w-full justify-center sm:w-auto">

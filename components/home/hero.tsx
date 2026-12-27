@@ -2,7 +2,6 @@ import Image from "next/image";
 import BusinessAction from "@/components/business/business-action";
 import Header from "@/components/layout/header";
 import { hero } from "./content";
-import PaymentChip from "./payment-chip";
 
 /** Figma node 8984:9488. The header sits inside the hero so the gradient runs behind it. */
 export default function HomeHero() {
@@ -48,7 +47,6 @@ export default function HomeHero() {
           sizes="100vw"
           className="pointer-events-none object-cover object-top"
         />
-        <PaymentChip {...hero.payment} className="absolute top-[59%] left-1/2 -translate-x-1/2 lg:translate-x-0" />
       </div>
 
       {/* Fades the globe into the white section below (Figma node 9015:9549). */}

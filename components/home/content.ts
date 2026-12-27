@@ -9,7 +9,6 @@ export const hero = {
     "Rural banks, microfinance institutions and credit unions send and receive payments within Africa and worldwide, under their own brand.",
   primaryAction: { label: "Talk to our team", link: LINKS.sales },
   secondaryAction: { label: "See how it works", href: "#how-it-works" },
-  payment: { amount: "−$75,000.00", rail: "Fedwire", status: "sent" },
 };
 
 export const bridge = {
