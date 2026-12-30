@@ -7,11 +7,13 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { IN_VIEW_OPTS, EASE_OUT } from "@/lib/animation";
 import { supportedCountries } from "@/lib/countries";
+import type { CurrencyCode } from "@/lib/currencies";
+import CurrencyTooltip from "./currency-tooltip";
 
 interface CountryItemProps {
   icon: string;
   name: string;
-  currency: string;
+  currency: CurrencyCode;
   compact?: boolean;
 }
 
@@ -43,9 +45,7 @@ function CountryItem({ icon, name, currency, compact = false }: CountryItemProps
       <p className={cn("leading-relaxed text-[#344054]", compact ? "text-sm lg:text-base" : "text-sm md:text-base lg:text-[18px] lg:leading-[1.3]")}>
         {name}
       </p>
-      <span role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-xenon-primary px-2.5 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-[opacity,translate] duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-        {currency}
-      </span>
+      <CurrencyTooltip currency={currency} />
     </div>
   );
 }

@@ -3,9 +3,10 @@ import { GH, NG, GB, US, MORE, CA } from "@/assets/icons/countries";
 import Header from "@/components/layout/header";
 import HeroGlobe from "@/components/business/hero-globe";
 import { CompanyFAQ, DemoButton } from "@/components/company/shared";
+import CurrencyTooltip from "@/components/currency-tooltip";
 import { Reveal } from "@/components/dropdown-pages/shared";
 import styles from "@/components/company/company.module.css";
-import { coverageFlag, liveRails, onRequest, type CoverageCountry } from "@/lib/coverage";
+import { coverageFlag, currencyCodes, liveRails, onRequest, type CoverageCountry } from "@/lib/coverage";
 import { metadataForPage } from "@/lib/page-metadata";
 import { ROUTES } from "@/lib/site-links";
 
@@ -27,8 +28,12 @@ function CountryList({ countries, className }: { countries: CoverageCountry[]; c
   return (
     <ul className={className}>
       {countries.map(({ code, name, currency }) => (
-        <li key={code} className={styles.countryCard}>
-          <Image src={coverageFlag(code)} alt="" width={46} height={46} />
+        /* A tap focuses the card, so touch screens show the label too. Tab skips the 80+ cards. */
+        <li key={code} tabIndex={-1} className={`${styles.countryCard} group outline-none`}>
+          <span className="relative">
+            <Image src={coverageFlag(code)} alt="" width={46} height={46} />
+            <CurrencyTooltip currency={currencyCodes[currency]} className="group-focus:translate-y-0 group-focus:opacity-100" />
+          </span>
           <h3>{name}</h3>
           <p>{currency}</p>
         </li>

@@ -1,9 +1,11 @@
 "use client";
 
+import type { CurrencyCode } from "@/lib/currencies";
+import CurrencyTooltip from "../currency-tooltip";
 import RemittanceFlag from "./remittance-flag";
 import { CONTENT, ProductCTA, Reveal } from "./shared";
 
-type Corridor = { code: string; name: string };
+type Corridor = { code: string; name: string; currency: CurrencyCode };
 type Direction = { id: string; title: string; count: string; description: string; cta: string; countries: Corridor[] };
 
 const DIRECTIONS: Direction[] = [
@@ -11,33 +13,33 @@ const DIRECTIONS: Direction[] = [
     id: "send-from",
     title: "Send from",
     count: "4",
-    description: "Existing corridors Syka is licensed or partnered to accept senders",
+    description: "Syka helps you to accept senders.",
     cta: "Send money now",
     countries: [
-      { code: "us", name: "United States" },
-      { code: "gb", name: "United Kingdom" },
-      { code: "ca", name: "Canada" },
-      { code: "eu", name: "Europe" },
+      { code: "us", name: "United States", currency: "USD" },
+      { code: "gb", name: "United Kingdom", currency: "GBP" },
+      { code: "ca", name: "Canada", currency: "CAD" },
+      { code: "eu", name: "Europe", currency: "EUR" },
     ],
   },
   {
     id: "send-to",
     title: "Send to",
     count: "12+",
-    description: "Syka is licensed to receive with some African and countries using XAF and XOF",
+    description: "Syka helps you to receive from some African and countries using XAF and XOF.",
     cta: "Create account now",
     countries: [
-      { code: "gh", name: "Ghana" },
-      { code: "ng", name: "Nigeria" },
-      { code: "ke", name: "Kenya" },
-      { code: "ug", name: "Uganda" },
-      { code: "tz", name: "Tanzania" },
-      { code: "rw", name: "Rwanda" },
-      { code: "et", name: "Ethiopia" },
-      { code: "zm", name: "Zambia" },
-      { code: "cd", name: "DR Congo" },
-      { code: "bw", name: "Botswana" },
-      { code: "za", name: "South Africa" },
+      { code: "gh", name: "Ghana", currency: "GHS" },
+      { code: "ng", name: "Nigeria", currency: "NGN" },
+      { code: "ke", name: "Kenya", currency: "KES" },
+      { code: "ug", name: "Uganda", currency: "UGX" },
+      { code: "tz", name: "Tanzania", currency: "TZS" },
+      { code: "rw", name: "Rwanda", currency: "RWF" },
+      { code: "et", name: "Ethiopia", currency: "ETB" },
+      { code: "zm", name: "Zambia", currency: "ZMW" },
+      { code: "cd", name: "DR Congo", currency: "CDF" },
+      { code: "bw", name: "Botswana", currency: "BWP" },
+      { code: "za", name: "South Africa", currency: "ZAR" },
     ],
   },
 ];
@@ -59,11 +61,15 @@ export default function RemittanceCorridors() {
             </div>
             {/* Both lists use the same six flag-wide columns, so their flags line up. */}
             <ul className={`grid justify-between gap-y-6 max-sm:justify-around sm:grid-cols-[repeat(4,80px)] md:grid-cols-[repeat(6,80px)] ${countries.length > 4 ? "grid-cols-[repeat(3,80px)]" : "grid-cols-[repeat(2,80px)]"}`}>
-              {countries.map(({ code, name }) => (
-                <li key={code} className="flex flex-col items-center gap-4">
-                  <RemittanceFlag code={code} />
-                  {/* The design's #D1C8B6 is too faint to read on white; Coverage uses the same darker grey. */}
-                  <span className="relative text-center text-[15px] whitespace-nowrap leading-[18px] text-xenon-gray">{name}</span>
+              {countries.map(({ code, name, currency }) => (
+                <li key={code}>
+                  <div tabIndex={0} className="group relative flex flex-col items-center gap-4 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-xenon focus-visible:ring-offset-4">
+                    <RemittanceFlag code={code} />
+                    {/* The design's #D1C8B6 is too faint to read on white; Coverage uses the same darker grey. */}
+                    <span className="relative text-center text-[15px] whitespace-nowrap leading-[18px] text-xenon-gray">{name}</span>
+                    {/* A tap focuses the flag, so touch screens show the currency too. */}
+                    <CurrencyTooltip currency={currency} className="group-focus:translate-y-0 group-focus:opacity-100" />
+                  </div>
                 </li>
               ))}
             </ul>

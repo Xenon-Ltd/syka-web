@@ -38,10 +38,11 @@ import {
   UG,
   ZA,
 } from "@/assets/icons/countries";
+import type { CurrencyCode } from "@/lib/currencies";
 
 export type SupportedCountry = {
   name: string;
-  currency: string;
+  currency: CurrencyCode;
   icon: string;
   /** ISO 3166-1 alpha-2, or "EU" for the eurozone entry. */
   code: string;

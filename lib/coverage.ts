@@ -2,6 +2,8 @@
 // Only the Coverage page uses them. Home, Business and the globe keep `supportedCountries` in lib/countries.ts.
 // Figma errors fixed here: Canada was listed twice, and Hong Kong was in both lists (it stays On-request).
 
+import type { CurrencyCode } from "@/lib/currencies";
+
 export type CoverageCountry = {
   /** ISO 3166-1 alpha-2, or "EU" for the European Union entry. */
   code: string;
@@ -103,3 +105,66 @@ export const onRequest: CoverageCountry[] = [
 
 /** Flag exported from the Figma list at 2x (92px square, shown at 46px). */
 export const coverageFlag = (code: string) => `/coverage/flags/${code.toLowerCase()}.png`;
+
+/** ISO 4217 code of every currency name in the lists above. */
+export const currencyCodes: Record<string, CurrencyCode> = {
+  "Argentine Peso": "ARS",
+  "Australian Dollar": "AUD",
+  "Bangladeshi Taka": "BDT",
+  "Bolivian Boliviano": "BOB",
+  "Brazilian Real": "BRL",
+  "Cambodian Riel": "KHR",
+  "Canadian Dollar": "CAD",
+  "Chilean Peso": "CLP",
+  "Chinese Yuan": "CNY",
+  "Costa Rican Colón": "CRC",
+  "Czech Koruna": "CZK",
+  "Danish Krone": "DKK",
+  "Djiboutian Franc": "DJF",
+  "Dominican Peso": "DOP",
+  "Egyptian Pound": "EGP",
+  Euro: "EUR",
+  "Georgian Lari": "GEL",
+  "Ghanaian Cedi": "GHS",
+  "Guatemalan Quetzal": "GTQ",
+  "Guernsey Pound": "GGP",
+  "Honduran Lempira": "HNL",
+  "Hong Kong Dollar": "HKD",
+  "Hungarian Forint": "HUF",
+  "Icelandic Króna": "ISK",
+  "Indian Rupee": "INR",
+  "Indonesian Rupiah": "IDR",
+  "Israeli New Shekel": "ILS",
+  "Japanese Yen": "JPY",
+  "Jordanian Dinar": "JOD",
+  "Malaysian Ringgit": "MYR",
+  "Mexican Peso": "MXN",
+  "Moldovan Leu": "MDL",
+  "Mongolian Tögrög": "MNT",
+  "Moroccan Dirham": "MAD",
+  "Myanmar Kyat": "MMK",
+  "Nepalese Rupee": "NPR",
+  "Nigerian Naira": "NGN",
+  "Norwegian Krone": "NOK",
+  "Pakistani Rupee": "PKR",
+  "Paraguayan Guaraní": "PYG",
+  "Peruvian Sol": "PEN",
+  "Philippine Peso": "PHP",
+  "Polish Złoty": "PLN",
+  "Pound Sterling": "GBP",
+  "Qatari Riyal": "QAR",
+  "Romanian Leu": "RON",
+  "Saudi Riyal": "SAR",
+  "Serbian Dinar": "RSD",
+  "Singapore Dollar": "SGD",
+  "South Korean Won": "KRW",
+  "Swedish Krona": "SEK",
+  "Swiss Franc": "CHF",
+  "Thai Baht": "THB",
+  "Tunisian Dinar": "TND",
+  "Turkish Lira": "TRY",
+  "UAE Dirham": "AED",
+  "US Dollar": "USD",
+  "Uruguayan Peso": "UYU",
+  "Vietnamese Dong": "VND",
+};
