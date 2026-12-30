@@ -95,23 +95,20 @@ export const VARIANT_CONTENT: { business: VariantContent; merchant: VariantConte
       button: "Talk to Our Compliance Team",
     },
     ctaHeading: "Ready To Bring World-Class Payment Infrastructure To Your Institution?",
+    // The counterparty and customer funds answers are not final. A question without an answer stays hidden.
     faq: [
-      REAL_BANK_ACCOUNT,
       {
-        question: "How long does it take to open an account?",
-        answer: "Most verified businesses are approved and issued account details within two working days.",
+        question: "Do we need a licence to offer this?",
+        answer:
+          "It depends on your regulator and your licence. We review this during onboarding and you remain responsible for your own regulatory permissions.",
       },
+      { question: "Do we need to hold float?", answer: "Mostly not, but in some situations, yes." },
+      { question: "Who is the customer's counterparty?", answer: "" },
+      { question: "How are customer funds handled?", answer: "" },
       {
-        question: "Can I receive payments in more than one currency?",
-        answer: "Yes. Enable US dollar, British pound, and euro accounts individually, each with its own dedicated details.",
-      },
-      {
-        question: "What happens to the money once it arrives?",
-        answer: "It lands in your Syka balance, where you can hold it, convert it to another currency, or pay it out.",
-      },
-      {
-        question: "Do my clients need to do anything unusual to pay me?",
-        answer: "No. From their side, it is an ordinary domestic payment to a local account.",
+        question: "What about compliance?",
+        answer:
+          "Syka provides customer verification, screening, monitoring and reporting tools. Your institution keeps its own compliance responsibilities, and we agree the split in your agreement.",
       },
     ],
   },
