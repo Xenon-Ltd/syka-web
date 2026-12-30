@@ -67,7 +67,7 @@ export default function FrequentlyAskedQuestions({ variant = "personal", items, 
       </Reveal>
       <div className={cn("mt-10", isProduct ? "space-y-4" : "space-y-6")}>
         {questions.map(({ question, answer }, index) => (
-          <details key={question} name={`${variant}-faq`} open={index === 1} className={cn("group bg-[#fcfbf1] px-5 text-xenon-primary sm:px-8", isProduct ? "rounded-2xl lg:px-[60px]" : "rounded-lg lg:px-10")}>
+          <details key={question} name={`${variant}-faq`} open={index === Math.min(1, questions.length - 1)} className={cn("group bg-[#fcfbf1] px-5 text-xenon-primary sm:px-8", isProduct ? "rounded-2xl lg:px-[60px]" : "rounded-lg lg:px-10")}>
             <summary className={"faq-question cursor-pointer list-none marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xenon-primary [&::-webkit-details-marker]:hidden"}>
               {question}
               {isProduct ? (

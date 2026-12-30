@@ -19,6 +19,7 @@ import {
   CreditCard,
   FileCode2,
   Globe2,
+  HandCoins,
   Landmark,
   Megaphone,
   Newspaper,
@@ -101,6 +102,7 @@ const Header = ({ tone = "light" }: { tone?: HeaderTone }) => {
     "virtual-card": CreditCard,
     invoicing: ReceiptText,
     payments: Send,
+    remittance: HandCoins,
     "treasury-management": WalletCards,
   };
   const developerIcons: Record<DeveloperSlug, LucideIcon> = {

@@ -18,6 +18,7 @@ import SolutionsThatFit from "@/components/solutions-that-fit";
 import TuitionPayments from "@/components/tuition-payments";
 import MarketingCTA from "@/components/marketing-cta";
 import FrequentlyAskedQuestions from "@/components/frequently-asked-questions";
+import { getFxRates } from "@/lib/fx-rates";
 import { ROUTES } from "@/lib/site-links";
 import { developerCanonical, developerPageMetadata, metadataForPage, productCanonical, productPageMetadata } from "@/lib/page-metadata";
 
@@ -39,7 +40,8 @@ export default async function PersonalPage({ searchParams }: PersonalPageProps) 
     ? DEVELOPER_COMPONENTS[selectedDeveloper]
     : null;
   if (SelectedProductComponent) {
-    return <main className={`marketing-page product-page product-${selectedProduct}`}><SelectedProductComponent /></main>;
+    const fxRates = selectedProduct === "remittance" ? await getFxRates() : null;
+    return <main className={`marketing-page product-page product-${selectedProduct}`}><SelectedProductComponent fxRates={fxRates} /></main>;
   }
 
   if (SelectedDeveloperComponent) {

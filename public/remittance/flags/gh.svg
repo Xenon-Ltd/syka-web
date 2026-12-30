@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="196.492" height="188.492" viewBox="0 0 196.492 188.492" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Media Icons/Country" filter="url(#filter0_d_0_123)">
+<g id="Vector">
+<use xlink:href="#stroke0_0_123" fill="#FFDA44"/>
+<mask id="stroke1_0_123" maskUnits="userSpaceOnUse" x="54.2458" y="64.5527" width="88" height="41" fill="black">
+<rect fill="white" x="54.2458" y="64.5527" width="88" height="41"/>
+<use xlink:href="#stroke0_0_123"/>
+</mask>
+<path d="M58.2458 85.2048C58.2458 90.0977 59.126 94.7845 60.7338 99.1178L98.2458 100.857L135.758 99.118C137.366 94.7845 138.246 90.0977 138.246 85.2048C138.246 80.312 137.366 75.6252 135.758 71.2919L98.2458 69.5527L60.7338 71.2917C59.126 75.6252 58.2458 80.312 58.2458 85.2048V85.2048Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_123)"/>
+</g>
+<path id="Vector_2" d="M98.2458 45.2048C81.0472 45.2048 66.3855 56.0598 60.7338 71.2919H135.758C130.106 56.0598 115.444 45.2048 98.2458 45.2048V45.2048Z" fill="#D80027"/>
+<path id="Vector_3" d="M135.758 99.1178H60.7338C66.3855 114.35 81.0472 125.205 98.2458 125.205C115.444 125.205 130.106 114.35 135.758 99.1178Z" fill="#496E2D"/>
+<path id="Vector_4" d="M98.2455 71.2919L101.699 81.92H112.875L103.834 88.4892L107.287 99.1178L98.2455 92.5491L89.2041 99.1178L92.6579 88.4892L83.6168 81.92H94.7924L98.2455 71.2919Z" fill="black"/>
+</g>
+<defs>
+<filter id="filter0_d_0_123" x="0" y="0" width="196.492" height="188.492" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="9.04097"/>
+<feGaussianBlur stdDeviation="27.1229"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.321569 0 0 0 0 0.705882 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_123"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_123" result="shape"/>
+</filter>
+<path id="stroke0_0_123" d="M58.2458 85.2048C58.2458 90.0977 59.126 94.7845 60.7338 99.1178L98.2458 100.857L135.758 99.118C137.366 94.7845 138.246 90.0977 138.246 85.2048C138.246 80.312 137.366 75.6252 135.758 71.2919L98.2458 69.5527L60.7338 71.2917C59.126 75.6252 58.2458 80.312 58.2458 85.2048V85.2048Z"/>
+</defs>
+</svg>

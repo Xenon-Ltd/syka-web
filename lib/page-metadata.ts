@@ -22,6 +22,10 @@ export const productPageMetadata: Record<string, PageMetadata> = {
     title: "Payments",
     description: "Send cross-border payments to suppliers, contractors, and clients with Syka.",
   },
+  remittance: {
+    title: "Remittance",
+    description: "Send money home to Ghana, Nigeria, Kenya and across Africa. See exactly what your family will receive before you send.",
+  },
   "treasury-management": {
     title: "Treasury Management",
     description: "Hold, convert, and manage multi-currency balances with real-time treasury tools.",

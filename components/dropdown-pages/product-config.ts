@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
+import type { FxRates } from "@/lib/fx-rates";
 import InvoicingPage from "@/components/dropdown-pages/invoicing";
 import PaymentsPage from "@/components/dropdown-pages/payments";
+import RemittancePage from "@/components/dropdown-pages/remittance";
 import TreasuryManagementPage from "@/components/dropdown-pages/treasury-management";
 import VirtualAccountPage from "@/components/dropdown-pages/virtual-account";
 import VirtualCardPage from "@/components/dropdown-pages/virtual-card";
@@ -10,6 +12,7 @@ export const PRODUCT_SLUGS = [
   "virtual-card",
   "invoicing",
   "payments",
+  "remittance",
   "treasury-management",
 ] as const;
 
@@ -25,14 +28,17 @@ export const PRODUCT_ITEMS: ProductItem[] = [
   { label: "Virtual Cards", slug: "virtual-card" },
   { label: "Invoicing", slug: "invoicing" },
   { label: "Payments", slug: "payments" },
+  { label: "Remittance", slug: "remittance" },
   { label: "Treasury Management", slug: "treasury-management" },
 ];
 
-export const PRODUCT_COMPONENTS: Record<ProductSlug, ComponentType> = {
+/** Only Remittance uses `fxRates`. */
+export const PRODUCT_COMPONENTS: Record<ProductSlug, ComponentType<{ fxRates?: FxRates | null }>> = {
   "virtual-account": VirtualAccountPage,
   "virtual-card": VirtualCardPage,
   invoicing: InvoicingPage,
   payments: PaymentsPage,
+  remittance: RemittancePage,
   "treasury-management": TreasuryManagementPage,
 };
 

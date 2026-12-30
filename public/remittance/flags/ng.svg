@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="196.492" height="196.492" viewBox="0 0 196.492 196.492" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Media Icons/Country" filter="url(#filter0_d_0_231)">
+<g id="Vector">
+<use xlink:href="#stroke0_0_231" fill="#F0F0F0"/>
+<mask id="stroke1_0_231" maskUnits="userSpaceOnUse" x="54.2458" y="45.2048" width="88" height="88" fill="black">
+<rect fill="white" x="54.2458" y="45.2048" width="88" height="88"/>
+<use xlink:href="#stroke0_0_231"/>
+</mask>
+<path d="M138.246 89.2048C138.246 111.296 120.337 129.205 98.2458 129.205C76.1544 129.205 58.2458 111.296 58.2458 89.2048C58.2458 67.1135 76.1544 49.2048 98.2458 49.2048C120.337 49.2048 138.246 67.1135 138.246 89.2048Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_231)"/>
+</g>
+<g id="Group">
+<path id="Vector_2" d="M58.2458 89.2048C58.2458 106.404 69.1008 121.065 84.3329 126.717V51.693C69.1008 57.3445 58.2458 72.0064 58.2458 89.2048V89.2048Z" fill="#6DA544"/>
+<path id="Vector_3" d="M138.246 89.2048C138.246 72.0064 127.391 57.3445 112.159 51.693V126.717C127.391 121.065 138.246 106.404 138.246 89.2048V89.2048Z" fill="#6DA544"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_231" x="0" y="0" width="196.492" height="196.492" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="9.04097"/>
+<feGaussianBlur stdDeviation="27.1229"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.321569 0 0 0 0 0.705882 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_231"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_231" result="shape"/>
+</filter>
+<path id="stroke0_0_231" d="M98.2458 129.205C120.337 129.205 138.246 111.296 138.246 89.2048C138.246 67.1135 120.337 49.2048 98.2458 49.2048C76.1544 49.2048 58.2458 67.1135 58.2458 89.2048C58.2458 111.296 76.1544 129.205 98.2458 129.205Z"/>
+</defs>
+</svg>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getFxRates } from "@/lib/fx-rates";
 import { ROUTES } from "@/lib/site-links";
 import BusinessHeroSolutions from "@/components/business/business-hero-solutions";
 import BusinessPlatform from "@/components/business/business-platform";
@@ -39,10 +40,11 @@ export default async function BusinessPage({ searchParams }: BusinessPageProps) 
     : null;
   // The landing page's hero renders a dark header; these views keep the light one.
   if (SelectedProductComponent) {
+    const fxRates = selectedProduct === "remittance" ? await getFxRates() : null;
     return (
       <>
         <Header />
-        <main className={`marketing-page product-page product-${selectedProduct}`}><SelectedProductComponent /></main>
+        <main className={`marketing-page product-page product-${selectedProduct}`}><SelectedProductComponent fxRates={fxRates} /></main>
       </>
     );
   }

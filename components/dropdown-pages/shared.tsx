@@ -25,6 +25,7 @@ import {
 import BusinessAction from "@/components/business/business-action";
 import { LINKS, ROUTES } from "@/lib/site-links";
 import { EASE_OUT } from "@/lib/animation";
+import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
@@ -41,11 +42,11 @@ export const CONTENT = "mx-auto w-full max-w-[1220px] px-5 sm:px-6 xl:px-0";
 export const CTA_BUTTON_CLASS =
   "mt-8 min-h-12 rounded-lg bg-xenon-brand px-6 py-3 text-sm leading-5 font-semibold text-white shadow-[0_12px_20px_-10px_rgba(19,119,188,0.4)] hover:bg-xenon-700";
 
-export function ProductCTA({ children }: { children: ReactNode }) {
+export function ProductCTA({ children, className }: { children: ReactNode; className?: string }) {
   const pathname = usePathname();
   const link = pathname.startsWith(ROUTES.business) ? LINKS.businessSignup : LINKS.personalSignup;
 
-  return <BusinessAction link={link} className={CTA_BUTTON_CLASS}>{children}</BusinessAction>;
+  return <BusinessAction link={link} className={cn(CTA_BUTTON_CLASS, className)}>{children}</BusinessAction>;
 }
 
 export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
@@ -62,15 +63,15 @@ export function Reveal({ children, className }: { children: ReactNode; className
   );
 }
 
-export type Point = {
-  Icon: LucideIcon;
-  text: string;
-};
+/** A Lucide icon, or the path of a 24px icon exported from Figma. */
+type PointIcon = { Icon: LucideIcon; iconSrc?: never } | { iconSrc: string; Icon?: never };
 
-export function IconBadge({ Icon }: { Icon: LucideIcon }) {
+export type Point = PointIcon & { text: string };
+
+export function IconBadge({ Icon, iconSrc }: PointIcon) {
   return (
     <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#4484CD] text-white">
-      <Icon className="size-6" strokeWidth={1.75} />
+      {Icon ? <Icon className="size-6" strokeWidth={1.75} /> : <Image src={iconSrc} alt="" width={24} height={24} />}
     </div>
   );
 }
@@ -80,7 +81,7 @@ export function PointList({ points }: { points: Point[] }) {
     <div className="mt-6 space-y-6">
       {points.map((point, i) => (
         <div key={`${point.text}-${i}`} className="flex items-start gap-6 lg:items-center">
-          <IconBadge Icon={point.Icon} />
+          <IconBadge {...(point.Icon ? { Icon: point.Icon } : { iconSrc: point.iconSrc })} />
           <p className="text-base leading-6 text-[#8893A4] lg:text-lg lg:leading-6">{point.text}</p>
         </div>
       ))}

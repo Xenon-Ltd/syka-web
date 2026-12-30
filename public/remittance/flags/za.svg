@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="196.492" height="196.492" viewBox="0 0 196.492 196.492" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Media Icons/Country" filter="url(#filter0_d_0_253)">
+<g id="Vector">
+<use xlink:href="#stroke0_0_253" fill="#F0F0F0"/>
+<mask id="stroke1_0_253" maskUnits="userSpaceOnUse" x="54.2458" y="45.2048" width="88" height="88" fill="black">
+<rect fill="white" x="54.2458" y="45.2048" width="88" height="88"/>
+<use xlink:href="#stroke0_0_253"/>
+</mask>
+<path d="M138.246 89.2048C138.246 111.296 120.337 129.205 98.2458 129.205C76.1544 129.205 58.2458 111.296 58.2458 89.2048C58.2458 67.1135 76.1544 49.2048 98.2458 49.2048C120.337 49.2048 138.246 67.1135 138.246 89.2048Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_253)"/>
+</g>
+<path id="Vector_2" d="M69.9614 117.489C54.3405 101.868 54.3405 76.5416 69.9614 60.9205C69.9604 60.9222 93.0285 89.2048 93.0285 89.2048L69.9614 117.489Z" fill="black"/>
+<path id="Vector_3" d="M93.0285 89.2048L63.551 69.285C62.6371 70.8736 61.8311 72.5317 61.1386 74.248L76.0619 89.205L61.1391 104.163C61.831 105.878 62.6361 107.535 63.5494 109.122L93.0285 89.2048Z" fill="#FFDA44"/>
+<path id="Vector_4" d="M137.907 83.9875H93.0274L69.9611 60.9211C67.4755 63.4067 65.316 66.2178 63.551 69.2852L83.4321 89.2048L63.5494 109.122C65.3144 112.19 67.4749 115.002 69.9611 117.488L93.0274 94.4222H137.907C138.13 92.7144 138.246 90.9731 138.246 89.2048C138.246 87.4366 138.13 85.6953 137.907 83.9875V83.9875Z" fill="#6DA544"/>
+<path id="Vector_5" d="M73.8924 120.936C80.6375 126.12 89.0808 129.205 98.2458 129.205C116.727 129.205 132.278 116.67 136.868 99.6397H95.1885L73.8924 120.936Z" fill="#0052B4"/>
+<path id="Vector_6" d="M136.868 78.77C132.278 61.7394 116.727 49.2048 98.2458 49.2048C89.0808 49.2048 80.6375 52.2894 73.8924 57.4741L95.1883 78.77H136.868Z" fill="#D80027"/>
+</g>
+<defs>
+<filter id="filter0_d_0_253" x="0" y="0" width="196.492" height="196.492" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="9.04097"/>
+<feGaussianBlur stdDeviation="27.1229"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.321569 0 0 0 0 0.705882 0 0 0 0.12 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_253"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_253" result="shape"/>
+</filter>
+<path id="stroke0_0_253" d="M98.2458 129.205C120.337 129.205 138.246 111.296 138.246 89.2048C138.246 67.1135 120.337 49.2048 98.2458 49.2048C76.1544 49.2048 58.2458 67.1135 58.2458 89.2048C58.2458 111.296 76.1544 129.205 98.2458 129.205Z"/>
+</defs>
+</svg>
