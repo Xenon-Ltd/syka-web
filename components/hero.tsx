@@ -7,6 +7,7 @@ import StoreBadges from "@/components/business/store-badges";
 import BusinessAction from "@/components/business/business-action";
 import HalfGlobeTransfer from "@/components/hero-half-globe/half-globe-transfer";
 import { LINKS, ROUTES } from "@/lib/site-links";
+import { useIsPageSwitch } from "@/lib/page-switch";
 import { motion, useInView } from "framer-motion";
 import {
   staggerContainer,
@@ -26,14 +27,15 @@ function Hero() {
   ];
   const ref = useRef(null);
   const isInView = useInView(ref, IN_VIEW_OPTS);
+  const isPageSwitch = useIsPageSwitch();
 
   return (
     <section aria-labelledby="personal-hero-heading" className="overflow-x-clip">
       <div ref={ref} className="mx-auto w-full max-w-[1168px] px-5 pt-6 pb-4 sm:px-6 lg:pt-10">
         <motion.div
           variants={staggerContainer}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={isPageSwitch ? "visible" : "hidden"}
+          animate={isPageSwitch || isInView ? "visible" : "hidden"}
           className="text-center"
         >
           <motion.div
@@ -85,9 +87,9 @@ function Hero() {
 
         <HalfGlobeTransfer className="mx-auto mt-2 max-w-[1100px]" />
 
-        {/* Fades up after the hero copy. */}
+        {/* Rises after the hero copy, on the first page of a visit only. */}
         <motion.div
-          initial={{ transform: "translateY(20px)" }}
+          initial={isPageSwitch ? false : { transform: "translateY(20px)" }}
           animate={isInView ? { transform: "translateY(0px)" } : {}}
           transition={{ duration: 0.55, ease: EASE_OUT, delay: 0.4 }}
           className="flex flex-col items-center text-center"

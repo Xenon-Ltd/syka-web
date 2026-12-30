@@ -1,5 +1,5 @@
-import Image from "next/image";
 import BusinessAction from "@/components/business/business-action";
+import HalftoneGlobe from "@/components/business/halftone-globe";
 import Header from "@/components/layout/header";
 import { hero } from "./content";
 
@@ -38,14 +38,12 @@ export default function HomeHero() {
         </div>
       </div>
 
-      <div className="relative mx-auto -mt-6 h-[240px] w-full sm:h-[360px] lg:-mt-[95px] lg:h-[506px]">
-        <Image
-          src="/home/halftone-globe.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="pointer-events-none object-cover object-top"
+      {/* The dome fills the width, or the height on narrow screens (box ratio 1688:564). */}
+      <div className="relative mx-auto -mt-6 h-[240px] w-full overflow-hidden sm:h-[360px] lg:-mt-[95px] lg:h-[506px]">
+        <HalftoneGlobe
+          tone="blue"
+          fade={false}
+          className="absolute top-0 w-[max(100%,719px)] sm:w-[max(100%,1078px)] lg:w-[max(100%,1515px)]"
         />
       </div>
 

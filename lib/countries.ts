@@ -113,3 +113,9 @@ export const eurozoneCountries: Record<string, string> = {
   SI: "Slovenia",
   ES: "Spain",
 };
+
+/** ISO codes of every supported country, with the eurozone spelled out. The globes light these up. */
+export const supportedCountryCodes: ReadonlySet<string> = new Set([
+  ...supportedCountries.map(({ code }) => code).filter((code) => code !== "EU"),
+  ...Object.keys(eurozoneCountries),
+]);

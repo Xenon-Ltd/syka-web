@@ -1,22 +1,16 @@
-import * as THREE from "three";
-
-/** Output of scripts/build-globe-dots.mjs. */
-export type GlobeDots = {
-  step: number;
-  codes: string[];
-  /** Flat [lat, lng, codeIndex, …] list. */
-  dots: number[];
-};
+import { createGlobeCanvas } from "./globe-canvas";
+import { AUTO_SPIN, type GlobeDots, toLatLng, toRad, toVector, type Vec3 } from "./globe-math";
 
 export type GlobeHover = { code: string; x: number; y: number } | null;
 
 type GlobeOptions = {
   /** ISO codes whose dots light up and respond to hover. */
-  highlighted: Set<string>;
+  highlighted: ReadonlySet<string>;
   /** Pairs of ISO codes joined by an animated payment arc. */
   arcs: [string, string][];
   onHover: (hover: GlobeHover) => void;
   onReady: () => void;
+  onLost: () => void;
   /** "cap" shows the top of a large globe; "full" fits the whole sphere. */
   framing?: GlobeFraming;
 };
@@ -25,52 +19,74 @@ export type GlobeFraming = "cap" | "full";
 
 // Cap framing: share of the globe's radius that shows above the container's
 // bottom edge. The container's height sets the globe's size: radius = height / VISIBLE.
-export const VISIBLE = 0.62;
+const VISIBLE = 0.62;
 // Gap above the globe, as a share of its radius, so the glow isn't cut off.
-export const TOP_PAD = 0.06;
-// The rendered frame is a square of this many radii, centred on the globe.
-const FRAME = 2.4;
-const FOV = 30;
-
+const TOP_PAD = 0.06;
 // Full framing: the sphere's radius against half the container's shorter
 // side, leaving room for the atmosphere glow (1.14 radii).
 const FULL_FIT = 1.18;
+
+// Perspective: a 30° view in which the sphere's outline spans 2 / 2.4 of the frame.
+const FOCAL = 1 / Math.tan(toRad(15));
+const OUTLINE = 2 / 2.4;
+const DISTANCE = 1 / Math.sin(Math.atan(OUTLINE / FOCAL));
 
 // Latitude and longitude turned towards the viewer at rest: Africa. The cap
 // tilts back so Europe sits on the visible top; the full sphere needs less.
 const FACE_LAT: Record<GlobeFraming, number> = { cap: -22, full: 5 };
 const FACE_LNG = 10;
 
-const AUTO_SPIN = 0.045; // rad/s
 const DRAG_SPIN = 0.005; // rad per px
 const FRICTION = 3.5; // per second
+const ARC_STEPS = 48;
+const ARC_CYCLE = 3.2; // seconds
 
-const COLORS = {
-  land: new THREE.Color("#2f66dc"),
-  supported: new THREE.Color("#5fd0ff"),
-  hover: new THREE.Color("#ffffff"),
-  bodyCore: new THREE.Color("#03070f"),
-  bodyRim: new THREE.Color("#0c2a6b"),
-  atmosphere: new THREE.Color("#1f6fff"),
-  arc: new THREE.Color("#8ecbee"),
-};
-
-const toRad = (deg: number) => (deg * Math.PI) / 180;
-
-function toVector(lat: number, lng: number, radius = 1) {
-  const phi = toRad(lat);
-  const lambda = toRad(lng);
-  return new THREE.Vector3(
-    radius * Math.cos(phi) * Math.sin(lambda),
-    radius * Math.sin(phi),
-    radius * Math.cos(phi) * Math.cos(lambda),
-  );
+/** The shaders blend in linear light, so hex colours are converted first. */
+function linear(hex: string): Vec3 {
+  const channel = (at: number) => {
+    const c = parseInt(hex.slice(at, at + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return [channel(1), channel(3), channel(5)];
 }
 
+const COLORS = {
+  land: linear("#2f66dc"),
+  supported: linear("#5fd0ff"),
+  hover: linear("#ffffff"),
+  bodyCore: linear("#03070f"),
+  bodyRim: linear("#0c2a6b"),
+  atmosphere: linear("#1f6fff"),
+  arc: linear("#8ecbee"),
+};
+
+// Shared by the dots and arcs: turns a point, then projects it to canvas px.
+const PROJECT = /* glsl */ `
+  uniform vec2 uSpin; // cos, sin
+  uniform vec2 uTilt; // cos, sin
+  uniform vec2 uCenter; // px from the top left
+  uniform vec2 uSize; // canvas px
+  uniform float uScale; // px per unit at the picture plane
+  const float DISTANCE = ${DISTANCE.toFixed(6)};
+
+  vec3 turn(vec3 p) {
+    p = vec3(p.x * uSpin.x + p.z * uSpin.y, p.y, p.z * uSpin.x - p.x * uSpin.y);
+    return vec3(p.x, p.y * uTilt.x - p.z * uTilt.y, p.y * uTilt.y + p.z * uTilt.x);
+  }
+  vec2 project(vec3 p) {
+    return uCenter + vec2(p.x, -p.y) * uScale / (DISTANCE - p.z);
+  }
+  vec4 toClip(vec2 px) {
+    return vec4(px.x / uSize.x * 2.0 - 1.0, 1.0 - px.y / uSize.y * 2.0, 0.0, 1.0);
+  }
+`;
+
 const DOT_VERTEX = /* glsl */ `
+  ${PROJECT}
+  attribute vec3 aPosition;
   attribute float aSupported;
   attribute float aCode;
-  uniform float uSize;
+  uniform float uDot;
   uniform float uHover;
   uniform vec3 uLand;
   uniform vec3 uSupported;
@@ -80,13 +96,13 @@ const DOT_VERTEX = /* glsl */ `
   varying float vSupported;
 
   void main() {
-    vec4 world = modelMatrix * vec4(position, 1.0);
-    float facing = dot(normalize(world.xyz), normalize(cameraPosition - world.xyz));
+    vec3 p = turn(aPosition);
+    float facing = dot(normalize(p), normalize(vec3(0.0, 0.0, DISTANCE) - p));
     float hovered = aSupported * (1.0 - step(0.5, abs(aCode - uHover)));
 
-    gl_Position = projectionMatrix * viewMatrix * world;
+    gl_Position = facing < 0.0 ? vec4(2.0, 2.0, 0.0, 1.0) : toClip(project(p));
     // Supported dots get a bigger sprite to make room for their glow.
-    gl_PointSize = facing < 0.0 ? 0.0 : uSize * mix(1.0, 3.0, aSupported) * (1.0 + hovered * 0.2);
+    gl_PointSize = uDot * mix(1.0, 3.0, aSupported) * (1.0 + hovered * 0.2);
 
     vColor = mix(mix(uLand, uSupported, aSupported), uHoverColor, hovered);
     vAlpha = smoothstep(0.0, 0.3, facing) * mix(0.7, 1.0, aSupported);
@@ -108,230 +124,269 @@ const DOT_FRAGMENT = /* glsl */ `
     float glow = vSupported * pow(max(0.0, 1.0 - length(p) * 2.0), 1.6) * 0.7;
     float alpha = max(core, glow) * vAlpha;
     if (alpha < 0.01) discard;
-    gl_FragColor = vec4(vColor, alpha);
+    gl_FragColor = vec4(vColor * alpha, alpha);
   }
 `;
 
 const BODY_VERTEX = /* glsl */ `
-  varying vec3 vNormal;
+  ${PROJECT}
+  attribute vec2 aCorner;
+  uniform float uReach;
+  varying vec2 vPlane;
   void main() {
-    vNormal = normalize(normalMatrix * normal);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vPlane = aCorner * uReach;
+    gl_Position = toClip(uCenter + vec2(vPlane.x, -vPlane.y) * uScale);
   }
 `;
 
+// The dark sphere and the glow around it, ray traced on one square. Neither
+// changes as the globe spins, and the sphere hides nothing that is still drawn.
 const BODY_FRAGMENT = /* glsl */ `
   uniform vec3 uCore;
   uniform vec3 uRim;
-  varying vec3 vNormal;
-  void main() {
-    float rim = pow(1.0 - max(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0), 2.4);
-    gl_FragColor = vec4(mix(uCore, uRim, rim), 1.0);
-  }
-`;
+  uniform vec3 uGlow;
+  uniform float uPixel;
+  varying vec2 vPlane;
+  const float DISTANCE = ${DISTANCE.toFixed(6)};
+  const float SHELL = 1.14;
 
-const ATMOSPHERE_FRAGMENT = /* glsl */ `
-  uniform vec3 uColor;
-  varying vec3 vNormal;
   void main() {
-    // Back faces of a larger shell: brightest just outside the globe's edge,
-    // fading to nothing at the shell's own silhouette.
-    float glow = pow(clamp(-dot(vNormal, vec3(0.0, 0.0, 1.0)) / 0.48, 0.0, 1.0), 2.5);
-    gl_FragColor = vec4(uColor, glow * 0.85);
+    vec3 ray = normalize(vec3(vPlane, -1.0));
+    float toMiddle = -DISTANCE * ray.z;
+    float miss = DISTANCE * DISTANCE - toMiddle * toMiddle; // squared distance from the centre
+
+    // Back of a larger shell: brightest just outside the globe's edge, fading
+    // to nothing at the shell's own outline.
+    float farHit = toMiddle + sqrt(max(SHELL * SHELL - miss, 0.0));
+    float back = -(DISTANCE + farHit * ray.z) / SHELL;
+    float glow = pow(clamp(back / 0.48, 0.0, 1.0), 2.5) * 0.85 * step(miss, SHELL * SHELL);
+
+    float nearHit = toMiddle - sqrt(max(1.0 - miss, 0.0));
+    float rim = pow(1.0 - clamp(DISTANCE + nearHit * ray.z, 0.0, 1.0), 2.4);
+    float inside = smoothstep(uPixel, -uPixel, sqrt(miss) - 1.0);
+
+    vec4 body = vec4(mix(uCore, uRim, rim), 1.0);
+    gl_FragColor = mix(vec4(uGlow * glow, glow), body, inside);
   }
 `;
 
 const ARC_VERTEX = /* glsl */ `
-  varying float vT;
+  ${PROJECT}
+  attribute vec3 aPosition;
+  attribute vec3 aNext;
+  attribute vec3 aAlong; // position along the arc, side (-1 or 1), phase
+  uniform float uTime;
+  uniform float uWidth;
+  varying vec3 vPoint;
+  varying vec2 vAlong;
+  varying float vHead;
+
   void main() {
-    vT = uv.x;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec3 p = turn(aPosition);
+    vec2 a = project(p);
+    vec2 direction = normalize(project(turn(aNext)) - a + 1e-5);
+    vPoint = p;
+    vAlong = aAlong.xy;
+    // Each arc fires in turn, with a pause before it repeats.
+    vHead = fract(uTime + aAlong.z) * 1.8;
+    gl_Position = toClip(a + vec2(-direction.y, direction.x) * aAlong.y * uWidth);
   }
 `;
 
 const ARC_FRAGMENT = /* glsl */ `
   uniform vec3 uColor;
-  uniform float uHead;
-  varying float vT;
+  varying vec3 vPoint;
+  varying vec2 vAlong;
+  varying float vHead;
+  const float DISTANCE = ${DISTANCE.toFixed(6)};
+
   void main() {
-    // A comet: bright head at uHead, tail fading out behind it, and a faint
-    // trace of the whole route.
-    float tail = smoothstep(uHead - 0.35, uHead, vT) * step(vT, uHead);
-    float alpha = max(tail, 0.07);
-    gl_FragColor = vec4(mix(uColor, vec3(1.0), tail * tail), alpha);
+    // Hidden where the sphere is in front of the arc.
+    vec3 eye = vec3(0.0, 0.0, DISTANCE);
+    vec3 ray = vPoint - eye;
+    float reach = length(ray);
+    float toMiddle = -dot(eye, ray / reach);
+    float miss = DISTANCE * DISTANCE - toMiddle * toMiddle;
+    if (miss < 0.99 && toMiddle - sqrt(0.99 - miss) < reach) discard;
+
+    // A comet: bright head, tail fading out behind it, and a faint trace of
+    // the whole route.
+    float tail = smoothstep(vHead - 0.35, vHead, vAlong.x) * step(vAlong.x, vHead);
+    float alpha = max(tail, 0.07) * (1.0 - smoothstep(0.6, 1.0, abs(vAlong.y)));
+    // Adds light without covering what is behind it.
+    gl_FragColor = vec4(mix(uColor, vec3(1.0), tail * tail) * alpha, alpha * 0.5);
   }
 `;
+
+/** Points of a great-circle route, raised off the surface in the middle. */
+function arcPoints(a: Vec3, b: Vec3): Vec3[] {
+  const angle = Math.acos(Math.min(1, Math.max(-1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+  const lift = 0.015 + angle * 0.05;
+  return Array.from({ length: ARC_STEPS + 2 }, (_, i) => {
+    const t = i / ARC_STEPS;
+    const from = Math.sin((1 - t) * angle) / Math.sin(angle);
+    const to = Math.sin(t * angle) / Math.sin(angle);
+    const height = 1.001 + Math.sin(Math.PI * t) * lift;
+    return a.map((value, axis) => (value * from + b[axis] * to) * height) as Vec3;
+  });
+}
+
+/** Two triangles per step of each arc, widened to a ribbon in the shader. */
+function arcVertices(routes: [Vec3, Vec3][]) {
+  const vertices: number[] = [];
+  routes.forEach(([from, to], route) => {
+    const points = arcPoints(from, to);
+    const corner = (i: number, side: number) =>
+      vertices.push(...points[i], ...points[i + 1], i / ARC_STEPS, side, route / routes.length);
+    for (let i = 0; i < ARC_STEPS; i++) {
+      corner(i, -1);
+      corner(i, 1);
+      corner(i + 1, -1);
+      corner(i + 1, -1);
+      corner(i, 1);
+      corner(i + 1, 1);
+    }
+  });
+  return new Float32Array(vertices);
+}
 
 export function createGlobeScene(
   container: HTMLElement,
   data: GlobeDots,
-  { highlighted, arcs, onHover, onReady, framing = "cap" }: GlobeOptions,
+  { highlighted, arcs, onHover, onReady, onLost, framing = "cap" }: GlobeOptions,
 ) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor(0x000000, 0);
-  const canvas = renderer.domElement;
-  canvas.style.display = "block";
-  canvas.style.touchAction = "pan-y";
-  canvas.style.cursor = "grab";
-  canvas.setAttribute("aria-hidden", "true");
-  container.appendChild(canvas);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
-  // Distance at which the globe's silhouette spans 2 / FRAME of the frame.
-  const distance = 1 / Math.sin(Math.atan(Math.tan(toRad(FOV / 2)) * (2 / FRAME)));
-  camera.position.set(0, 0, distance);
-
-  // tilt turns FACE_LAT to the front; spin turns the globe on its own axis.
-  const tilt = new THREE.Group();
-  tilt.rotation.x = toRad(FACE_LAT[framing]);
-  const spin = new THREE.Group();
-  spin.rotation.y = -toRad(FACE_LNG);
-  tilt.add(spin);
-  scene.add(tilt);
-
-  // Globe body hides the dots on the far side.
-  const bodyMaterial = new THREE.ShaderMaterial({
-    vertexShader: BODY_VERTEX,
-    fragmentShader: BODY_FRAGMENT,
-    uniforms: { uCore: { value: COLORS.bodyCore }, uRim: { value: COLORS.bodyRim } },
-  });
-  const body = new THREE.Mesh(new THREE.SphereGeometry(0.995, 96, 96), bodyMaterial);
-  spin.add(body);
-
-  const atmosphereMaterial = new THREE.ShaderMaterial({
-    vertexShader: BODY_VERTEX,
-    fragmentShader: ATMOSPHERE_FRAGMENT,
-    uniforms: { uColor: { value: COLORS.atmosphere } },
-    side: THREE.BackSide,
-    transparent: true,
-    depthWrite: false,
-  });
-  const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.14, 64, 64), atmosphereMaterial);
-  scene.add(atmosphere);
-
-  // Dots
+  // Dots, the middle of each country, and dots bucketed by whole degree for hover lookups.
   const count = data.dots.length / 3;
-  const positions = new Float32Array(count * 3);
-  const supported = new Float32Array(count);
-  const codeIndex = new Float32Array(count);
-  const centroids = new Map<string, THREE.Vector3>();
-  // Dots bucketed by whole degree, for hover lookups.
+  const vertices = new Float32Array(count * 5);
+  const middles = new Map<string, Vec3>();
   const buckets = new Map<string, number[]>();
-
   for (let i = 0; i < count; i++) {
-    const lat = data.dots[i * 3];
-    const lng = data.dots[i * 3 + 1];
-    const index = data.dots[i * 3 + 2];
+    const [lat, lng, index] = data.dots.slice(i * 3, i * 3 + 3);
     const code = data.codes[index];
     const v = toVector(lat, lng, 1.001);
-    v.toArray(positions, i * 3);
-    supported[i] = highlighted.has(code) ? 1 : 0;
-    codeIndex[i] = index;
+    vertices.set([...v, highlighted.has(code) ? 1 : 0, index], i * 5);
 
-    const sum = centroids.get(code) ?? new THREE.Vector3();
-    centroids.set(code, sum.add(v));
+    const sum = middles.get(code) ?? [0, 0, 0];
+    middles.set(code, [sum[0] + v[0], sum[1] + v[1], sum[2] + v[2]]);
 
     const key = `${Math.floor(lat)},${Math.floor(lng)}`;
-    const bucket = buckets.get(key) ?? [];
-    bucket.push(i);
-    buckets.set(key, bucket);
+    const bucket = buckets.get(key);
+    if (bucket) bucket.push(i);
+    else buckets.set(key, [i]);
   }
 
-  const dotGeometry = new THREE.BufferGeometry();
-  dotGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  dotGeometry.setAttribute("aSupported", new THREE.BufferAttribute(supported, 1));
-  dotGeometry.setAttribute("aCode", new THREE.BufferAttribute(codeIndex, 1));
-  const dotMaterial = new THREE.ShaderMaterial({
-    vertexShader: DOT_VERTEX,
-    fragmentShader: DOT_FRAGMENT,
-    uniforms: {
-      uSize: { value: 3 },
-      uHover: { value: -1 },
-      uLand: { value: COLORS.land },
-      uSupported: { value: COLORS.supported },
-      uHoverColor: { value: COLORS.hover },
+  const routes = arcs.flatMap(([from, to]): [Vec3, Vec3][] => {
+    const ends = [middles.get(from), middles.get(to)].map((v) => {
+      const length = v ? Math.hypot(...v) : 0;
+      return v && length ? (v.map((value) => value / length) as Vec3) : null;
+    });
+    return ends[0] && ends[1] ? [[ends[0], ends[1]]] : [];
+  });
+
+  const tilt = toRad(FACE_LAT[framing]);
+  let spin = -toRad(FACE_LNG);
+  let elapsed = 0;
+  let hoverCode: string | null = null;
+  let dragging = false;
+  let dragMoved = false;
+  let lastX = 0;
+  let velocity = 0;
+
+  /** The globe's centre and outline radius in the container, in CSS px. */
+  function layout(width: number, height: number) {
+    if (framing === "full") {
+      return { x: width / 2, y: height / 2, radius: Math.min(width, height) / 2 / FULL_FIT };
+    }
+    const radius = height / VISIBLE;
+    return { x: width / 2, y: radius * (1 + TOP_PAD), radius };
+  }
+
+  const globe = createGlobeCanvas(container, {
+    onReady,
+    onLost,
+    isBusy: () => dragging || Math.abs(velocity) > 0.001,
+    render({ width, height, pixelRatio, delta }) {
+      elapsed += delta;
+      if (!dragging) {
+        if (Math.abs(velocity) > 0.001) {
+          spin += velocity * delta;
+          velocity *= Math.exp(-FRICTION * delta);
+        } else if (!hoverCode) {
+          spin += AUTO_SPIN * delta;
+        }
+      }
+
+      const { x, y, radius } = layout(width, height);
+      const pixels = radius * pixelRatio;
+      for (const program of [body, dots, routeLines]) {
+        program.use();
+        gl.uniform2f(program.uniform("uSpin"), Math.cos(spin), Math.sin(spin));
+        gl.uniform2f(program.uniform("uTilt"), Math.cos(tilt), Math.sin(tilt));
+        gl.uniform2f(program.uniform("uCenter"), x * pixelRatio, y * pixelRatio);
+        gl.uniform2f(program.uniform("uSize"), width * pixelRatio, height * pixelRatio);
+        gl.uniform1f(program.uniform("uScale"), (pixels * FOCAL) / OUTLINE);
+
+        if (program === body) {
+          gl.uniform1f(program.uniform("uReach"), (OUTLINE / FOCAL) * 1.16);
+          gl.uniform1f(program.uniform("uPixel"), 0.75 / pixels);
+          gl.uniform3fv(program.uniform("uCore"), COLORS.bodyCore);
+          gl.uniform3fv(program.uniform("uRim"), COLORS.bodyRim);
+          gl.uniform3fv(program.uniform("uGlow"), COLORS.atmosphere);
+        } else if (program === dots) {
+          gl.uniform1f(program.uniform("uDot"), Math.max(2, (radius / 800) * 3.2) * pixelRatio);
+          gl.uniform1f(program.uniform("uHover"), hoverCode ? data.codes.indexOf(hoverCode) : -1);
+          gl.uniform3fv(program.uniform("uLand"), COLORS.land);
+          gl.uniform3fv(program.uniform("uSupported"), COLORS.supported);
+          gl.uniform3fv(program.uniform("uHoverColor"), COLORS.hover);
+        } else {
+          gl.uniform1f(program.uniform("uTime"), (elapsed / ARC_CYCLE) % 1);
+          gl.uniform1f(program.uniform("uWidth"), Math.max(1, pixels * 0.0038));
+          gl.uniform3fv(program.uniform("uColor"), COLORS.arc);
+        }
+        program.draw(program === dots ? gl.POINTS : gl.TRIANGLES);
+      }
     },
-    transparent: true,
-    depthWrite: false,
-  });
-  spin.add(new THREE.Points(dotGeometry, dotMaterial));
-
-  // Arcs between supported countries
-  const arcMaterials: THREE.ShaderMaterial[] = [];
-  const arcGeometries: THREE.BufferGeometry[] = [];
-  arcs.forEach(([from, to]) => {
-    const a = centroids.get(from)?.clone().normalize();
-    const b = centroids.get(to)?.clone().normalize();
-    if (!a || !b) return;
-    const angle = a.angleTo(b);
-    const lift = 0.015 + angle * 0.05;
-    const points = Array.from({ length: 48 }, (_, i) => {
-      const t = i / 47;
-      // Slerp along the great circle, raised off the surface in the middle.
-      const p = a.clone().multiplyScalar(Math.sin((1 - t) * angle))
-        .add(b.clone().multiplyScalar(Math.sin(t * angle)))
-        .divideScalar(Math.sin(angle));
-      return p.multiplyScalar(1 + Math.sin(Math.PI * t) * lift);
-    });
-    const geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 64, 0.0035, 6, false);
-    const material = new THREE.ShaderMaterial({
-      vertexShader: ARC_VERTEX,
-      fragmentShader: ARC_FRAGMENT,
-      uniforms: { uColor: { value: COLORS.arc }, uHead: { value: 0 } },
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    arcGeometries.push(geometry);
-    arcMaterials.push(material);
-    spin.add(new THREE.Mesh(geometry, material));
   });
 
-  // Layout: the container shows the top cap of a globe sized by its height.
-  let width = 0;
-  let height = 0;
-  function resize() {
-    width = container.clientWidth;
-    height = container.clientHeight;
-    if (!width || !height) return;
-    const radius = framing === "full" ? Math.min(width, height) / 2 / FULL_FIT : height / VISIBLE;
-    const frame = radius * FRAME;
-    const offsetY = framing === "full" ? frame / 2 - height / 2 : frame / 2 - radius - radius * TOP_PAD;
-    renderer.setSize(width, height, false);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    camera.setViewOffset(frame, frame, frame / 2 - width / 2, offsetY, width, height);
-    camera.updateProjectionMatrix();
-    dotMaterial.uniforms.uSize.value = Math.max(2, (radius / 800) * 3.2) * renderer.getPixelRatio();
-  }
-  resize();
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(container);
+  const { canvas, gl } = globe;
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const body = globe.createProgram(
+    BODY_VERTEX,
+    BODY_FRAGMENT,
+    [{ name: "aCorner", size: 2 }],
+    new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+  );
+  const dots = globe.createProgram(
+    DOT_VERTEX,
+    DOT_FRAGMENT,
+    [{ name: "aPosition", size: 3 }, { name: "aSupported", size: 1 }, { name: "aCode", size: 1 }],
+    vertices,
+  );
+  const routeLines = globe.createProgram(
+    ARC_VERTEX,
+    ARC_FRAGMENT,
+    [{ name: "aPosition", size: 3 }, { name: "aNext", size: 3 }, { name: "aAlong", size: 3 }],
+    arcVertices(routes),
+  );
 
   // Hover and tap
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  const local = new THREE.Vector3();
-  const hitSphere = new THREE.Sphere(new THREE.Vector3(), 1);
-  let hoverCode: string | null = null;
-
   function countryAt(clientX: number, clientY: number) {
     const rect = canvas.getBoundingClientRect();
-    pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
-    raycaster.setFromCamera(pointer, camera);
-    if (!raycaster.ray.intersectSphere(hitSphere, local)) return null;
-    spin.worldToLocal(local);
-    const lat = (Math.asin(THREE.MathUtils.clamp(local.y, -1, 1)) * 180) / Math.PI;
-    const lng = (Math.atan2(local.x, local.z) * 180) / Math.PI;
+    const { x, y, radius } = layout(rect.width, rect.height);
+    const scale = (radius * FOCAL) / OUTLINE;
+    const ray: Vec3 = [(clientX - rect.left - x) / scale, -(clientY - rect.top - y) / scale, -1];
+    // Closest crossing of the ray and the sphere.
+    const a = ray[0] ** 2 + ray[1] ** 2 + 1;
+    const root = DISTANCE ** 2 - a * (DISTANCE ** 2 - 1);
+    if (root < 0) return null;
+    const t = (DISTANCE - Math.sqrt(root)) / a;
+    const { lat, lng } = toLatLng([ray[0] * t, ray[1] * t, DISTANCE - t], spin, tilt);
 
     let best = -1;
     let bestDistance = (data.step * 1.4) ** 2;
     for (let dLat = -1; dLat <= 1; dLat++) {
       for (let dLng = -1; dLng <= 1; dLng++) {
-        const bucket = buckets.get(`${Math.floor(lat) + dLat},${Math.floor(lng) + dLng}`);
-        for (const i of bucket ?? []) {
+        for (const i of buckets.get(`${Math.floor(lat) + dLat},${Math.floor(lng) + dLng}`) ?? []) {
           const dy = data.dots[i * 3] - lat;
           const dx = (data.dots[i * 3 + 1] - lng) * Math.cos(toRad(lat));
           const d = dx * dx + dy * dy;
@@ -342,25 +397,17 @@ export function createGlobeScene(
         }
       }
     }
-    if (best < 0 || !supported[best]) return null;
-    return data.codes[data.dots[best * 3 + 2]];
+    const code = best < 0 ? null : data.codes[data.dots[best * 3 + 2]];
+    return code && highlighted.has(code) ? code : null;
   }
 
   function setHover(code: string | null, clientX = 0, clientY = 0) {
-    if (code !== hoverCode) {
-      hoverCode = code;
-      dotMaterial.uniforms.uHover.value = code ? data.codes.indexOf(code) : -1;
-    }
+    hoverCode = code;
     const rect = container.getBoundingClientRect();
     onHover(code ? { code, x: clientX - rect.left, y: clientY - rect.top } : null);
   }
 
   // Drag to spin, with inertia
-  let dragging = false;
-  let dragMoved = false;
-  let lastX = 0;
-  let velocity = 0;
-
   function onPointerDown(event: PointerEvent) {
     dragging = true;
     dragMoved = false;
@@ -375,7 +422,7 @@ export function createGlobeScene(
       const dx = event.clientX - lastX;
       lastX = event.clientX;
       if (Math.abs(dx) > 0) dragMoved = true;
-      spin.rotation.y += dx * DRAG_SPIN;
+      spin += dx * DRAG_SPIN;
       velocity = (dx * DRAG_SPIN) / (1 / 60);
       if (dragMoved) setHover(null);
       return;
@@ -402,102 +449,16 @@ export function createGlobeScene(
     }
   }
 
+  // The listeners go with the canvas when the globe is disposed.
+  canvas.style.touchAction = "pan-y";
+  canvas.style.cursor = "grab";
   canvas.addEventListener("pointerdown", onPointerDown);
   canvas.addEventListener("pointermove", onPointerMove);
   canvas.addEventListener("pointerup", onPointerUp);
   canvas.addEventListener("pointercancel", onPointerUp);
   canvas.addEventListener("pointerleave", onPointerLeave);
 
-  // Render loop: runs only while the globe is on screen and the tab is visible.
-  let lastTime = performance.now();
-  let frameId = 0;
-  let onScreen = true;
-  let firstFrame = true;
-  let elapsed = 0;
+  globe.drawNow();
 
-  function tick() {
-    frameId = 0;
-    const now = performance.now();
-    const delta = Math.min((now - lastTime) / 1000, 0.1);
-    lastTime = now;
-    elapsed += delta;
-
-    if (!dragging) {
-      if (Math.abs(velocity) > 0.001) {
-        spin.rotation.y += velocity * delta;
-        velocity *= Math.exp(-FRICTION * delta);
-      } else if (!hoverCode) {
-        spin.rotation.y += AUTO_SPIN * delta;
-      }
-    }
-
-    arcMaterials.forEach((material, i) => {
-      // Each arc fires in turn, with a pause before it repeats.
-      const cycle = (elapsed / 3.2 + i / arcMaterials.length) % 1;
-      material.uniforms.uHead.value = cycle * 1.8;
-    });
-
-    renderer.render(scene, camera);
-    if (firstFrame) {
-      firstFrame = false;
-      onReady();
-    }
-    schedule();
-  }
-
-  function schedule() {
-    if (!frameId && onScreen && !document.hidden) frameId = requestAnimationFrame(tick);
-  }
-
-  function pause() {
-    if (frameId) cancelAnimationFrame(frameId);
-    frameId = 0;
-  }
-
-  const visibilityObserver = new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    if (onScreen) {
-      lastTime = performance.now();
-      schedule();
-    } else {
-      pause();
-    }
-  });
-  visibilityObserver.observe(container);
-
-  function onVisibilityChange() {
-    if (document.hidden) {
-      pause();
-    } else {
-      lastTime = performance.now();
-      schedule();
-    }
-  }
-  document.addEventListener("visibilitychange", onVisibilityChange);
-
-  schedule();
-
-  return {
-    dispose() {
-      pause();
-      resizeObserver.disconnect();
-      visibilityObserver.disconnect();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
-      canvas.removeEventListener("pointerleave", onPointerLeave);
-      dotGeometry.dispose();
-      dotMaterial.dispose();
-      body.geometry.dispose();
-      bodyMaterial.dispose();
-      atmosphere.geometry.dispose();
-      atmosphereMaterial.dispose();
-      arcGeometries.forEach((geometry) => geometry.dispose());
-      arcMaterials.forEach((material) => material.dispose());
-      renderer.dispose();
-      canvas.remove();
-    },
-  };
+  return globe.dispose;
 }

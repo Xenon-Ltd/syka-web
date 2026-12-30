@@ -1,6 +1,7 @@
 "use client";
 
 import { businessStyles } from "@/lib/business-styles";
+import { useIsPageSwitch } from "@/lib/page-switch";
 import { cn } from "@/lib/utils";
 
 import BusinessAction from "./business-action";
@@ -23,12 +24,13 @@ const countryFlags = [
 
 /** Flags line, headline, subtext and CTAs, shared by the business heroes. */
 export function BusinessHeroCopy({ isInView, variant }: { isInView: boolean; variant: BusinessVariant }) {
+  const isPageSwitch = useIsPageSwitch();
   const { flagsLine, heading, headingAccent, description, primary } = VARIANT_CONTENT[variant].hero;
   return (
     <motion.div
       variants={staggerContainer}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      initial={isPageSwitch ? "visible" : "hidden"}
+      animate={isPageSwitch || isInView ? "visible" : "hidden"}
       className={cn("relative z-10 mx-auto px-5 pt-10 text-center sm:px-6 md:pt-16 lg:pt-[120px] xl:pt-[162px]", variant === "business" ? "max-w-[973px]" : "max-w-[837px]")}
     >
       <motion.div

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import { useMarkFirstPage } from "@/lib/page-switch";
 import { ROUTES } from "@/lib/site-links";
 
 // The merchant flow pages. The /merchant landing page keeps the site header and footer.
@@ -19,6 +20,7 @@ function useIsAppOnlyRoute() {
 const ownHeaderRoutes: string[] = [ROUTES.home, ROUTES.support, ROUTES.business, ROUTES.coverage, ROUTES.merchant];
 
 export function SiteHeader() {
+  useMarkFirstPage();
   const pathname = usePathname();
   if (useIsAppOnlyRoute() || ownHeaderRoutes.includes(pathname)) return null;
   return <Header />;

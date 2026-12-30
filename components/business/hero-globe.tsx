@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { EURO } from "@/assets/icons/countries";
 import { HeroGlobeImage } from "@/assets/images";
-import { eurozoneCountries, supportedCountries } from "@/lib/countries";
+import { eurozoneCountries, supportedCountries, supportedCountryCodes } from "@/lib/countries";
 import { cn } from "@/lib/utils";
-import type { GlobeDots, GlobeFraming, GlobeHover } from "./globe-scene";
+import type { GlobeDots } from "./globe-math";
+import type { GlobeFraming, GlobeHover } from "./globe-scene";
+import { fetchGlobeData, type GlobeSource, type StartGlobe, useGlobe } from "./use-globe";
 
 type CountryInfo = { name: string; currency: string; icon: string };
 
@@ -29,14 +31,17 @@ const ARCS: [string, string][] = [
   ["CA", "GB"],
 ];
 
-function supportsWebGL() {
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
+type Loaded = { createScene: typeof import("./globe-scene").createGlobeScene; data: GlobeDots };
+
+const SOURCE: GlobeSource<Loaded> = {
+  async load() {
+    const [{ createGlobeScene }, data] = await Promise.all([
+      import("./globe-scene"),
+      fetchGlobeData<GlobeDots>("/globe/dots.json"),
+    ]);
+    return { createScene: createGlobeScene, data };
+  },
+};
 
 // Still image placement per framing, so its globe lines up with the WebGL one.
 // The image's sphere spans ~80% of its width. Cap: radius = height / 0.62 with
@@ -54,40 +59,13 @@ const FALLBACK_CLASS: Record<GlobeFraming, string> = {
  */
 export default function HeroGlobe({ className, framing = "cap" }: { className?: string; framing?: GlobeFraming }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
   const [hover, setHover] = useState<GlobeHover>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !supportsWebGL()) return;
-
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-
-    Promise.all([
-      import("./globe-scene"),
-      fetch("/globe/dots.json").then((res) => res.json() as Promise<GlobeDots>),
-    ])
-      .then(([{ createGlobeScene }, data]) => {
-        if (cancelled) return;
-        const globe = createGlobeScene(container, data, {
-          highlighted: new Set(countryInfo.keys()),
-          arcs: ARCS,
-          onHover: setHover,
-          onReady: () => setReady(true),
-          framing,
-        });
-        dispose = globe.dispose;
-      })
-      // The still image stays up if the globe can't load.
-      .catch(() => {});
-
-    return () => {
-      cancelled = true;
-      dispose?.();
-    };
-  }, [framing]);
+  const start = useCallback<StartGlobe<Loaded>>(
+    (container, { createScene, data }, callbacks) =>
+      createScene(container, data, { highlighted: supportedCountryCodes, arcs: ARCS, onHover: setHover, framing, ...callbacks }),
+    [framing],
+  );
+  const { ready } = useGlobe(containerRef, SOURCE, start);
 
   const info = hover ? countryInfo.get(hover.code) : undefined;
 
