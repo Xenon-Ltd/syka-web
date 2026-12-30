@@ -30,7 +30,7 @@ function WavyBackground() {
 /**
  * The business landing page's opening: dark navbar and a navy hero (Figma node
  * 8755:21624), then the white tagline section, then Solutions. Both variants
- * show the halftone globe; Business adds a payment receipt that pops up on it.
+ * show the halftone globe; Business adds a payment receipt that pops up on it once.
  */
 export default function BusinessHeroSolutions({ variant }: { variant: BusinessVariant }) {
   const heroRef = useRef(null);
@@ -58,10 +58,7 @@ export default function BusinessHeroSolutions({ variant }: { variant: BusinessVa
           className="relative -mt-[88px] md:-mt-[100px] lg:absolute lg:bottom-[34px] lg:mt-0"
         >
           {variant === "business" && (
-            <PaymentReceipt
-              isInView={heroInView}
-              className="absolute top-[35%] left-1/2 -translate-x-1/2 lg:top-[42%]"
-            />
+            <PaymentReceipt className="absolute top-[35%] left-1/2 -translate-x-1/2 lg:top-[42%]" />
           )}
         </HalftoneGlobe>
       </section>
